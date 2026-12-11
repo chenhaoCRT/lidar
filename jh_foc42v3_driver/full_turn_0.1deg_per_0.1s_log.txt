@@ -1,0 +1,4324 @@
+﻿[  0.031s] [TX] JH0+Gmode
+[  0.047s] [RX] mode3
+[  0.047s] [TX] JH0+Posinit+120+400+400
+[  0.047s] [RX] InitPos Success!
+[  0.047s] [TX] JH0+Gpos
+[  0.047s] [RX] pos18232.383
+[  0.047s] [TX] JH0+Gmode
+[  0.047s] [RX] mode3
+[  0.047s] [TX] JH0+Gpos
+[  0.047s] [RX] pos18232.383
+[  0.047s] [TX] JH0+Gspeed
+[  0.047s] [RX] speed0.000
+[  0.047s] [TX] JH0+Gangle
+[  0.047s] [RX] angle-127.617
+[  0.047s] [TX] JH0+Gtorque
+[  0.047s] [RX] torque0.367
+[  0.047s] [TX] JH0+Gtemp
+[  0.063s] [RX] temp42.225
+[  0.063s] [TX] JH0+Gvol
+[  0.063s] [RX] vol12.235
+[  0.063s] [TX] JH0+Gencoder
+[  0.063s] [RX] encoder3519
+驱动器 : COM7
+状态   : 模式 Pos (mode3)  电压 12.23 V  温度 42.2 °C  编码器 3519
+云台   : 减速比 50:1   每条指令 云台 +0.1000° = 电机 +5.0000°   周期 0.100 s   共 3600 条
+[  0.063s] [TX] JH0+RPos+5
+[  0.172s] [TX] JH0+RPos+5
+[  0.266s] [TX] JH0+RPos+5
+[  0.359s] [TX] JH0+RPos+5
+[  0.359s] [RX] RPos Success!
+[  0.469s] [TX] JH0+RPos+5
+[  0.578s] [TX] JH0+RPos+5
+[  0.672s] [TX] JH0+RPos+5
+[  0.766s] [TX] JH0+RPos+5
+[  0.875s] [TX] JH0+RPos+5
+[  0.969s] [TX] JH0+RPos+5
+#10     云台累计 +1.0000°
+[  1.094s] [TX] JH0+RPos+5
+[  1.172s] [TX] JH0+RPos+5
+[  1.266s] [TX] JH0+RPos+5
+[  1.375s] [TX] JH0+RPos+5
+[  1.469s] [TX] JH0+RPos+5
+[  1.578s] [TX] JH0+RPos+5
+[  1.672s] [TX] JH0+RPos+5
+[  1.766s] [TX] JH0+RPos+5
+[  1.875s] [TX] JH0+RPos+5
+[  1.969s] [TX] JH0+RPos+5
+#20     云台累计 +2.0000°
+[  2.078s] [TX] JH0+RPos+5
+[  2.172s] [TX] JH0+RPos+5
+[  2.266s] [TX] JH0+RPos+5
+[  2.375s] [TX] JH0+RPos+5
+[  2.375s] [RX] RPos Success!
+[  2.469s] [TX] JH0+RPos+5
+[  2.578s] [TX] JH0+RPos+5
+[  2.672s] [TX] JH0+RPos+5
+[  2.766s] [TX] JH0+RPos+5
+[  2.875s] [TX] JH0+RPos+5
+[  2.969s] [TX] JH0+RPos+5
+#30     云台累计 +3.0000°
+[  3.078s] [TX] JH0+RPos+5
+[  3.078s] [RX] RPos Success!
+[  3.172s] [TX] JH0+RPos+5
+[  3.266s] [TX] JH0+RPos+5
+[  3.375s] [TX] JH0+RPos+5
+[  3.469s] [TX] JH0+RPos+5
+[  3.578s] [TX] JH0+RPos+5
+[  3.672s] [TX] JH0+RPos+5
+[  3.766s] [TX] JH0+RPos+5
+[  3.875s] [TX] JH0+RPos+5
+[  3.969s] [TX] JH0+RPos+5
+#40     云台累计 +4.0000°
+[  4.094s] [TX] JH0+RPos+5
+[  4.172s] [TX] JH0+RPos+5
+[  4.266s] [TX] JH0+RPos+5
+[  4.375s] [TX] JH0+RPos+5
+[  4.469s] [TX] JH0+RPos+5
+[  4.563s] [TX] JH0+RPos+5
+[  4.672s] [TX] JH0+RPos+5
+[  4.766s] [TX] JH0+RPos+5
+[  4.875s] [TX] JH0+RPos+5
+[  4.969s] [TX] JH0+RPos+5
+#50     云台累计 +5.0000°
+[  5.078s] [TX] JH0+RPos+5
+[  5.172s] [TX] JH0+RPos+5
+[  5.172s] [RX] RPos Success!
+[  5.266s] [TX] JH0+RPos+5
+[  5.375s] [TX] JH0+RPos+5
+[  5.375s] [RX] RPos Success!
+[  5.469s] [TX] JH0+RPos+5
+[  5.563s] [TX] JH0+RPos+5
+[  5.672s] [TX] JH0+RPos+5
+[  5.766s] [TX] JH0+RPos+5
+[  5.875s] [TX] JH0+RPos+5
+[  5.969s] [TX] JH0+RPos+5
+#60     云台累计 +6.0000°
+[  6.078s] [TX] JH0+RPos+5
+[  6.172s] [TX] JH0+RPos+5
+[  6.266s] [TX] JH0+RPos+5
+[  6.375s] [TX] JH0+RPos+5
+[  6.469s] [TX] JH0+RPos+5
+[  6.563s] [TX] JH0+RPos+5
+[  6.672s] [TX] JH0+RPos+5
+[  6.766s] [TX] JH0+RPos+5
+[  6.766s] [RX] RPos Success!
+[  6.875s] [TX] JH0+RPos+5
+[  6.875s] [RX] RPos Success!
+[  6.969s] [TX] JH0+RPos+5
+#70     云台累计 +7.0000°
+[  7.078s] [TX] JH0+RPos+5
+[  7.172s] [TX] JH0+RPos+5
+[  7.266s] [TX] JH0+RPos+5
+[  7.375s] [TX] JH0+RPos+5
+[  7.375s] [RX] RPos Success!
+[  7.469s] [TX] JH0+RPos+5
+[  7.578s] [TX] JH0+RPos+5
+[  7.578s] [RX] RPos Success!
+[  7.672s] [TX] JH0+RPos+5
+[  7.766s] [TX] JH0+RPos+5
+[  7.875s] [TX] JH0+RPos+5
+[  7.969s] [TX] JH0+RPos+5
+#80     云台累计 +8.0000°
+[  8.063s] [TX] JH0+RPos+5
+[  8.172s] [TX] JH0+RPos+5
+[  8.172s] [RX] RPos Success!
+[  8.266s] [TX] JH0+RPos+5
+[  8.375s] [TX] JH0+RPos+5
+[  8.469s] [TX] JH0+RPos+5
+[  8.578s] [TX] JH0+RPos+5
+[  8.672s] [TX] JH0+RPos+5
+[  8.766s] [TX] JH0+RPos+5
+[  8.875s] [TX] JH0+RPos+5
+[  8.969s] [TX] JH0+RPos+5
+#90     云台累计 +9.0000°
+[  9.078s] [TX] JH0+RPos+5
+[  9.172s] [TX] JH0+RPos+5
+[  9.266s] [TX] JH0+RPos+5
+[  9.375s] [TX] JH0+RPos+5
+[  9.469s] [TX] JH0+RPos+5
+[  9.578s] [TX] JH0+RPos+5
+[  9.672s] [TX] JH0+RPos+5
+[  9.766s] [TX] JH0+RPos+5
+[  9.875s] [TX] JH0+RPos+5
+[  9.875s] [RX] RPos Success!
+[  9.969s] [TX] JH0+RPos+5
+#100    云台累计 +10.0000°
+[ 10.078s] [TX] JH0+RPos+5
+[ 10.172s] [TX] JH0+RPos+5
+[ 10.266s] [TX] JH0+RPos+5
+[ 10.375s] [TX] JH0+RPos+5
+[ 10.484s] [TX] JH0+RPos+5
+[ 10.578s] [TX] JH0+RPos+5
+[ 10.672s] [TX] JH0+RPos+5
+[ 10.766s] [TX] JH0+RPos+5
+[ 10.875s] [TX] JH0+RPos+5
+[ 10.969s] [TX] JH0+RPos+5
+#110    云台累计 +11.0000°
+[ 11.078s] [TX] JH0+RPos+5
+[ 11.172s] [TX] JH0+RPos+5
+[ 11.266s] [TX] JH0+RPos+5
+[ 11.375s] [TX] JH0+RPos+5
+[ 11.469s] [TX] JH0+RPos+5
+[ 11.563s] [TX] JH0+RPos+5
+[ 11.672s] [TX] JH0+RPos+5
+[ 11.766s] [TX] JH0+RPos+5
+[ 11.875s] [TX] JH0+RPos+5
+[ 11.969s] [TX] JH0+RPos+5
+#120    云台累计 +12.0000°
+[ 12.063s] [TX] JH0+RPos+5
+[ 12.172s] [TX] JH0+RPos+5
+[ 12.266s] [TX] JH0+RPos+5
+[ 12.375s] [TX] JH0+RPos+5
+[ 12.469s] [TX] JH0+RPos+5
+[ 12.563s] [TX] JH0+RPos+5
+[ 12.672s] [TX] JH0+RPos+5
+[ 12.766s] [TX] JH0+RPos+5
+[ 12.875s] [TX] JH0+RPos+5
+[ 12.875s] [RX] RPos Success!
+[ 12.969s] [TX] JH0+RPos+5
+#130    云台累计 +13.0000°
+[ 13.078s] [TX] JH0+RPos+5
+[ 13.172s] [TX] JH0+RPos+5
+[ 13.266s] [TX] JH0+RPos+5
+[ 13.375s] [TX] JH0+RPos+5
+[ 13.469s] [TX] JH0+RPos+5
+[ 13.578s] [TX] JH0+RPos+5
+[ 13.578s] [RX] RPos Success!
+[ 13.672s] [TX] JH0+RPos+5
+[ 13.766s] [TX] JH0+RPos+5
+[ 13.859s] [TX] JH0+RPos+5
+[ 13.859s] [RX] RPos Success!
+[ 13.969s] [TX] JH0+RPos+5
+#140    云台累计 +14.0000°
+[ 14.078s] [TX] JH0+RPos+5
+[ 14.172s] [TX] JH0+RPos+5
+[ 14.266s] [TX] JH0+RPos+5
+[ 14.375s] [TX] JH0+RPos+5
+[ 14.375s] [RX] RPos Success!
+[ 14.469s] [TX] JH0+RPos+5
+[ 14.578s] [TX] JH0+RPos+5
+[ 14.578s] [RX] RPos Success!
+[ 14.672s] [TX] JH0+RPos+5
+[ 14.766s] [TX] JH0+RPos+5
+[ 14.875s] [TX] JH0+RPos+5
+[ 14.969s] [TX] JH0+RPos+5
+#150    云台累计 +15.0000°
+[ 14.969s] [RX] RPos Success!
+[ 15.063s] [TX] JH0+RPos+5
+[ 15.172s] [TX] JH0+RPos+5
+[ 15.266s] [TX] JH0+RPos+5
+[ 15.375s] [TX] JH0+RPos+5
+[ 15.469s] [TX] JH0+RPos+5
+[ 15.578s] [TX] JH0+RPos+5
+[ 15.672s] [TX] JH0+RPos+5
+[ 15.766s] [TX] JH0+RPos+5
+[ 15.875s] [TX] JH0+RPos+5
+[ 15.969s] [TX] JH0+RPos+5
+#160    云台累计 +16.0000°
+[ 16.078s] [TX] JH0+RPos+5
+[ 16.078s] [RX] RPos Success!
+[ 16.188s] [TX] JH0+RPos+5
+[ 16.266s] [TX] JH0+RPos+5
+[ 16.375s] [TX] JH0+RPos+5
+[ 16.375s] [RX] RPos Success!
+[ 16.469s] [TX] JH0+RPos+5
+[ 16.578s] [TX] JH0+RPos+5
+[ 16.672s] [TX] JH0+RPos+5
+[ 16.672s] [RX] RPos Success!
+[ 16.766s] [TX] JH0+RPos+5
+[ 16.875s] [TX] JH0+RPos+5
+[ 16.875s] [RX] RPos Success!
+[ 16.969s] [TX] JH0+RPos+5
+#170    云台累计 +17.0000°
+[ 17.078s] [TX] JH0+RPos+5
+[ 17.078s] [RX] RPos Success!
+[ 17.172s] [TX] JH0+RPos+5
+[ 17.266s] [TX] JH0+RPos+5
+[ 17.375s] [TX] JH0+RPos+5
+[ 17.469s] [TX] JH0+RPos+5
+[ 17.578s] [TX] JH0+RPos+5
+[ 17.672s] [TX] JH0+RPos+5
+[ 17.766s] [TX] JH0+RPos+5
+[ 17.875s] [TX] JH0+RPos+5
+[ 17.969s] [TX] JH0+RPos+5
+#180    云台累计 +18.0000°
+[ 18.078s] [TX] JH0+RPos+5
+[ 18.172s] [TX] JH0+RPos+5
+[ 18.266s] [TX] JH0+RPos+5
+[ 18.375s] [TX] JH0+RPos+5
+[ 18.469s] [TX] JH0+RPos+5
+[ 18.469s] [RX] RPos Success!
+[ 18.563s] [TX] JH0+RPos+5
+[ 18.672s] [TX] JH0+RPos+5
+[ 18.766s] [TX] JH0+RPos+5
+[ 18.875s] [TX] JH0+RPos+5
+[ 18.969s] [TX] JH0+RPos+5
+#190    云台累计 +19.0000°
+[ 19.078s] [TX] JH0+RPos+5
+[ 19.172s] [TX] JH0+RPos+5
+[ 19.266s] [TX] JH0+RPos+5
+[ 19.375s] [TX] JH0+RPos+5
+[ 19.469s] [TX] JH0+RPos+5
+[ 19.578s] [TX] JH0+RPos+5
+[ 19.672s] [TX] JH0+RPos+5
+[ 19.766s] [TX] JH0+RPos+5
+[ 19.875s] [TX] JH0+RPos+5
+[ 19.969s] [TX] JH0+RPos+5
+#200    云台累计 +20.0000°
+[ 20.078s] [TX] JH0+RPos+5
+[ 20.172s] [TX] JH0+RPos+5
+[ 20.266s] [TX] JH0+RPos+5
+[ 20.375s] [TX] JH0+RPos+5
+[ 20.375s] [RX] RPos Success!
+[ 20.469s] [TX] JH0+RPos+5
+[ 20.578s] [TX] JH0+RPos+5
+[ 20.672s] [TX] JH0+RPos+5
+[ 20.766s] [TX] JH0+RPos+5
+[ 20.891s] [TX] JH0+RPos+5
+[ 20.953s] [TX] JH0+RPos+5
+#210    云台累计 +21.0000°
+[ 21.078s] [TX] JH0+RPos+5
+[ 21.078s] [RX] RPos Success!
+[ 21.172s] [TX] JH0+RPos+5
+[ 21.266s] [TX] JH0+RPos+5
+[ 21.359s] [TX] JH0+RPos+5
+[ 21.469s] [TX] JH0+RPos+5
+[ 21.469s] [RX] RPos Success!
+[ 21.578s] [TX] JH0+RPos+5
+[ 21.672s] [TX] JH0+RPos+5
+[ 21.781s] [TX] JH0+RPos+5
+[ 21.875s] [TX] JH0+RPos+5
+[ 21.875s] [RX] RPos Success!
+[ 21.969s] [TX] JH0+RPos+5
+#220    云台累计 +22.0000°
+[ 22.063s] [TX] JH0+RPos+5
+[ 22.172s] [TX] JH0+RPos+5
+[ 22.281s] [TX] JH0+RPos+5
+[ 22.375s] [TX] JH0+RPos+5
+[ 22.469s] [TX] JH0+RPos+5
+[ 22.563s] [TX] JH0+RPos+5
+[ 22.672s] [TX] JH0+RPos+5
+[ 22.766s] [TX] JH0+RPos+5
+[ 22.875s] [TX] JH0+RPos+5
+[ 22.969s] [TX] JH0+RPos+5
+#230    云台累计 +23.0000°
+[ 23.078s] [TX] JH0+RPos+5
+[ 23.172s] [TX] JH0+RPos+5
+[ 23.266s] [TX] JH0+RPos+5
+[ 23.375s] [TX] JH0+RPos+5
+[ 23.375s] [RX] RPos Success!
+[ 23.469s] [TX] JH0+RPos+5
+[ 23.578s] [TX] JH0+RPos+5
+[ 23.672s] [TX] JH0+RPos+5
+[ 23.766s] [TX] JH0+RPos+5
+[ 23.875s] [TX] JH0+RPos+5
+[ 23.969s] [TX] JH0+RPos+5
+#240    云台累计 +24.0000°
+[ 24.078s] [TX] JH0+RPos+5
+[ 24.078s] [RX] RPos Success!
+[ 24.188s] [TX] JH0+RPos+5
+[ 24.266s] [TX] JH0+RPos+5
+[ 24.375s] [TX] JH0+RPos+5
+[ 24.469s] [TX] JH0+RPos+5
+[ 24.578s] [TX] JH0+RPos+5
+[ 24.672s] [TX] JH0+RPos+5
+[ 24.766s] [TX] JH0+RPos+5
+[ 24.875s] [TX] JH0+RPos+5
+[ 24.969s] [TX] JH0+RPos+5
+#250    云台累计 +25.0000°
+[ 25.078s] [TX] JH0+RPos+5
+[ 25.172s] [TX] JH0+RPos+5
+[ 25.172s] [RX] RPos Success!
+[ 25.266s] [TX] JH0+RPos+5
+[ 25.375s] [TX] JH0+RPos+5
+[ 25.469s] [TX] JH0+RPos+5
+[ 25.578s] [TX] JH0+RPos+5
+[ 25.578s] [RX] RPos Success!
+[ 25.672s] [TX] JH0+RPos+5
+[ 25.766s] [TX] JH0+RPos+5
+[ 25.875s] [TX] JH0+RPos+5
+[ 25.969s] [TX] JH0+RPos+5
+#260    云台累计 +26.0000°
+[ 26.078s] [TX] JH0+RPos+5
+[ 26.172s] [TX] JH0+RPos+5
+[ 26.266s] [TX] JH0+RPos+5
+[ 26.375s] [TX] JH0+RPos+5
+[ 26.469s] [TX] JH0+RPos+5
+[ 26.578s] [TX] JH0+RPos+5
+[ 26.672s] [TX] JH0+RPos+5
+[ 26.672s] [RX] RPos Success!
+[ 26.766s] [TX] JH0+RPos+5
+[ 26.875s] [TX] JH0+RPos+5
+[ 26.969s] [TX] JH0+RPos+5
+#270    云台累计 +27.0000°
+[ 27.078s] [TX] JH0+RPos+5
+[ 27.172s] [TX] JH0+RPos+5
+[ 27.266s] [TX] JH0+RPos+5
+[ 27.375s] [TX] JH0+RPos+5
+[ 27.375s] [RX] RPos Success!
+[ 27.469s] [TX] JH0+RPos+5
+[ 27.578s] [TX] JH0+RPos+5
+[ 27.578s] [RX] RPos Success!
+[ 27.672s] [TX] JH0+RPos+5
+[ 27.766s] [TX] JH0+RPos+5
+[ 27.875s] [TX] JH0+RPos+5
+[ 27.875s] [RX] RPos Success!
+[ 27.969s] [TX] JH0+RPos+5
+#280    云台累计 +28.0000°
+[ 28.078s] [TX] JH0+RPos+5
+[ 28.172s] [TX] JH0+RPos+5
+[ 28.266s] [TX] JH0+RPos+5
+[ 28.375s] [TX] JH0+RPos+5
+[ 28.469s] [TX] JH0+RPos+5
+[ 28.578s] [TX] JH0+RPos+5
+[ 28.578s] [RX] RPos Success!
+[ 28.672s] [TX] JH0+RPos+5
+[ 28.766s] [TX] JH0+RPos+5
+[ 28.875s] [TX] JH0+RPos+5
+[ 28.969s] [TX] JH0+RPos+5
+#290    云台累计 +29.0000°
+[ 29.078s] [TX] JH0+RPos+5
+[ 29.172s] [TX] JH0+RPos+5
+[ 29.266s] [TX] JH0+RPos+5
+[ 29.375s] [TX] JH0+RPos+5
+[ 29.469s] [TX] JH0+RPos+5
+[ 29.578s] [TX] JH0+RPos+5
+[ 29.672s] [TX] JH0+RPos+5
+[ 29.766s] [TX] JH0+RPos+5
+[ 29.875s] [TX] JH0+RPos+5
+[ 29.875s] [RX] RPos Success!
+[ 29.969s] [TX] JH0+RPos+5
+#300    云台累计 +30.0000°
+[ 30.078s] [TX] JH0+RPos+5
+[ 30.172s] [TX] JH0+RPos+5
+[ 30.266s] [TX] JH0+RPos+5
+[ 30.375s] [TX] JH0+RPos+5
+[ 30.469s] [TX] JH0+RPos+5
+[ 30.578s] [TX] JH0+RPos+5
+[ 30.672s] [TX] JH0+RPos+5
+[ 30.766s] [TX] JH0+RPos+5
+[ 30.875s] [TX] JH0+RPos+5
+[ 30.875s] [RX] RPos Success!
+[ 30.969s] [TX] JH0+RPos+5
+#310    云台累计 +31.0000°
+[ 31.078s] [TX] JH0+RPos+5
+[ 31.172s] [TX] JH0+RPos+5
+[ 31.266s] [TX] JH0+RPos+5
+[ 31.375s] [TX] JH0+RPos+5
+[ 31.469s] [TX] JH0+RPos+5
+[ 31.563s] [TX] JH0+RPos+5
+[ 31.672s] [TX] JH0+RPos+5
+[ 31.766s] [TX] JH0+RPos+5
+[ 31.875s] [TX] JH0+RPos+5
+[ 31.875s] [RX] RPos Success!
+[ 31.969s] [TX] JH0+RPos+5
+#320    云台累计 +32.0000°
+[ 32.078s] [TX] JH0+RPos+5
+[ 32.172s] [TX] JH0+RPos+5
+[ 32.172s] [RX] RPos Success!
+[ 32.266s] [TX] JH0+RPos+5
+[ 32.375s] [TX] JH0+RPos+5
+[ 32.469s] [TX] JH0+RPos+5
+[ 32.578s] [TX] JH0+RPos+5
+[ 32.578s] [RX] RPos Success!
+[ 32.672s] [TX] JH0+RPos+5
+[ 32.766s] [TX] JH0+RPos+5
+[ 32.875s] [TX] JH0+RPos+5
+[ 32.969s] [TX] JH0+RPos+5
+#330    云台累计 +33.0000°
+[ 33.078s] [TX] JH0+RPos+5
+[ 33.172s] [TX] JH0+RPos+5
+[ 33.281s] [TX] JH0+RPos+5
+[ 33.375s] [TX] JH0+RPos+5
+[ 33.469s] [TX] JH0+RPos+5
+[ 33.563s] [TX] JH0+RPos+5
+[ 33.672s] [TX] JH0+RPos+5
+[ 33.766s] [TX] JH0+RPos+5
+[ 33.875s] [TX] JH0+RPos+5
+[ 33.969s] [TX] JH0+RPos+5
+#340    云台累计 +34.0000°
+[ 34.063s] [TX] JH0+RPos+5
+[ 34.172s] [TX] JH0+RPos+5
+[ 34.266s] [TX] JH0+RPos+5
+[ 34.375s] [TX] JH0+RPos+5
+[ 34.469s] [TX] JH0+RPos+5
+[ 34.578s] [TX] JH0+RPos+5
+[ 34.578s] [RX] RPos Success!
+[ 34.672s] [TX] JH0+RPos+5
+[ 34.766s] [TX] JH0+RPos+5
+[ 34.875s] [TX] JH0+RPos+5
+[ 34.969s] [TX] JH0+RPos+5
+#350    云台累计 +35.0000°
+[ 34.969s] [RX] RPos Success!
+[ 35.078s] [TX] JH0+RPos+5
+[ 35.078s] [RX] RPos Success!
+[ 35.172s] [TX] JH0+RPos+5
+[ 35.266s] [TX] JH0+RPos+5
+[ 35.375s] [TX] JH0+RPos+5
+[ 35.375s] [RX] RPos Success!
+[ 35.469s] [TX] JH0+RPos+5
+[ 35.578s] [TX] JH0+RPos+5
+[ 35.672s] [TX] JH0+RPos+5
+[ 35.672s] [RX] RPos Success!
+[ 35.766s] [TX] JH0+RPos+5
+[ 35.875s] [TX] JH0+RPos+5
+[ 35.969s] [TX] JH0+RPos+5
+#360    云台累计 +36.0000°
+[ 36.078s] [TX] JH0+RPos+5
+[ 36.172s] [TX] JH0+RPos+5
+[ 36.266s] [TX] JH0+RPos+5
+[ 36.375s] [TX] JH0+RPos+5
+[ 36.375s] [RX] RPos Success!
+[ 36.469s] [TX] JH0+RPos+5
+[ 36.563s] [TX] JH0+RPos+5
+[ 36.672s] [TX] JH0+RPos+5
+[ 36.781s] [TX] JH0+RPos+5
+[ 36.781s] [RX] RPos Success!
+[ 36.875s] [TX] JH0+RPos+5
+[ 36.969s] [TX] JH0+RPos+5
+#370    云台累计 +37.0000°
+[ 37.063s] [TX] JH0+RPos+5
+[ 37.172s] [TX] JH0+RPos+5
+[ 37.281s] [TX] JH0+RPos+5
+[ 37.375s] [TX] JH0+RPos+5
+[ 37.469s] [TX] JH0+RPos+5
+[ 37.578s] [TX] JH0+RPos+5
+[ 37.672s] [TX] JH0+RPos+5
+[ 37.766s] [TX] JH0+RPos+5
+[ 37.875s] [TX] JH0+RPos+5
+[ 37.969s] [TX] JH0+RPos+5
+#380    云台累计 +38.0000°
+[ 38.078s] [TX] JH0+RPos+5
+[ 38.172s] [TX] JH0+RPos+5
+[ 38.266s] [TX] JH0+RPos+5
+[ 38.375s] [TX] JH0+RPos+5
+[ 38.375s] [RX] RPos Success!
+[ 38.484s] [TX] JH0+RPos+5
+[ 38.563s] [TX] JH0+RPos+5
+[ 38.672s] [TX] JH0+RPos+5
+[ 38.672s] [RX] RPos Success!
+[ 38.766s] [TX] JH0+RPos+5
+[ 38.875s] [TX] JH0+RPos+5
+[ 38.969s] [TX] JH0+RPos+5
+#390    云台累计 +39.0000°
+[ 39.063s] [TX] JH0+RPos+5
+[ 39.172s] [TX] JH0+RPos+5
+[ 39.266s] [TX] JH0+RPos+5
+[ 39.266s] [RX] RPos Success!
+[ 39.375s] [TX] JH0+RPos+5
+[ 39.469s] [TX] JH0+RPos+5
+[ 39.578s] [TX] JH0+RPos+5
+[ 39.672s] [TX] JH0+RPos+5
+[ 39.781s] [TX] JH0+RPos+5
+[ 39.875s] [TX] JH0+RPos+5
+[ 39.969s] [TX] JH0+RPos+5
+#400    云台累计 +40.0000°
+[ 40.063s] [TX] JH0+RPos+5
+[ 40.172s] [TX] JH0+RPos+5
+[ 40.266s] [TX] JH0+RPos+5
+[ 40.375s] [TX] JH0+RPos+5
+[ 40.469s] [TX] JH0+RPos+5
+[ 40.469s] [RX] RPos Success!
+[ 40.578s] [TX] JH0+RPos+5
+[ 40.672s] [TX] JH0+RPos+5
+[ 40.766s] [TX] JH0+RPos+5
+[ 40.875s] [TX] JH0+RPos+5
+[ 40.969s] [TX] JH0+RPos+5
+#410    云台累计 +41.0000°
+[ 41.063s] [TX] JH0+RPos+5
+[ 41.188s] [TX] JH0+RPos+5
+[ 41.266s] [TX] JH0+RPos+5
+[ 41.375s] [TX] JH0+RPos+5
+[ 41.375s] [RX] RPos Success!
+[ 41.469s] [TX] JH0+RPos+5
+[ 41.578s] [TX] JH0+RPos+5
+[ 41.672s] [TX] JH0+RPos+5
+[ 41.766s] [TX] JH0+RPos+5
+[ 41.875s] [TX] JH0+RPos+5
+[ 41.969s] [TX] JH0+RPos+5
+#420    云台累计 +42.0000°
+[ 42.078s] [TX] JH0+RPos+5
+[ 42.172s] [TX] JH0+RPos+5
+[ 42.266s] [TX] JH0+RPos+5
+[ 42.375s] [TX] JH0+RPos+5
+[ 42.469s] [TX] JH0+RPos+5
+[ 42.578s] [TX] JH0+RPos+5
+[ 42.688s] [TX] JH0+RPos+5
+[ 42.766s] [TX] JH0+RPos+5
+[ 42.875s] [TX] JH0+RPos+5
+[ 42.875s] [RX] RPos Success!
+[ 42.969s] [TX] JH0+RPos+5
+#430    云台累计 +43.0000°
+[ 43.063s] [TX] JH0+RPos+5
+[ 43.172s] [TX] JH0+RPos+5
+[ 43.266s] [TX] JH0+RPos+5
+[ 43.375s] [TX] JH0+RPos+5
+[ 43.469s] [TX] JH0+RPos+5
+[ 43.469s] [RX] RPos Success!
+[ 43.578s] [TX] JH0+RPos+5
+[ 43.578s] [RX] RPos Success!
+[ 43.672s] [TX] JH0+RPos+5
+[ 43.766s] [TX] JH0+RPos+5
+[ 43.875s] [TX] JH0+RPos+5
+[ 43.984s] [TX] JH0+RPos+5
+#440    云台累计 +44.0000°
+[ 44.078s] [TX] JH0+RPos+5
+[ 44.172s] [TX] JH0+RPos+5
+[ 44.266s] [TX] JH0+RPos+5
+[ 44.375s] [TX] JH0+RPos+5
+[ 44.469s] [TX] JH0+RPos+5
+[ 44.578s] [TX] JH0+RPos+5
+[ 44.672s] [TX] JH0+RPos+5
+[ 44.766s] [TX] JH0+RPos+5
+[ 44.875s] [TX] JH0+RPos+5
+[ 44.969s] [TX] JH0+RPos+5
+#450    云台累计 +45.0000°
+[ 45.078s] [TX] JH0+RPos+5
+[ 45.172s] [TX] JH0+RPos+5
+[ 45.266s] [TX] JH0+RPos+5
+[ 45.375s] [TX] JH0+RPos+5
+[ 45.469s] [TX] JH0+RPos+5
+[ 45.578s] [TX] JH0+RPos+5
+[ 45.672s] [TX] JH0+RPos+5
+[ 45.766s] [TX] JH0+RPos+5
+[ 45.891s] [TX] JH0+RPos+5
+[ 45.891s] [RX] RPos Success!
+[ 45.969s] [TX] JH0+RPos+5
+#460    云台累计 +46.0000°
+[ 46.063s] [TX] JH0+RPos+5
+[ 46.188s] [TX] JH0+RPos+5
+[ 46.266s] [TX] JH0+RPos+5
+[ 46.375s] [TX] JH0+RPos+5
+[ 46.469s] [TX] JH0+RPos+5
+[ 46.578s] [TX] JH0+RPos+5
+[ 46.672s] [TX] JH0+RPos+5
+[ 46.766s] [TX] JH0+RPos+5
+[ 46.875s] [TX] JH0+RPos+5
+[ 46.969s] [TX] JH0+RPos+5
+#470    云台累计 +47.0000°
+[ 47.078s] [TX] JH0+RPos+5
+[ 47.172s] [TX] JH0+RPos+5
+[ 47.266s] [TX] JH0+RPos+5
+[ 47.375s] [TX] JH0+RPos+5
+[ 47.469s] [TX] JH0+RPos+5
+[ 47.469s] [RX] RPos Success!
+[ 47.578s] [TX] JH0+RPos+5
+[ 47.672s] [TX] JH0+RPos+5
+[ 47.766s] [TX] JH0+RPos+5
+[ 47.875s] [TX] JH0+RPos+5
+[ 47.969s] [TX] JH0+RPos+5
+#480    云台累计 +48.0000°
+[ 48.078s] [TX] JH0+RPos+5
+[ 48.172s] [TX] JH0+RPos+5
+[ 48.266s] [TX] JH0+RPos+5
+[ 48.375s] [TX] JH0+RPos+5
+[ 48.469s] [TX] JH0+RPos+5
+[ 48.578s] [TX] JH0+RPos+5
+[ 48.672s] [TX] JH0+RPos+5
+[ 48.766s] [TX] JH0+RPos+5
+[ 48.875s] [TX] JH0+RPos+5
+[ 48.969s] [TX] JH0+RPos+5
+#490    云台累计 +49.0000°
+[ 49.078s] [TX] JH0+RPos+5
+[ 49.172s] [TX] JH0+RPos+5
+[ 49.266s] [TX] JH0+RPos+5
+[ 49.391s] [TX] JH0+RPos+5
+[ 49.469s] [TX] JH0+RPos+5
+[ 49.578s] [TX] JH0+RPos+5
+[ 49.578s] [RX] RPos Success!
+[ 49.672s] [TX] JH0+RPos+5
+[ 49.766s] [TX] JH0+RPos+5
+[ 49.875s] [TX] JH0+RPos+5
+[ 49.969s] [TX] JH0+RPos+5
+#500    云台累计 +50.0000°
+[ 49.969s] [RX] RPos Success!
+[ 50.078s] [TX] JH0+RPos+5
+[ 50.078s] [RX] RPos Success!
+[ 50.172s] [TX] JH0+RPos+5
+[ 50.266s] [TX] JH0+RPos+5
+[ 50.375s] [TX] JH0+RPos+5
+[ 50.469s] [TX] JH0+RPos+5
+[ 50.578s] [TX] JH0+RPos+5
+[ 50.672s] [TX] JH0+RPos+5
+[ 50.766s] [TX] JH0+RPos+5
+[ 50.875s] [TX] JH0+RPos+5
+[ 50.875s] [RX] RPos Success!
+[ 50.969s] [TX] JH0+RPos+5
+#510    云台累计 +51.0000°
+[ 51.063s] [TX] JH0+RPos+5
+[ 51.172s] [TX] JH0+RPos+5
+[ 51.172s] [RX] RPos Success!
+[ 51.266s] [TX] JH0+RPos+5
+[ 51.375s] [TX] JH0+RPos+5
+[ 51.469s] [TX] JH0+RPos+5
+[ 51.578s] [TX] JH0+RPos+5
+[ 51.672s] [TX] JH0+RPos+5
+[ 51.766s] [TX] JH0+RPos+5
+[ 51.875s] [TX] JH0+RPos+5
+[ 51.969s] [TX] JH0+RPos+5
+#520    云台累计 +52.0000°
+[ 52.063s] [TX] JH0+RPos+5
+[ 52.172s] [TX] JH0+RPos+5
+[ 52.266s] [TX] JH0+RPos+5
+[ 52.375s] [TX] JH0+RPos+5
+[ 52.469s] [TX] JH0+RPos+5
+[ 52.578s] [TX] JH0+RPos+5
+[ 52.688s] [TX] JH0+RPos+5
+[ 52.766s] [TX] JH0+RPos+5
+[ 52.875s] [TX] JH0+RPos+5
+[ 52.875s] [RX] RPos Success!
+[ 52.969s] [TX] JH0+RPos+5
+#530    云台累计 +53.0000°
+[ 53.078s] [TX] JH0+RPos+5
+[ 53.172s] [TX] JH0+RPos+5
+[ 53.266s] [TX] JH0+RPos+5
+[ 53.375s] [TX] JH0+RPos+5
+[ 53.469s] [TX] JH0+RPos+5
+[ 53.578s] [TX] JH0+RPos+5
+[ 53.688s] [TX] JH0+RPos+5
+[ 53.766s] [TX] JH0+RPos+5
+[ 53.875s] [TX] JH0+RPos+5
+[ 53.969s] [TX] JH0+RPos+5
+#540    云台累计 +54.0000°
+[ 54.078s] [TX] JH0+RPos+5
+[ 54.172s] [TX] JH0+RPos+5
+[ 54.266s] [TX] JH0+RPos+5
+[ 54.375s] [TX] JH0+RPos+5
+[ 54.469s] [TX] JH0+RPos+5
+[ 54.469s] [RX] RPos Success!
+[ 54.578s] [TX] JH0+RPos+5
+[ 54.672s] [TX] JH0+RPos+5
+[ 54.766s] [TX] JH0+RPos+5
+[ 54.875s] [TX] JH0+RPos+5
+[ 54.969s] [TX] JH0+RPos+5
+#550    云台累计 +55.0000°
+[ 55.078s] [TX] JH0+RPos+5
+[ 55.172s] [TX] JH0+RPos+5
+[ 55.266s] [TX] JH0+RPos+5
+[ 55.391s] [TX] JH0+RPos+5
+[ 55.469s] [TX] JH0+RPos+5
+[ 55.563s] [TX] JH0+RPos+5
+[ 55.672s] [TX] JH0+RPos+5
+[ 55.766s] [TX] JH0+RPos+5
+[ 55.875s] [TX] JH0+RPos+5
+[ 55.969s] [TX] JH0+RPos+5
+#560    云台累计 +56.0000°
+[ 56.078s] [TX] JH0+RPos+5
+[ 56.172s] [TX] JH0+RPos+5
+[ 56.266s] [TX] JH0+RPos+5
+[ 56.375s] [TX] JH0+RPos+5
+[ 56.375s] [RX] RPos Success!
+[ 56.469s] [TX] JH0+RPos+5
+[ 56.578s] [TX] JH0+RPos+5
+[ 56.672s] [TX] JH0+RPos+5
+[ 56.766s] [TX] JH0+RPos+5
+[ 56.875s] [TX] JH0+RPos+5
+[ 56.969s] [TX] JH0+RPos+5
+#570    云台累计 +57.0000°
+[ 57.063s] [TX] JH0+RPos+5
+[ 57.172s] [TX] JH0+RPos+5
+[ 57.266s] [TX] JH0+RPos+5
+[ 57.391s] [TX] JH0+RPos+5
+[ 57.469s] [TX] JH0+RPos+5
+[ 57.469s] [RX] RPos Success!
+[ 57.578s] [TX] JH0+RPos+5
+[ 57.578s] [RX] RPos Success!
+[ 57.672s] [TX] JH0+RPos+5
+[ 57.766s] [TX] JH0+RPos+5
+[ 57.875s] [TX] JH0+RPos+5
+[ 57.969s] [TX] JH0+RPos+5
+#580    云台累计 +58.0000°
+[ 58.078s] [TX] JH0+RPos+5
+[ 58.188s] [TX] JH0+RPos+5
+[ 58.266s] [TX] JH0+RPos+5
+[ 58.375s] [TX] JH0+RPos+5
+[ 58.375s] [RX] RPos Success!
+[ 58.469s] [TX] JH0+RPos+5
+[ 58.578s] [TX] JH0+RPos+5
+[ 58.672s] [TX] JH0+RPos+5
+[ 58.766s] [TX] JH0+RPos+5
+[ 58.875s] [TX] JH0+RPos+5
+[ 58.969s] [TX] JH0+RPos+5
+#590    云台累计 +59.0000°
+[ 59.078s] [TX] JH0+RPos+5
+[ 59.078s] [RX] RPos Success!
+[ 59.172s] [TX] JH0+RPos+5
+[ 59.266s] [TX] JH0+RPos+5
+[ 59.375s] [TX] JH0+RPos+5
+[ 59.469s] [TX] JH0+RPos+5
+[ 59.469s] [RX] RPos Success!
+[ 59.578s] [TX] JH0+RPos+5
+[ 59.672s] [TX] JH0+RPos+5
+[ 59.766s] [TX] JH0+RPos+5
+[ 59.875s] [TX] JH0+RPos+5
+[ 59.984s] [TX] JH0+RPos+5
+#600    云台累计 +60.0000°
+[ 60.063s] [TX] JH0+RPos+5
+[ 60.172s] [TX] JH0+RPos+5
+[ 60.266s] [TX] JH0+RPos+5
+[ 60.375s] [TX] JH0+RPos+5
+[ 60.375s] [RX] RPos Success!
+[ 60.469s] [TX] JH0+RPos+5
+[ 60.563s] [TX] JH0+RPos+5
+[ 60.672s] [TX] JH0+RPos+5
+[ 60.672s] [RX] RPos Success!
+[ 60.766s] [TX] JH0+RPos+5
+[ 60.891s] [TX] JH0+RPos+5
+[ 60.969s] [TX] JH0+RPos+5
+#610    云台累计 +61.0000°
+[ 61.078s] [TX] JH0+RPos+5
+[ 61.172s] [TX] JH0+RPos+5
+[ 61.266s] [TX] JH0+RPos+5
+[ 61.375s] [TX] JH0+RPos+5
+[ 61.469s] [TX] JH0+RPos+5
+[ 61.563s] [TX] JH0+RPos+5
+[ 61.672s] [TX] JH0+RPos+5
+[ 61.766s] [TX] JH0+RPos+5
+[ 61.875s] [TX] JH0+RPos+5
+[ 61.969s] [TX] JH0+RPos+5
+#620    云台累计 +62.0000°
+[ 62.078s] [TX] JH0+RPos+5
+[ 62.188s] [TX] JH0+RPos+5
+[ 62.266s] [TX] JH0+RPos+5
+[ 62.375s] [TX] JH0+RPos+5
+[ 62.469s] [TX] JH0+RPos+5
+[ 62.469s] [RX] RPos Success!
+[ 62.578s] [TX] JH0+RPos+5
+[ 62.672s] [TX] JH0+RPos+5
+[ 62.766s] [TX] JH0+RPos+5
+[ 62.875s] [TX] JH0+RPos+5
+[ 62.969s] [TX] JH0+RPos+5
+#630    云台累计 +63.0000°
+[ 63.063s] [TX] JH0+RPos+5
+[ 63.172s] [TX] JH0+RPos+5
+[ 63.266s] [TX] JH0+RPos+5
+[ 63.266s] [RX] RPos Success!
+[ 63.375s] [TX] JH0+RPos+5
+[ 63.375s] [RX] RPos Success!
+[ 63.469s] [TX] JH0+RPos+5
+[ 63.578s] [TX] JH0+RPos+5
+[ 63.578s] [RX] RPos Success!
+[ 63.672s] [TX] JH0+RPos+5
+[ 63.781s] [TX] JH0+RPos+5
+[ 63.875s] [TX] JH0+RPos+5
+[ 63.969s] [TX] JH0+RPos+5
+#640    云台累计 +64.0000°
+[ 64.063s] [TX] JH0+RPos+5
+[ 64.172s] [TX] JH0+RPos+5
+[ 64.266s] [TX] JH0+RPos+5
+[ 64.375s] [TX] JH0+RPos+5
+[ 64.469s] [TX] JH0+RPos+5
+[ 64.469s] [RX] RPos Success!
+[ 64.578s] [TX] JH0+RPos+5
+[ 64.578s] [RX] RPos Success!
+[ 64.672s] [TX] JH0+RPos+5
+[ 64.766s] [TX] JH0+RPos+5
+[ 64.875s] [TX] JH0+RPos+5
+[ 64.984s] [TX] JH0+RPos+5
+#650    云台累计 +65.0000°
+[ 65.063s] [TX] JH0+RPos+5
+[ 65.172s] [TX] JH0+RPos+5
+[ 65.172s] [RX] RPos Success!
+[ 65.266s] [TX] JH0+RPos+5
+[ 65.375s] [TX] JH0+RPos+5
+[ 65.469s] [TX] JH0+RPos+5
+[ 65.563s] [TX] JH0+RPos+5
+[ 65.672s] [TX] JH0+RPos+5
+[ 65.766s] [TX] JH0+RPos+5
+[ 65.875s] [TX] JH0+RPos+5
+[ 65.875s] [RX] RPos Success!
+[ 65.969s] [TX] JH0+RPos+5
+#660    云台累计 +66.0000°
+[ 66.078s] [TX] JH0+RPos+5
+[ 66.172s] [TX] JH0+RPos+5
+[ 66.281s] [TX] JH0+RPos+5
+[ 66.375s] [TX] JH0+RPos+5
+[ 66.469s] [TX] JH0+RPos+5
+[ 66.578s] [TX] JH0+RPos+5
+[ 66.578s] [RX] RPos Success!
+[ 66.672s] [TX] JH0+RPos+5
+[ 66.766s] [TX] JH0+RPos+5
+[ 66.875s] [TX] JH0+RPos+5
+[ 66.969s] [TX] JH0+RPos+5
+#670    云台累计 +67.0000°
+[ 67.078s] [TX] JH0+RPos+5
+[ 67.156s] [TX] JH0+RPos+5
+[ 67.281s] [TX] JH0+RPos+5
+[ 67.281s] [RX] RPos Success!
+[ 67.375s] [TX] JH0+RPos+5
+[ 67.469s] [TX] JH0+RPos+5
+[ 67.563s] [TX] JH0+RPos+5
+[ 67.672s] [TX] JH0+RPos+5
+[ 67.766s] [TX] JH0+RPos+5
+[ 67.875s] [TX] JH0+RPos+5
+[ 67.969s] [TX] JH0+RPos+5
+#680    云台累计 +68.0000°
+[ 68.063s] [TX] JH0+RPos+5
+[ 68.188s] [TX] JH0+RPos+5
+[ 68.188s] [RX] RPos Success!
+[ 68.266s] [TX] JH0+RPos+5
+[ 68.375s] [TX] JH0+RPos+5
+[ 68.469s] [TX] JH0+RPos+5
+[ 68.578s] [TX] JH0+RPos+5
+[ 68.672s] [TX] JH0+RPos+5
+[ 68.766s] [TX] JH0+RPos+5
+[ 68.875s] [TX] JH0+RPos+5
+[ 68.969s] [TX] JH0+RPos+5
+#690    云台累计 +69.0000°
+[ 69.078s] [TX] JH0+RPos+5
+[ 69.172s] [TX] JH0+RPos+5
+[ 69.266s] [TX] JH0+RPos+5
+[ 69.375s] [TX] JH0+RPos+5
+[ 69.469s] [TX] JH0+RPos+5
+[ 69.578s] [TX] JH0+RPos+5
+[ 69.672s] [TX] JH0+RPos+5
+[ 69.766s] [TX] JH0+RPos+5
+[ 69.875s] [TX] JH0+RPos+5
+[ 69.969s] [TX] JH0+RPos+5
+#700    云台累计 +70.0000°
+[ 69.969s] [RX] RPos Success!
+[ 70.078s] [TX] JH0+RPos+5
+[ 70.172s] [TX] JH0+RPos+5
+[ 70.266s] [TX] JH0+RPos+5
+[ 70.375s] [TX] JH0+RPos+5
+[ 70.469s] [TX] JH0+RPos+5
+[ 70.469s] [RX] RPos Success!
+[ 70.578s] [TX] JH0+RPos+5
+[ 70.578s] [RX] RPos Success!
+[ 70.672s] [TX] JH0+RPos+5
+[ 70.766s] [TX] JH0+RPos+5
+[ 70.875s] [TX] JH0+RPos+5
+[ 70.875s] [RX] RPos Success!
+[ 70.969s] [TX] JH0+RPos+5
+#710    云台累计 +71.0000°
+[ 71.078s] [TX] JH0+RPos+5
+[ 71.078s] [RX] RPos Success!
+[ 71.172s] [TX] JH0+RPos+5
+[ 71.266s] [TX] JH0+RPos+5
+[ 71.375s] [TX] JH0+RPos+5
+[ 71.469s] [TX] JH0+RPos+5
+[ 71.594s] [TX] JH0+RPos+5
+[ 71.672s] [TX] JH0+RPos+5
+[ 71.672s] [RX] RPos Success!
+[ 71.766s] [TX] JH0+RPos+5
+[ 71.875s] [TX] JH0+RPos+5
+[ 71.969s] [TX] JH0+RPos+5
+#720    云台累计 +72.0000°
+[ 72.063s] [TX] JH0+RPos+5
+[ 72.172s] [TX] JH0+RPos+5
+[ 72.266s] [TX] JH0+RPos+5
+[ 72.266s] [RX] RPos Success!
+[ 72.375s] [TX] JH0+RPos+5
+[ 72.375s] [RX] RPos Success!
+[ 72.469s] [TX] JH0+RPos+5
+[ 72.578s] [TX] JH0+RPos+5
+[ 72.672s] [TX] JH0+RPos+5
+[ 72.781s] [TX] JH0+RPos+5
+[ 72.875s] [TX] JH0+RPos+5
+[ 72.969s] [TX] JH0+RPos+5
+#730    云台累计 +73.0000°
+[ 73.063s] [TX] JH0+RPos+5
+[ 73.172s] [TX] JH0+RPos+5
+[ 73.266s] [TX] JH0+RPos+5
+[ 73.375s] [TX] JH0+RPos+5
+[ 73.469s] [TX] JH0+RPos+5
+[ 73.469s] [RX] RPos Success!
+[ 73.578s] [TX] JH0+RPos+5
+[ 73.672s] [TX] JH0+RPos+5
+[ 73.781s] [TX] JH0+RPos+5
+[ 73.875s] [TX] JH0+RPos+5
+[ 73.969s] [TX] JH0+RPos+5
+#740    云台累计 +74.0000°
+[ 74.078s] [TX] JH0+RPos+5
+[ 74.172s] [TX] JH0+RPos+5
+[ 74.266s] [TX] JH0+RPos+5
+[ 74.375s] [TX] JH0+RPos+5
+[ 74.469s] [TX] JH0+RPos+5
+[ 74.578s] [TX] JH0+RPos+5
+[ 74.688s] [TX] JH0+RPos+5
+[ 74.766s] [TX] JH0+RPos+5
+[ 74.875s] [TX] JH0+RPos+5
+[ 74.969s] [TX] JH0+RPos+5
+#750    云台累计 +75.0000°
+[ 75.063s] [TX] JH0+RPos+5
+[ 75.172s] [TX] JH0+RPos+5
+[ 75.266s] [TX] JH0+RPos+5
+[ 75.375s] [TX] JH0+RPos+5
+[ 75.469s] [TX] JH0+RPos+5
+[ 75.469s] [RX] RPos Success!
+[ 75.578s] [TX] JH0+RPos+5
+[ 75.672s] [TX] JH0+RPos+5
+[ 75.766s] [TX] JH0+RPos+5
+[ 75.875s] [TX] JH0+RPos+5
+[ 75.969s] [TX] JH0+RPos+5
+#760    云台累计 +76.0000°
+[ 76.078s] [TX] JH0+RPos+5
+[ 76.156s] [TX] JH0+RPos+5
+[ 76.281s] [TX] JH0+RPos+5
+[ 76.375s] [TX] JH0+RPos+5
+[ 76.469s] [TX] JH0+RPos+5
+[ 76.563s] [TX] JH0+RPos+5
+[ 76.672s] [TX] JH0+RPos+5
+[ 76.766s] [TX] JH0+RPos+5
+[ 76.766s] [RX] RPos Success!
+[ 76.875s] [TX] JH0+RPos+5
+[ 76.875s] [RX] RPos Success!
+[ 76.969s] [TX] JH0+RPos+5
+#770    云台累计 +77.0000°
+[ 77.063s] [TX] JH0+RPos+5
+[ 77.172s] [TX] JH0+RPos+5
+[ 77.266s] [TX] JH0+RPos+5
+[ 77.375s] [TX] JH0+RPos+5
+[ 77.469s] [TX] JH0+RPos+5
+[ 77.578s] [TX] JH0+RPos+5
+[ 77.672s] [TX] JH0+RPos+5
+[ 77.672s] [RX] RPos Success!
+[ 77.781s] [TX] JH0+RPos+5
+[ 77.875s] [TX] JH0+RPos+5
+[ 77.969s] [TX] JH0+RPos+5
+#780    云台累计 +78.0000°
+[ 78.078s] [TX] JH0+RPos+5
+[ 78.078s] [RX] RPos Success!
+[ 78.172s] [TX] JH0+RPos+5
+[ 78.266s] [TX] JH0+RPos+5
+[ 78.375s] [TX] JH0+RPos+5
+[ 78.469s] [TX] JH0+RPos+5
+[ 78.563s] [TX] JH0+RPos+5
+[ 78.672s] [TX] JH0+RPos+5
+[ 78.672s] [RX] RPos Success!
+[ 78.781s] [TX] JH0+RPos+5
+[ 78.875s] [TX] JH0+RPos+5
+[ 78.969s] [TX] JH0+RPos+5
+#790    云台累计 +79.0000°
+[ 79.063s] [TX] JH0+RPos+5
+[ 79.172s] [TX] JH0+RPos+5
+[ 79.266s] [TX] JH0+RPos+5
+[ 79.375s] [TX] JH0+RPos+5
+[ 79.375s] [RX] RPos Success!
+[ 79.469s] [TX] JH0+RPos+5
+[ 79.578s] [TX] JH0+RPos+5
+[ 79.578s] [RX] RPos Success!
+[ 79.672s] [TX] JH0+RPos+5
+[ 79.781s] [TX] JH0+RPos+5
+[ 79.875s] [TX] JH0+RPos+5
+[ 79.969s] [TX] JH0+RPos+5
+#800    云台累计 +80.0000°
+[ 80.078s] [TX] JH0+RPos+5
+[ 80.172s] [TX] JH0+RPos+5
+[ 80.266s] [TX] JH0+RPos+5
+[ 80.375s] [TX] JH0+RPos+5
+[ 80.469s] [TX] JH0+RPos+5
+[ 80.563s] [TX] JH0+RPos+5
+[ 80.672s] [TX] JH0+RPos+5
+[ 80.781s] [TX] JH0+RPos+5
+[ 80.875s] [TX] JH0+RPos+5
+[ 80.969s] [TX] JH0+RPos+5
+#810    云台累计 +81.0000°
+[ 81.063s] [TX] JH0+RPos+5
+[ 81.172s] [TX] JH0+RPos+5
+[ 81.266s] [TX] JH0+RPos+5
+[ 81.375s] [TX] JH0+RPos+5
+[ 81.375s] [RX] RPos Success!
+[ 81.469s] [TX] JH0+RPos+5
+[ 81.578s] [TX] JH0+RPos+5
+[ 81.672s] [TX] JH0+RPos+5
+[ 81.766s] [TX] JH0+RPos+5
+[ 81.875s] [TX] JH0+RPos+5
+[ 81.984s] [TX] JH0+RPos+5
+#820    云台累计 +82.0000°
+[ 82.063s] [TX] JH0+RPos+5
+[ 82.172s] [TX] JH0+RPos+5
+[ 82.266s] [TX] JH0+RPos+5
+[ 82.375s] [TX] JH0+RPos+5
+[ 82.469s] [TX] JH0+RPos+5
+[ 82.563s] [TX] JH0+RPos+5
+[ 82.672s] [TX] JH0+RPos+5
+[ 82.766s] [TX] JH0+RPos+5
+[ 82.875s] [TX] JH0+RPos+5
+[ 82.984s] [TX] JH0+RPos+5
+#830    云台累计 +83.0000°
+[ 83.063s] [TX] JH0+RPos+5
+[ 83.188s] [TX] JH0+RPos+5
+[ 83.188s] [RX] RPos Success!
+[ 83.266s] [TX] JH0+RPos+5
+[ 83.375s] [TX] JH0+RPos+5
+[ 83.469s] [TX] JH0+RPos+5
+[ 83.578s] [TX] JH0+RPos+5
+[ 83.672s] [TX] JH0+RPos+5
+[ 83.781s] [TX] JH0+RPos+5
+[ 83.875s] [TX] JH0+RPos+5
+[ 83.969s] [TX] JH0+RPos+5
+#840    云台累计 +84.0000°
+[ 84.078s] [TX] JH0+RPos+5
+[ 84.172s] [TX] JH0+RPos+5
+[ 84.266s] [TX] JH0+RPos+5
+[ 84.375s] [TX] JH0+RPos+5
+[ 84.375s] [RX] RPos Success!
+[ 84.469s] [TX] JH0+RPos+5
+[ 84.563s] [TX] JH0+RPos+5
+[ 84.672s] [TX] JH0+RPos+5
+[ 84.672s] [RX] RPos Success!
+[ 84.766s] [TX] JH0+RPos+5
+[ 84.875s] [TX] JH0+RPos+5
+[ 84.984s] [TX] JH0+RPos+5
+#850    云台累计 +85.0000°
+[ 85.078s] [TX] JH0+RPos+5
+[ 85.172s] [TX] JH0+RPos+5
+[ 85.266s] [TX] JH0+RPos+5
+[ 85.375s] [TX] JH0+RPos+5
+[ 85.469s] [TX] JH0+RPos+5
+[ 85.563s] [TX] JH0+RPos+5
+[ 85.672s] [TX] JH0+RPos+5
+[ 85.766s] [TX] JH0+RPos+5
+[ 85.875s] [TX] JH0+RPos+5
+[ 85.984s] [TX] JH0+RPos+5
+#860    云台累计 +86.0000°
+[ 85.984s] [RX] RPos Success!
+[ 86.063s] [TX] JH0+RPos+5
+[ 86.172s] [TX] JH0+RPos+5
+[ 86.172s] [RX] RPos Success!
+[ 86.266s] [TX] JH0+RPos+5
+[ 86.375s] [TX] JH0+RPos+5
+[ 86.469s] [TX] JH0+RPos+5
+[ 86.563s] [TX] JH0+RPos+5
+[ 86.672s] [TX] JH0+RPos+5
+[ 86.672s] [RX] RPos Success!
+[ 86.766s] [TX] JH0+RPos+5
+[ 86.875s] [TX] JH0+RPos+5
+[ 86.969s] [TX] JH0+RPos+5
+#870    云台累计 +87.0000°
+[ 87.078s] [TX] JH0+RPos+5
+[ 87.188s] [TX] JH0+RPos+5
+[ 87.266s] [TX] JH0+RPos+5
+[ 87.375s] [TX] JH0+RPos+5
+[ 87.469s] [TX] JH0+RPos+5
+[ 87.469s] [RX] RPos Success!
+[ 87.563s] [TX] JH0+RPos+5
+[ 87.672s] [TX] JH0+RPos+5
+[ 87.766s] [TX] JH0+RPos+5
+[ 87.875s] [TX] JH0+RPos+5
+[ 87.969s] [TX] JH0+RPos+5
+#880    云台累计 +88.0000°
+[ 88.078s] [TX] JH0+RPos+5
+[ 88.078s] [RX] RPos Success!
+[ 88.172s] [TX] JH0+RPos+5
+[ 88.266s] [TX] JH0+RPos+5
+[ 88.391s] [TX] JH0+RPos+5
+[ 88.469s] [TX] JH0+RPos+5
+[ 88.578s] [TX] JH0+RPos+5
+[ 88.672s] [TX] JH0+RPos+5
+[ 88.766s] [TX] JH0+RPos+5
+[ 88.875s] [TX] JH0+RPos+5
+[ 88.969s] [TX] JH0+RPos+5
+#890    云台累计 +89.0000°
+[ 89.063s] [TX] JH0+RPos+5
+[ 89.172s] [TX] JH0+RPos+5
+[ 89.281s] [TX] JH0+RPos+5
+[ 89.375s] [TX] JH0+RPos+5
+[ 89.469s] [TX] JH0+RPos+5
+[ 89.578s] [TX] JH0+RPos+5
+[ 89.672s] [TX] JH0+RPos+5
+[ 89.766s] [TX] JH0+RPos+5
+[ 89.875s] [TX] JH0+RPos+5
+[ 89.969s] [TX] JH0+RPos+5
+#900    云台累计 +90.0000°
+[ 90.063s] [TX] JH0+RPos+5
+[ 90.172s] [TX] JH0+RPos+5
+[ 90.266s] [TX] JH0+RPos+5
+[ 90.375s] [TX] JH0+RPos+5
+[ 90.469s] [TX] JH0+RPos+5
+[ 90.563s] [TX] JH0+RPos+5
+[ 90.688s] [TX] JH0+RPos+5
+[ 90.688s] [RX] RPos Success!
+[ 90.750s] [TX] JH0+RPos+5
+[ 90.891s] [TX] JH0+RPos+5
+[ 90.969s] [TX] JH0+RPos+5
+#910    云台累计 +91.0000°
+[ 91.063s] [TX] JH0+RPos+5
+[ 91.172s] [TX] JH0+RPos+5
+[ 91.266s] [TX] JH0+RPos+5
+[ 91.375s] [TX] JH0+RPos+5
+[ 91.375s] [RX] RPos Success!
+[ 91.469s] [TX] JH0+RPos+5
+[ 91.563s] [TX] JH0+RPos+5
+[ 91.672s] [TX] JH0+RPos+5
+[ 91.672s] [RX] RPos Success!
+[ 91.766s] [TX] JH0+RPos+5
+[ 91.875s] [TX] JH0+RPos+5
+[ 91.969s] [TX] JH0+RPos+5
+#920    云台累计 +92.0000°
+[ 91.969s] [RX] RPos Success!
+[ 92.078s] [TX] JH0+RPos+5
+[ 92.172s] [TX] JH0+RPos+5
+[ 92.172s] [RX] RPos Success!
+[ 92.281s] [TX] JH0+RPos+5
+[ 92.375s] [TX] JH0+RPos+5
+[ 92.469s] [TX] JH0+RPos+5
+[ 92.578s] [TX] JH0+RPos+5
+[ 92.578s] [RX] RPos Success!
+[ 92.672s] [TX] JH0+RPos+5
+[ 92.766s] [TX] JH0+RPos+5
+[ 92.875s] [TX] JH0+RPos+5
+[ 92.969s] [TX] JH0+RPos+5
+#930    云台累计 +93.0000°
+[ 93.078s] [TX] JH0+RPos+5
+[ 93.172s] [TX] JH0+RPos+5
+[ 93.172s] [RX] RPos Success!
+[ 93.266s] [TX] JH0+RPos+5
+[ 93.375s] [TX] JH0+RPos+5
+[ 93.469s] [TX] JH0+RPos+5
+[ 93.469s] [RX] RPos Success!
+[ 93.578s] [TX] JH0+RPos+5
+[ 93.672s] [TX] JH0+RPos+5
+[ 93.766s] [TX] JH0+RPos+5
+[ 93.875s] [TX] JH0+RPos+5
+[ 93.875s] [RX] RPos Success!
+[ 93.969s] [TX] JH0+RPos+5
+#940    云台累计 +94.0000°
+[ 94.063s] [TX] JH0+RPos+5
+[ 94.172s] [TX] JH0+RPos+5
+[ 94.266s] [TX] JH0+RPos+5
+[ 94.375s] [TX] JH0+RPos+5
+[ 94.469s] [TX] JH0+RPos+5
+[ 94.563s] [TX] JH0+RPos+5
+[ 94.688s] [TX] JH0+RPos+5
+[ 94.766s] [TX] JH0+RPos+5
+[ 94.875s] [TX] JH0+RPos+5
+[ 94.969s] [TX] JH0+RPos+5
+#950    云台累计 +95.0000°
+[ 95.078s] [TX] JH0+RPos+5
+[ 95.172s] [TX] JH0+RPos+5
+[ 95.266s] [TX] JH0+RPos+5
+[ 95.375s] [TX] JH0+RPos+5
+[ 95.469s] [TX] JH0+RPos+5
+[ 95.563s] [TX] JH0+RPos+5
+[ 95.688s] [TX] JH0+RPos+5
+[ 95.688s] [RX] RPos Success!
+[ 95.766s] [TX] JH0+RPos+5
+[ 95.875s] [TX] JH0+RPos+5
+[ 95.969s] [TX] JH0+RPos+5
+#960    云台累计 +96.0000°
+[ 96.078s] [TX] JH0+RPos+5
+[ 96.172s] [TX] JH0+RPos+5
+[ 96.172s] [RX] RPos Success!
+[ 96.266s] [TX] JH0+RPos+5
+[ 96.375s] [TX] JH0+RPos+5
+[ 96.469s] [TX] JH0+RPos+5
+[ 96.563s] [TX] JH0+RPos+5
+[ 96.672s] [TX] JH0+RPos+5
+[ 96.766s] [TX] JH0+RPos+5
+[ 96.875s] [TX] JH0+RPos+5
+[ 96.969s] [TX] JH0+RPos+5
+#970    云台累计 +97.0000°
+[ 97.078s] [TX] JH0+RPos+5
+[ 97.172s] [TX] JH0+RPos+5
+[ 97.266s] [TX] JH0+RPos+5
+[ 97.375s] [TX] JH0+RPos+5
+[ 97.469s] [TX] JH0+RPos+5
+[ 97.563s] [TX] JH0+RPos+5
+[ 97.672s] [TX] JH0+RPos+5
+[ 97.766s] [TX] JH0+RPos+5
+[ 97.875s] [TX] JH0+RPos+5
+[ 97.875s] [RX] RPos Success!
+[ 97.969s] [TX] JH0+RPos+5
+#980    云台累计 +98.0000°
+[ 98.078s] [TX] JH0+RPos+5
+[ 98.172s] [TX] JH0+RPos+5
+[ 98.281s] [TX] JH0+RPos+5
+[ 98.375s] [TX] JH0+RPos+5
+[ 98.469s] [TX] JH0+RPos+5
+[ 98.578s] [TX] JH0+RPos+5
+[ 98.578s] [RX] RPos Success!
+[ 98.672s] [TX] JH0+RPos+5
+[ 98.766s] [TX] JH0+RPos+5
+[ 98.875s] [TX] JH0+RPos+5
+[ 98.875s] [RX] RPos Success!
+[ 98.969s] [TX] JH0+RPos+5
+#990    云台累计 +99.0000°
+[ 99.063s] [TX] JH0+RPos+5
+[ 99.172s] [TX] JH0+RPos+5
+[ 99.266s] [TX] JH0+RPos+5
+[ 99.375s] [TX] JH0+RPos+5
+[ 99.484s] [TX] JH0+RPos+5
+[ 99.563s] [TX] JH0+RPos+5
+[ 99.672s] [TX] JH0+RPos+5
+[ 99.672s] [RX] RPos Success!
+[ 99.766s] [TX] JH0+RPos+5
+[ 99.875s] [TX] JH0+RPos+5
+[ 99.969s] [TX] JH0+RPos+5
+#1000   云台累计 +100.0000°
+[100.078s] [TX] JH0+RPos+5
+[100.172s] [TX] JH0+RPos+5
+[100.266s] [TX] JH0+RPos+5
+[100.375s] [TX] JH0+RPos+5
+[100.375s] [RX] RPos Success!
+[100.469s] [TX] JH0+RPos+5
+[100.578s] [TX] JH0+RPos+5
+[100.688s] [TX] JH0+RPos+5
+[100.766s] [TX] JH0+RPos+5
+[100.875s] [TX] JH0+RPos+5
+[100.875s] [RX] RPos Success!
+[100.969s] [TX] JH0+RPos+5
+#1010   云台累计 +101.0000°
+[101.078s] [TX] JH0+RPos+5
+[101.078s] [RX] RPos Success!
+[101.172s] [TX] JH0+RPos+5
+[101.266s] [TX] JH0+RPos+5
+[101.375s] [TX] JH0+RPos+5
+[101.484s] [TX] JH0+RPos+5
+[101.563s] [TX] JH0+RPos+5
+[101.672s] [TX] JH0+RPos+5
+[101.766s] [TX] JH0+RPos+5
+[101.875s] [TX] JH0+RPos+5
+[101.969s] [TX] JH0+RPos+5
+#1020   云台累计 +102.0000°
+[102.063s] [TX] JH0+RPos+5
+[102.172s] [TX] JH0+RPos+5
+[102.172s] [RX] RPos Success!
+[102.266s] [TX] JH0+RPos+5
+[102.391s] [TX] JH0+RPos+5
+[102.391s] [RX] RPos Success!
+[102.469s] [TX] JH0+RPos+5
+[102.578s] [TX] JH0+RPos+5
+[102.672s] [TX] JH0+RPos+5
+[102.766s] [TX] JH0+RPos+5
+[102.875s] [TX] JH0+RPos+5
+[102.969s] [TX] JH0+RPos+5
+#1030   云台累计 +103.0000°
+[103.078s] [TX] JH0+RPos+5
+[103.172s] [TX] JH0+RPos+5
+[103.266s] [TX] JH0+RPos+5
+[103.375s] [TX] JH0+RPos+5
+[103.469s] [TX] JH0+RPos+5
+[103.578s] [TX] JH0+RPos+5
+[103.672s] [TX] JH0+RPos+5
+[103.766s] [TX] JH0+RPos+5
+[103.875s] [TX] JH0+RPos+5
+[103.969s] [TX] JH0+RPos+5
+#1040   云台累计 +104.0000°
+[104.078s] [TX] JH0+RPos+5
+[104.188s] [TX] JH0+RPos+5
+[104.266s] [TX] JH0+RPos+5
+[104.375s] [TX] JH0+RPos+5
+[104.469s] [TX] JH0+RPos+5
+[104.578s] [TX] JH0+RPos+5
+[104.672s] [TX] JH0+RPos+5
+[104.766s] [TX] JH0+RPos+5
+[104.875s] [TX] JH0+RPos+5
+[104.969s] [TX] JH0+RPos+5
+#1050   云台累计 +105.0000°
+[105.063s] [TX] JH0+RPos+5
+[105.172s] [TX] JH0+RPos+5
+[105.266s] [TX] JH0+RPos+5
+[105.391s] [TX] JH0+RPos+5
+[105.469s] [TX] JH0+RPos+5
+[105.563s] [TX] JH0+RPos+5
+[105.672s] [TX] JH0+RPos+5
+[105.766s] [TX] JH0+RPos+5
+[105.875s] [TX] JH0+RPos+5
+[105.969s] [TX] JH0+RPos+5
+#1060   云台累计 +106.0000°
+[106.063s] [TX] JH0+RPos+5
+[106.172s] [TX] JH0+RPos+5
+[106.266s] [TX] JH0+RPos+5
+[106.375s] [TX] JH0+RPos+5
+[106.484s] [TX] JH0+RPos+5
+[106.563s] [TX] JH0+RPos+5
+[106.672s] [TX] JH0+RPos+5
+[106.672s] [RX] RPos Success!
+[106.766s] [TX] JH0+RPos+5
+[106.875s] [TX] JH0+RPos+5
+[106.969s] [TX] JH0+RPos+5
+#1070   云台累计 +107.0000°
+[107.063s] [TX] JH0+RPos+5
+[107.172s] [TX] JH0+RPos+5
+[107.266s] [TX] JH0+RPos+5
+[107.375s] [TX] JH0+RPos+5
+[107.375s] [RX] RPos Success!
+[107.469s] [TX] JH0+RPos+5
+[107.578s] [TX] JH0+RPos+5
+[107.578s] [RX] RPos Success!
+[107.672s] [TX] JH0+RPos+5
+[107.781s] [TX] JH0+RPos+5
+[107.875s] [TX] JH0+RPos+5
+[107.969s] [TX] JH0+RPos+5
+#1080   云台累计 +108.0000°
+[108.078s] [TX] JH0+RPos+5
+[108.172s] [TX] JH0+RPos+5
+[108.266s] [TX] JH0+RPos+5
+[108.375s] [TX] JH0+RPos+5
+[108.469s] [TX] JH0+RPos+5
+[108.578s] [TX] JH0+RPos+5
+[108.672s] [TX] JH0+RPos+5
+[108.766s] [TX] JH0+RPos+5
+[108.859s] [TX] JH0+RPos+5
+[108.969s] [TX] JH0+RPos+5
+#1090   云台累计 +109.0000°
+[109.078s] [TX] JH0+RPos+5
+[109.172s] [TX] JH0+RPos+5
+[109.281s] [TX] JH0+RPos+5
+[109.375s] [TX] JH0+RPos+5
+[109.469s] [TX] JH0+RPos+5
+[109.578s] [TX] JH0+RPos+5
+[109.578s] [RX] RPos Success!
+[109.672s] [TX] JH0+RPos+5
+[109.766s] [TX] JH0+RPos+5
+[109.875s] [TX] JH0+RPos+5
+[109.984s] [TX] JH0+RPos+5
+#1100   云台累计 +110.0000°
+[110.063s] [TX] JH0+RPos+5
+[110.172s] [TX] JH0+RPos+5
+[110.266s] [TX] JH0+RPos+5
+[110.375s] [TX] JH0+RPos+5
+[110.469s] [TX] JH0+RPos+5
+[110.578s] [TX] JH0+RPos+5
+[110.672s] [TX] JH0+RPos+5
+[110.766s] [TX] JH0+RPos+5
+[110.875s] [TX] JH0+RPos+5
+[110.969s] [TX] JH0+RPos+5
+#1110   云台累计 +111.0000°
+[111.078s] [TX] JH0+RPos+5
+[111.172s] [TX] JH0+RPos+5
+[111.266s] [TX] JH0+RPos+5
+[111.375s] [TX] JH0+RPos+5
+[111.375s] [RX] RPos Success!
+[111.469s] [TX] JH0+RPos+5
+[111.594s] [TX] JH0+RPos+5
+[111.672s] [TX] JH0+RPos+5
+[111.766s] [TX] JH0+RPos+5
+[111.875s] [TX] JH0+RPos+5
+[111.969s] [TX] JH0+RPos+5
+#1120   云台累计 +112.0000°
+[112.078s] [TX] JH0+RPos+5
+[112.172s] [TX] JH0+RPos+5
+[112.266s] [TX] JH0+RPos+5
+[112.375s] [TX] JH0+RPos+5
+[112.469s] [TX] JH0+RPos+5
+[112.578s] [TX] JH0+RPos+5
+[112.672s] [TX] JH0+RPos+5
+[112.766s] [TX] JH0+RPos+5
+[112.875s] [TX] JH0+RPos+5
+[112.969s] [TX] JH0+RPos+5
+#1130   云台累计 +113.0000°
+[113.078s] [TX] JH0+RPos+5
+[113.172s] [TX] JH0+RPos+5
+[113.266s] [TX] JH0+RPos+5
+[113.375s] [TX] JH0+RPos+5
+[113.469s] [TX] JH0+RPos+5
+[113.578s] [TX] JH0+RPos+5
+[113.672s] [TX] JH0+RPos+5
+[113.766s] [TX] JH0+RPos+5
+[113.875s] [TX] JH0+RPos+5
+[113.875s] [RX] RPos Success!
+[113.969s] [TX] JH0+RPos+5
+#1140   云台累计 +114.0000°
+[114.078s] [TX] JH0+RPos+5
+[114.172s] [TX] JH0+RPos+5
+[114.266s] [TX] JH0+RPos+5
+[114.375s] [TX] JH0+RPos+5
+[114.469s] [TX] JH0+RPos+5
+[114.578s] [TX] JH0+RPos+5
+[114.578s] [RX] RPos Success!
+[114.688s] [TX] JH0+RPos+5
+[114.766s] [TX] JH0+RPos+5
+[114.875s] [TX] JH0+RPos+5
+[114.969s] [TX] JH0+RPos+5
+#1150   云台累计 +115.0000°
+[115.063s] [TX] JH0+RPos+5
+[115.172s] [TX] JH0+RPos+5
+[115.266s] [TX] JH0+RPos+5
+[115.375s] [TX] JH0+RPos+5
+[115.469s] [TX] JH0+RPos+5
+[115.563s] [TX] JH0+RPos+5
+[115.688s] [TX] JH0+RPos+5
+[115.766s] [TX] JH0+RPos+5
+[115.875s] [TX] JH0+RPos+5
+[115.875s] [RX] RPos Success!
+[115.969s] [TX] JH0+RPos+5
+#1160   云台累计 +116.0000°
+[116.063s] [TX] JH0+RPos+5
+[116.172s] [TX] JH0+RPos+5
+[116.266s] [TX] JH0+RPos+5
+[116.375s] [TX] JH0+RPos+5
+[116.469s] [TX] JH0+RPos+5
+[116.578s] [TX] JH0+RPos+5
+[116.672s] [TX] JH0+RPos+5
+[116.766s] [TX] JH0+RPos+5
+[116.875s] [TX] JH0+RPos+5
+[116.969s] [TX] JH0+RPos+5
+#1170   云台累计 +117.0000°
+[117.078s] [TX] JH0+RPos+5
+[117.172s] [TX] JH0+RPos+5
+[117.266s] [TX] JH0+RPos+5
+[117.375s] [TX] JH0+RPos+5
+[117.469s] [TX] JH0+RPos+5
+[117.578s] [TX] JH0+RPos+5
+[117.672s] [TX] JH0+RPos+5
+[117.766s] [TX] JH0+RPos+5
+[117.875s] [TX] JH0+RPos+5
+[117.969s] [TX] JH0+RPos+5
+#1180   云台累计 +118.0000°
+[118.063s] [TX] JH0+RPos+5
+[118.172s] [TX] JH0+RPos+5
+[118.172s] [RX] RPos Success!
+[118.266s] [TX] JH0+RPos+5
+[118.375s] [TX] JH0+RPos+5
+[118.469s] [TX] JH0+RPos+5
+[118.469s] [RX] RPos Success!
+[118.578s] [TX] JH0+RPos+5
+[118.672s] [TX] JH0+RPos+5
+[118.766s] [TX] JH0+RPos+5
+[118.875s] [TX] JH0+RPos+5
+[118.969s] [TX] JH0+RPos+5
+#1190   云台累计 +119.0000°
+[119.063s] [TX] JH0+RPos+5
+[119.172s] [TX] JH0+RPos+5
+[119.266s] [TX] JH0+RPos+5
+[119.375s] [TX] JH0+RPos+5
+[119.469s] [TX] JH0+RPos+5
+[119.563s] [TX] JH0+RPos+5
+[119.688s] [TX] JH0+RPos+5
+[119.766s] [TX] JH0+RPos+5
+[119.875s] [TX] JH0+RPos+5
+[119.969s] [TX] JH0+RPos+5
+#1200   云台累计 +120.0000°
+[120.078s] [TX] JH0+RPos+5
+[120.172s] [TX] JH0+RPos+5
+[120.266s] [TX] JH0+RPos+5
+[120.375s] [TX] JH0+RPos+5
+[120.375s] [RX] RPos Success!
+[120.469s] [TX] JH0+RPos+5
+[120.578s] [TX] JH0+RPos+5
+[120.672s] [TX] JH0+RPos+5
+[120.781s] [TX] JH0+RPos+5
+[120.875s] [TX] JH0+RPos+5
+[120.969s] [TX] JH0+RPos+5
+#1210   云台累计 +121.0000°
+[121.078s] [TX] JH0+RPos+5
+[121.078s] [RX] RPos Success!
+[121.172s] [TX] JH0+RPos+5
+[121.266s] [TX] JH0+RPos+5
+[121.375s] [TX] JH0+RPos+5
+[121.469s] [TX] JH0+RPos+5
+[121.578s] [TX] JH0+RPos+5
+[121.672s] [TX] JH0+RPos+5
+[121.766s] [TX] JH0+RPos+5
+[121.875s] [TX] JH0+RPos+5
+[121.984s] [TX] JH0+RPos+5
+#1220   云台累计 +122.0000°
+[122.063s] [TX] JH0+RPos+5
+[122.172s] [TX] JH0+RPos+5
+[122.172s] [RX] RPos Success!
+[122.266s] [TX] JH0+RPos+5
+[122.375s] [TX] JH0+RPos+5
+[122.469s] [TX] JH0+RPos+5
+[122.578s] [TX] JH0+RPos+5
+[122.672s] [TX] JH0+RPos+5
+[122.766s] [TX] JH0+RPos+5
+[122.875s] [TX] JH0+RPos+5
+[122.969s] [TX] JH0+RPos+5
+#1230   云台累计 +123.0000°
+[123.063s] [TX] JH0+RPos+5
+[123.172s] [TX] JH0+RPos+5
+[123.266s] [TX] JH0+RPos+5
+[123.375s] [TX] JH0+RPos+5
+[123.469s] [TX] JH0+RPos+5
+[123.578s] [TX] JH0+RPos+5
+[123.672s] [TX] JH0+RPos+5
+[123.781s] [TX] JH0+RPos+5
+[123.875s] [TX] JH0+RPos+5
+[123.969s] [TX] JH0+RPos+5
+#1240   云台累计 +124.0000°
+[124.063s] [TX] JH0+RPos+5
+[124.172s] [TX] JH0+RPos+5
+[124.266s] [TX] JH0+RPos+5
+[124.375s] [TX] JH0+RPos+5
+[124.469s] [TX] JH0+RPos+5
+[124.578s] [TX] JH0+RPos+5
+[124.672s] [TX] JH0+RPos+5
+[124.766s] [TX] JH0+RPos+5
+[124.891s] [TX] JH0+RPos+5
+[124.969s] [TX] JH0+RPos+5
+#1250   云台累计 +125.0000°
+[125.078s] [TX] JH0+RPos+5
+[125.172s] [TX] JH0+RPos+5
+[125.266s] [TX] JH0+RPos+5
+[125.375s] [TX] JH0+RPos+5
+[125.469s] [TX] JH0+RPos+5
+[125.563s] [TX] JH0+RPos+5
+[125.672s] [TX] JH0+RPos+5
+[125.766s] [TX] JH0+RPos+5
+[125.875s] [TX] JH0+RPos+5
+[125.984s] [TX] JH0+RPos+5
+#1260   云台累计 +126.0000°
+[126.078s] [TX] JH0+RPos+5
+[126.172s] [TX] JH0+RPos+5
+[126.266s] [TX] JH0+RPos+5
+[126.375s] [TX] JH0+RPos+5
+[126.469s] [TX] JH0+RPos+5
+[126.578s] [TX] JH0+RPos+5
+[126.672s] [TX] JH0+RPos+5
+[126.766s] [TX] JH0+RPos+5
+[126.875s] [TX] JH0+RPos+5
+[126.969s] [TX] JH0+RPos+5
+#1270   云台累计 +127.0000°
+[127.078s] [TX] JH0+RPos+5
+[127.172s] [TX] JH0+RPos+5
+[127.266s] [TX] JH0+RPos+5
+[127.375s] [TX] JH0+RPos+5
+[127.469s] [TX] JH0+RPos+5
+[127.578s] [TX] JH0+RPos+5
+[127.578s] [RX] RPos Success!
+[127.672s] [TX] JH0+RPos+5
+[127.766s] [TX] JH0+RPos+5
+[127.875s] [TX] JH0+RPos+5
+[127.875s] [RX] RPos Success!
+[127.969s] [TX] JH0+RPos+5
+#1280   云台累计 +128.0000°
+[128.078s] [TX] JH0+RPos+5
+[128.172s] [TX] JH0+RPos+5
+[128.266s] [TX] JH0+RPos+5
+[128.375s] [TX] JH0+RPos+5
+[128.469s] [TX] JH0+RPos+5
+[128.563s] [TX] JH0+RPos+5
+[128.672s] [TX] JH0+RPos+5
+[128.766s] [TX] JH0+RPos+5
+[128.875s] [TX] JH0+RPos+5
+[128.969s] [TX] JH0+RPos+5
+#1290   云台累计 +129.0000°
+[129.078s] [TX] JH0+RPos+5
+[129.188s] [TX] JH0+RPos+5
+[129.266s] [TX] JH0+RPos+5
+[129.375s] [TX] JH0+RPos+5
+[129.375s] [RX] RPos Success!
+[129.469s] [TX] JH0+RPos+5
+[129.578s] [TX] JH0+RPos+5
+[129.672s] [TX] JH0+RPos+5
+[129.766s] [TX] JH0+RPos+5
+[129.875s] [TX] JH0+RPos+5
+[129.875s] [RX] RPos Success!
+[129.969s] [TX] JH0+RPos+5
+#1300   云台累计 +130.0000°
+[130.063s] [TX] JH0+RPos+5
+[130.172s] [TX] JH0+RPos+5
+[130.266s] [TX] JH0+RPos+5
+[130.375s] [TX] JH0+RPos+5
+[130.484s] [TX] JH0+RPos+5
+[130.563s] [TX] JH0+RPos+5
+[130.688s] [TX] JH0+RPos+5
+[130.766s] [TX] JH0+RPos+5
+[130.875s] [TX] JH0+RPos+5
+[130.969s] [TX] JH0+RPos+5
+#1310   云台累计 +131.0000°
+[131.063s] [TX] JH0+RPos+5
+[131.172s] [TX] JH0+RPos+5
+[131.266s] [TX] JH0+RPos+5
+[131.266s] [RX] RPos Success!
+[131.375s] [TX] JH0+RPos+5
+[131.484s] [TX] JH0+RPos+5
+[131.563s] [TX] JH0+RPos+5
+[131.688s] [TX] JH0+RPos+5
+[131.766s] [TX] JH0+RPos+5
+[131.766s] [RX] RPos Success!
+[131.875s] [TX] JH0+RPos+5
+[131.969s] [TX] JH0+RPos+5
+#1320   云台累计 +132.0000°
+[132.078s] [TX] JH0+RPos+5
+[132.078s] [RX] RPos Success!
+[132.172s] [TX] JH0+RPos+5
+[132.266s] [TX] JH0+RPos+5
+[132.375s] [TX] JH0+RPos+5
+[132.469s] [TX] JH0+RPos+5
+[132.578s] [TX] JH0+RPos+5
+[132.656s] [TX] JH0+RPos+5
+[132.781s] [TX] JH0+RPos+5
+[132.875s] [TX] JH0+RPos+5
+[132.969s] [TX] JH0+RPos+5
+#1330   云台累计 +133.0000°
+[133.078s] [TX] JH0+RPos+5
+[133.172s] [TX] JH0+RPos+5
+[133.266s] [TX] JH0+RPos+5
+[133.375s] [TX] JH0+RPos+5
+[133.469s] [TX] JH0+RPos+5
+[133.563s] [TX] JH0+RPos+5
+[133.672s] [TX] JH0+RPos+5
+[133.766s] [TX] JH0+RPos+5
+[133.875s] [TX] JH0+RPos+5
+[133.875s] [RX] RPos Success!
+[133.969s] [TX] JH0+RPos+5
+#1340   云台累计 +134.0000°
+[134.063s] [TX] JH0+RPos+5
+[134.172s] [TX] JH0+RPos+5
+[134.281s] [TX] JH0+RPos+5
+[134.375s] [TX] JH0+RPos+5
+[134.469s] [TX] JH0+RPos+5
+[134.578s] [TX] JH0+RPos+5
+[134.578s] [RX] RPos Success!
+[134.672s] [TX] JH0+RPos+5
+[134.766s] [TX] JH0+RPos+5
+[134.875s] [TX] JH0+RPos+5
+[134.969s] [TX] JH0+RPos+5
+#1350   云台累计 +135.0000°
+[135.063s] [TX] JH0+RPos+5
+[135.172s] [TX] JH0+RPos+5
+[135.266s] [TX] JH0+RPos+5
+[135.375s] [TX] JH0+RPos+5
+[135.469s] [TX] JH0+RPos+5
+[135.578s] [TX] JH0+RPos+5
+[135.672s] [TX] JH0+RPos+5
+[135.766s] [TX] JH0+RPos+5
+[135.891s] [TX] JH0+RPos+5
+[135.969s] [TX] JH0+RPos+5
+#1360   云台累计 +136.0000°
+[136.078s] [TX] JH0+RPos+5
+[136.172s] [TX] JH0+RPos+5
+[136.266s] [TX] JH0+RPos+5
+[136.375s] [TX] JH0+RPos+5
+[136.375s] [RX] RPos Success!
+[136.469s] [TX] JH0+RPos+5
+[136.563s] [TX] JH0+RPos+5
+[136.672s] [TX] JH0+RPos+5
+[136.766s] [TX] JH0+RPos+5
+[136.891s] [TX] JH0+RPos+5
+[136.969s] [TX] JH0+RPos+5
+#1370   云台累计 +137.0000°
+[137.063s] [TX] JH0+RPos+5
+[137.172s] [TX] JH0+RPos+5
+[137.266s] [TX] JH0+RPos+5
+[137.375s] [TX] JH0+RPos+5
+[137.469s] [TX] JH0+RPos+5
+[137.563s] [TX] JH0+RPos+5
+[137.672s] [TX] JH0+RPos+5
+[137.766s] [TX] JH0+RPos+5
+[137.875s] [TX] JH0+RPos+5
+[137.969s] [TX] JH0+RPos+5
+#1380   云台累计 +138.0000°
+[138.094s] [TX] JH0+RPos+5
+[138.172s] [TX] JH0+RPos+5
+[138.266s] [TX] JH0+RPos+5
+[138.375s] [TX] JH0+RPos+5
+[138.469s] [TX] JH0+RPos+5
+[138.469s] [RX] RPos Success!
+[138.578s] [TX] JH0+RPos+5
+[138.672s] [TX] JH0+RPos+5
+[138.766s] [TX] JH0+RPos+5
+[138.875s] [TX] JH0+RPos+5
+[138.969s] [TX] JH0+RPos+5
+#1390   云台累计 +139.0000°
+[138.969s] [RX] RPos Success!
+[139.063s] [TX] JH0+RPos+5
+[139.188s] [TX] JH0+RPos+5
+[139.188s] [RX] RPos Success!
+[139.266s] [TX] JH0+RPos+5
+[139.375s] [TX] JH0+RPos+5
+[139.375s] [RX] RPos Success!
+[139.469s] [TX] JH0+RPos+5
+[139.563s] [TX] JH0+RPos+5
+[139.672s] [TX] JH0+RPos+5
+[139.766s] [TX] JH0+RPos+5
+[139.875s] [TX] JH0+RPos+5
+[139.969s] [TX] JH0+RPos+5
+#1400   云台累计 +140.0000°
+[140.078s] [TX] JH0+RPos+5
+[140.172s] [TX] JH0+RPos+5
+[140.266s] [TX] JH0+RPos+5
+[140.375s] [TX] JH0+RPos+5
+[140.469s] [TX] JH0+RPos+5
+[140.578s] [TX] JH0+RPos+5
+[140.672s] [TX] JH0+RPos+5
+[140.766s] [TX] JH0+RPos+5
+[140.891s] [TX] JH0+RPos+5
+[140.969s] [TX] JH0+RPos+5
+#1410   云台累计 +141.0000°
+[141.078s] [TX] JH0+RPos+5
+[141.078s] [RX] RPos Success!
+[141.172s] [TX] JH0+RPos+5
+[141.266s] [TX] JH0+RPos+5
+[141.375s] [TX] JH0+RPos+5
+[141.469s] [TX] JH0+RPos+5
+[141.578s] [TX] JH0+RPos+5
+[141.672s] [TX] JH0+RPos+5
+[141.766s] [TX] JH0+RPos+5
+[141.875s] [TX] JH0+RPos+5
+[141.969s] [TX] JH0+RPos+5
+#1420   云台累计 +142.0000°
+[142.078s] [TX] JH0+RPos+5
+[142.172s] [TX] JH0+RPos+5
+[142.172s] [RX] RPos Success!
+[142.281s] [TX] JH0+RPos+5
+[142.375s] [TX] JH0+RPos+5
+[142.469s] [TX] JH0+RPos+5
+[142.578s] [TX] JH0+RPos+5
+[142.672s] [TX] JH0+RPos+5
+[142.766s] [TX] JH0+RPos+5
+[142.875s] [TX] JH0+RPos+5
+[142.969s] [TX] JH0+RPos+5
+#1430   云台累计 +143.0000°
+[143.063s] [TX] JH0+RPos+5
+[143.172s] [TX] JH0+RPos+5
+[143.266s] [TX] JH0+RPos+5
+[143.375s] [TX] JH0+RPos+5
+[143.469s] [TX] JH0+RPos+5
+[143.563s] [TX] JH0+RPos+5
+[143.672s] [TX] JH0+RPos+5
+[143.766s] [TX] JH0+RPos+5
+[143.891s] [TX] JH0+RPos+5
+[143.969s] [TX] JH0+RPos+5
+#1440   云台累计 +144.0000°
+[144.063s] [TX] JH0+RPos+5
+[144.172s] [TX] JH0+RPos+5
+[144.266s] [TX] JH0+RPos+5
+[144.375s] [TX] JH0+RPos+5
+[144.469s] [TX] JH0+RPos+5
+[144.578s] [TX] JH0+RPos+5
+[144.672s] [TX] JH0+RPos+5
+[144.766s] [TX] JH0+RPos+5
+[144.875s] [TX] JH0+RPos+5
+[144.969s] [TX] JH0+RPos+5
+#1450   云台累计 +145.0000°
+[145.063s] [TX] JH0+RPos+5
+[145.172s] [TX] JH0+RPos+5
+[145.281s] [TX] JH0+RPos+5
+[145.375s] [TX] JH0+RPos+5
+[145.469s] [TX] JH0+RPos+5
+[145.563s] [TX] JH0+RPos+5
+[145.672s] [TX] JH0+RPos+5
+[145.766s] [TX] JH0+RPos+5
+[145.875s] [TX] JH0+RPos+5
+[145.969s] [TX] JH0+RPos+5
+#1460   云台累计 +146.0000°
+[145.969s] [RX] RPos Success!
+[146.063s] [TX] JH0+RPos+5
+[146.172s] [TX] JH0+RPos+5
+[146.266s] [TX] JH0+RPos+5
+[146.375s] [TX] JH0+RPos+5
+[146.469s] [TX] JH0+RPos+5
+[146.563s] [TX] JH0+RPos+5
+[146.672s] [TX] JH0+RPos+5
+[146.781s] [TX] JH0+RPos+5
+[146.875s] [TX] JH0+RPos+5
+[146.969s] [TX] JH0+RPos+5
+#1470   云台累计 +147.0000°
+[147.078s] [TX] JH0+RPos+5
+[147.172s] [TX] JH0+RPos+5
+[147.266s] [TX] JH0+RPos+5
+[147.375s] [TX] JH0+RPos+5
+[147.469s] [TX] JH0+RPos+5
+[147.563s] [TX] JH0+RPos+5
+[147.672s] [TX] JH0+RPos+5
+[147.766s] [TX] JH0+RPos+5
+[147.891s] [TX] JH0+RPos+5
+[147.891s] [RX] RPos Success!
+[147.969s] [TX] JH0+RPos+5
+#1480   云台累计 +148.0000°
+[148.063s] [TX] JH0+RPos+5
+[148.172s] [TX] JH0+RPos+5
+[148.266s] [TX] JH0+RPos+5
+[148.375s] [TX] JH0+RPos+5
+[148.469s] [TX] JH0+RPos+5
+[148.563s] [TX] JH0+RPos+5
+[148.672s] [TX] JH0+RPos+5
+[148.766s] [TX] JH0+RPos+5
+[148.875s] [TX] JH0+RPos+5
+[148.969s] [TX] JH0+RPos+5
+#1490   云台累计 +149.0000°
+[149.078s] [TX] JH0+RPos+5
+[149.172s] [TX] JH0+RPos+5
+[149.266s] [TX] JH0+RPos+5
+[149.375s] [TX] JH0+RPos+5
+[149.469s] [TX] JH0+RPos+5
+[149.578s] [TX] JH0+RPos+5
+[149.672s] [TX] JH0+RPos+5
+[149.766s] [TX] JH0+RPos+5
+[149.875s] [TX] JH0+RPos+5
+[149.875s] [RX] RPos Success!
+[149.969s] [TX] JH0+RPos+5
+#1500   云台累计 +150.0000°
+[150.078s] [TX] JH0+RPos+5
+[150.172s] [TX] JH0+RPos+5
+[150.281s] [TX] JH0+RPos+5
+[150.375s] [TX] JH0+RPos+5
+[150.469s] [TX] JH0+RPos+5
+[150.578s] [TX] JH0+RPos+5
+[150.672s] [TX] JH0+RPos+5
+[150.766s] [TX] JH0+RPos+5
+[150.875s] [TX] JH0+RPos+5
+[150.969s] [TX] JH0+RPos+5
+#1510   云台累计 +151.0000°
+[151.063s] [TX] JH0+RPos+5
+[151.172s] [TX] JH0+RPos+5
+[151.172s] [RX] RPos Success!
+[151.281s] [TX] JH0+RPos+5
+[151.375s] [TX] JH0+RPos+5
+[151.469s] [TX] JH0+RPos+5
+[151.563s] [TX] JH0+RPos+5
+[151.672s] [TX] JH0+RPos+5
+[151.766s] [TX] JH0+RPos+5
+[151.875s] [TX] JH0+RPos+5
+[151.875s] [RX] RPos Success!
+[151.969s] [TX] JH0+RPos+5
+#1520   云台累计 +152.0000°
+[152.078s] [TX] JH0+RPos+5
+[152.172s] [TX] JH0+RPos+5
+[152.266s] [TX] JH0+RPos+5
+[152.375s] [TX] JH0+RPos+5
+[152.469s] [TX] JH0+RPos+5
+[152.578s] [TX] JH0+RPos+5
+[152.672s] [TX] JH0+RPos+5
+[152.766s] [TX] JH0+RPos+5
+[152.875s] [TX] JH0+RPos+5
+[152.969s] [TX] JH0+RPos+5
+#1530   云台累计 +153.0000°
+[153.078s] [TX] JH0+RPos+5
+[153.188s] [TX] JH0+RPos+5
+[153.266s] [TX] JH0+RPos+5
+[153.375s] [TX] JH0+RPos+5
+[153.469s] [TX] JH0+RPos+5
+[153.563s] [TX] JH0+RPos+5
+[153.672s] [TX] JH0+RPos+5
+[153.672s] [RX] RPos Success!
+[153.766s] [TX] JH0+RPos+5
+[153.875s] [TX] JH0+RPos+5
+[153.969s] [TX] JH0+RPos+5
+#1540   云台累计 +154.0000°
+[154.094s] [TX] JH0+RPos+5
+[154.172s] [TX] JH0+RPos+5
+[154.266s] [TX] JH0+RPos+5
+[154.375s] [TX] JH0+RPos+5
+[154.469s] [TX] JH0+RPos+5
+[154.563s] [TX] JH0+RPos+5
+[154.672s] [TX] JH0+RPos+5
+[154.766s] [TX] JH0+RPos+5
+[154.875s] [TX] JH0+RPos+5
+[154.969s] [TX] JH0+RPos+5
+#1550   云台累计 +155.0000°
+[155.078s] [TX] JH0+RPos+5
+[155.078s] [RX] RPos Success!
+[155.172s] [TX] JH0+RPos+5
+[155.266s] [TX] JH0+RPos+5
+[155.391s] [TX] JH0+RPos+5
+[155.469s] [TX] JH0+RPos+5
+[155.578s] [TX] JH0+RPos+5
+[155.672s] [TX] JH0+RPos+5
+[155.766s] [TX] JH0+RPos+5
+[155.875s] [TX] JH0+RPos+5
+[155.969s] [TX] JH0+RPos+5
+#1560   云台累计 +156.0000°
+[156.078s] [TX] JH0+RPos+5
+[156.078s] [RX] RPos Success!
+[156.172s] [TX] JH0+RPos+5
+[156.266s] [TX] JH0+RPos+5
+[156.375s] [TX] JH0+RPos+5
+[156.375s] [RX] RPos Success!
+[156.469s] [TX] JH0+RPos+5
+[156.563s] [TX] JH0+RPos+5
+[156.672s] [TX] JH0+RPos+5
+[156.766s] [TX] JH0+RPos+5
+[156.875s] [TX] JH0+RPos+5
+[156.875s] [RX] RPos Success!
+[156.969s] [TX] JH0+RPos+5
+#1570   云台累计 +157.0000°
+[157.078s] [TX] JH0+RPos+5
+[157.078s] [RX] RPos Success!
+[157.172s] [TX] JH0+RPos+5
+[157.266s] [TX] JH0+RPos+5
+[157.391s] [TX] JH0+RPos+5
+[157.391s] [RX] RPos Success!
+[157.469s] [TX] JH0+RPos+5
+[157.578s] [TX] JH0+RPos+5
+[157.672s] [TX] JH0+RPos+5
+[157.766s] [TX] JH0+RPos+5
+[157.875s] [TX] JH0+RPos+5
+[157.969s] [TX] JH0+RPos+5
+#1580   云台累计 +158.0000°
+[158.078s] [TX] JH0+RPos+5
+[158.172s] [TX] JH0+RPos+5
+[158.266s] [TX] JH0+RPos+5
+[158.375s] [TX] JH0+RPos+5
+[158.375s] [RX] RPos Success!
+[158.469s] [TX] JH0+RPos+5
+[158.578s] [TX] JH0+RPos+5
+[158.672s] [TX] JH0+RPos+5
+[158.766s] [TX] JH0+RPos+5
+[158.875s] [TX] JH0+RPos+5
+[158.969s] [TX] JH0+RPos+5
+#1590   云台累计 +159.0000°
+[159.078s] [TX] JH0+RPos+5
+[159.172s] [TX] JH0+RPos+5
+[159.266s] [TX] JH0+RPos+5
+[159.375s] [TX] JH0+RPos+5
+[159.469s] [TX] JH0+RPos+5
+[159.578s] [TX] JH0+RPos+5
+[159.672s] [TX] JH0+RPos+5
+[159.781s] [TX] JH0+RPos+5
+[159.875s] [TX] JH0+RPos+5
+[159.969s] [TX] JH0+RPos+5
+#1600   云台累计 +160.0000°
+[160.078s] [TX] JH0+RPos+5
+[160.172s] [TX] JH0+RPos+5
+[160.266s] [TX] JH0+RPos+5
+[160.375s] [TX] JH0+RPos+5
+[160.469s] [TX] JH0+RPos+5
+[160.563s] [TX] JH0+RPos+5
+[160.672s] [TX] JH0+RPos+5
+[160.766s] [TX] JH0+RPos+5
+[160.891s] [TX] JH0+RPos+5
+[160.969s] [TX] JH0+RPos+5
+#1610   云台累计 +161.0000°
+[161.063s] [TX] JH0+RPos+5
+[161.172s] [TX] JH0+RPos+5
+[161.266s] [TX] JH0+RPos+5
+[161.375s] [TX] JH0+RPos+5
+[161.469s] [TX] JH0+RPos+5
+[161.563s] [TX] JH0+RPos+5
+[161.672s] [TX] JH0+RPos+5
+[161.672s] [RX] RPos Success!
+[161.766s] [TX] JH0+RPos+5
+[161.875s] [TX] JH0+RPos+5
+[161.984s] [TX] JH0+RPos+5
+#1620   云台累计 +162.0000°
+[162.078s] [TX] JH0+RPos+5
+[162.172s] [TX] JH0+RPos+5
+[162.266s] [TX] JH0+RPos+5
+[162.375s] [TX] JH0+RPos+5
+[162.469s] [TX] JH0+RPos+5
+[162.578s] [TX] JH0+RPos+5
+[162.672s] [TX] JH0+RPos+5
+[162.766s] [TX] JH0+RPos+5
+[162.875s] [TX] JH0+RPos+5
+[162.984s] [TX] JH0+RPos+5
+#1630   云台累计 +163.0000°
+[163.078s] [TX] JH0+RPos+5
+[163.172s] [TX] JH0+RPos+5
+[163.266s] [TX] JH0+RPos+5
+[163.375s] [TX] JH0+RPos+5
+[163.469s] [TX] JH0+RPos+5
+[163.563s] [TX] JH0+RPos+5
+[163.672s] [TX] JH0+RPos+5
+[163.766s] [TX] JH0+RPos+5
+[163.875s] [TX] JH0+RPos+5
+[163.969s] [TX] JH0+RPos+5
+#1640   云台累计 +164.0000°
+[163.969s] [RX] RPos Success!
+[164.078s] [TX] JH0+RPos+5
+[164.172s] [TX] JH0+RPos+5
+[164.172s] [RX] RPos Success!
+[164.266s] [TX] JH0+RPos+5
+[164.375s] [TX] JH0+RPos+5
+[164.469s] [TX] JH0+RPos+5
+[164.578s] [TX] JH0+RPos+5
+[164.672s] [TX] JH0+RPos+5
+[164.766s] [TX] JH0+RPos+5
+[164.875s] [TX] JH0+RPos+5
+[164.969s] [TX] JH0+RPos+5
+#1650   云台累计 +165.0000°
+[164.969s] [RX] RPos Success!
+[165.078s] [TX] JH0+RPos+5
+[165.172s] [TX] JH0+RPos+5
+[165.266s] [TX] JH0+RPos+5
+[165.375s] [TX] JH0+RPos+5
+[165.469s] [TX] JH0+RPos+5
+[165.469s] [RX] RPos Success!
+[165.578s] [TX] JH0+RPos+5
+[165.672s] [TX] JH0+RPos+5
+[165.781s] [TX] JH0+RPos+5
+[165.875s] [TX] JH0+RPos+5
+[165.969s] [TX] JH0+RPos+5
+#1660   云台累计 +166.0000°
+[166.078s] [TX] JH0+RPos+5
+[166.172s] [TX] JH0+RPos+5
+[166.266s] [TX] JH0+RPos+5
+[166.375s] [TX] JH0+RPos+5
+[166.469s] [TX] JH0+RPos+5
+[166.563s] [TX] JH0+RPos+5
+[166.672s] [TX] JH0+RPos+5
+[166.766s] [TX] JH0+RPos+5
+[166.875s] [TX] JH0+RPos+5
+[166.969s] [TX] JH0+RPos+5
+#1670   云台累计 +167.0000°
+[167.078s] [TX] JH0+RPos+5
+[167.172s] [TX] JH0+RPos+5
+[167.266s] [TX] JH0+RPos+5
+[167.375s] [TX] JH0+RPos+5
+[167.469s] [TX] JH0+RPos+5
+[167.563s] [TX] JH0+RPos+5
+[167.688s] [TX] JH0+RPos+5
+[167.766s] [TX] JH0+RPos+5
+[167.875s] [TX] JH0+RPos+5
+[167.875s] [RX] RPos Success!
+[167.969s] [TX] JH0+RPos+5
+#1680   云台累计 +168.0000°
+[168.078s] [TX] JH0+RPos+5
+[168.172s] [TX] JH0+RPos+5
+[168.266s] [TX] JH0+RPos+5
+[168.375s] [TX] JH0+RPos+5
+[168.469s] [TX] JH0+RPos+5
+[168.563s] [TX] JH0+RPos+5
+[168.672s] [TX] JH0+RPos+5
+[168.766s] [TX] JH0+RPos+5
+[168.875s] [TX] JH0+RPos+5
+[168.984s] [TX] JH0+RPos+5
+#1690   云台累计 +169.0000°
+[169.063s] [TX] JH0+RPos+5
+[169.172s] [TX] JH0+RPos+5
+[169.266s] [TX] JH0+RPos+5
+[169.375s] [TX] JH0+RPos+5
+[169.469s] [TX] JH0+RPos+5
+[169.563s] [TX] JH0+RPos+5
+[169.672s] [TX] JH0+RPos+5
+[169.766s] [TX] JH0+RPos+5
+[169.875s] [TX] JH0+RPos+5
+[169.969s] [TX] JH0+RPos+5
+#1700   云台累计 +170.0000°
+[170.063s] [TX] JH0+RPos+5
+[170.172s] [TX] JH0+RPos+5
+[170.281s] [TX] JH0+RPos+5
+[170.375s] [TX] JH0+RPos+5
+[170.469s] [TX] JH0+RPos+5
+[170.578s] [TX] JH0+RPos+5
+[170.672s] [TX] JH0+RPos+5
+[170.766s] [TX] JH0+RPos+5
+[170.875s] [TX] JH0+RPos+5
+[170.984s] [TX] JH0+RPos+5
+#1710   云台累计 +171.0000°
+[171.063s] [TX] JH0+RPos+5
+[171.172s] [TX] JH0+RPos+5
+[171.266s] [TX] JH0+RPos+5
+[171.375s] [TX] JH0+RPos+5
+[171.469s] [TX] JH0+RPos+5
+[171.578s] [TX] JH0+RPos+5
+[171.578s] [RX] RPos Success!
+[171.672s] [TX] JH0+RPos+5
+[171.766s] [TX] JH0+RPos+5
+[171.875s] [TX] JH0+RPos+5
+[171.969s] [TX] JH0+RPos+5
+#1720   云台累计 +172.0000°
+[172.078s] [TX] JH0+RPos+5
+[172.172s] [TX] JH0+RPos+5
+[172.266s] [TX] JH0+RPos+5
+[172.375s] [TX] JH0+RPos+5
+[172.375s] [RX] RPos Success!
+[172.469s] [TX] JH0+RPos+5
+[172.578s] [TX] JH0+RPos+5
+[172.672s] [TX] JH0+RPos+5
+[172.781s] [TX] JH0+RPos+5
+[172.875s] [TX] JH0+RPos+5
+[172.969s] [TX] JH0+RPos+5
+#1730   云台累计 +173.0000°
+[173.078s] [TX] JH0+RPos+5
+[173.172s] [TX] JH0+RPos+5
+[173.266s] [TX] JH0+RPos+5
+[173.375s] [TX] JH0+RPos+5
+[173.469s] [TX] JH0+RPos+5
+[173.563s] [TX] JH0+RPos+5
+[173.672s] [TX] JH0+RPos+5
+[173.766s] [TX] JH0+RPos+5
+[173.891s] [TX] JH0+RPos+5
+[173.969s] [TX] JH0+RPos+5
+#1740   云台累计 +174.0000°
+[174.063s] [TX] JH0+RPos+5
+[174.172s] [TX] JH0+RPos+5
+[174.266s] [TX] JH0+RPos+5
+[174.266s] [RX] RPos Success!
+[174.375s] [TX] JH0+RPos+5
+[174.375s] [RX] RPos Success!
+[174.469s] [TX] JH0+RPos+5
+[174.563s] [TX] JH0+RPos+5
+[174.672s] [TX] JH0+RPos+5
+[174.766s] [TX] JH0+RPos+5
+[174.875s] [TX] JH0+RPos+5
+[174.969s] [TX] JH0+RPos+5
+#1750   云台累计 +175.0000°
+[175.063s] [TX] JH0+RPos+5
+[175.172s] [TX] JH0+RPos+5
+[175.172s] [RX] RPos Success!
+[175.281s] [TX] JH0+RPos+5
+[175.375s] [TX] JH0+RPos+5
+[175.469s] [TX] JH0+RPos+5
+[175.563s] [TX] JH0+RPos+5
+[175.672s] [TX] JH0+RPos+5
+[175.766s] [TX] JH0+RPos+5
+[175.875s] [TX] JH0+RPos+5
+[175.969s] [TX] JH0+RPos+5
+#1760   云台累计 +176.0000°
+[176.078s] [TX] JH0+RPos+5
+[176.172s] [TX] JH0+RPos+5
+[176.266s] [TX] JH0+RPos+5
+[176.375s] [TX] JH0+RPos+5
+[176.469s] [TX] JH0+RPos+5
+[176.578s] [TX] JH0+RPos+5
+[176.672s] [TX] JH0+RPos+5
+[176.766s] [TX] JH0+RPos+5
+[176.875s] [TX] JH0+RPos+5
+[176.969s] [TX] JH0+RPos+5
+#1770   云台累计 +177.0000°
+[177.063s] [TX] JH0+RPos+5
+[177.172s] [TX] JH0+RPos+5
+[177.266s] [TX] JH0+RPos+5
+[177.391s] [TX] JH0+RPos+5
+[177.391s] [RX] RPos Success!
+[177.469s] [TX] JH0+RPos+5
+[177.578s] [TX] JH0+RPos+5
+[177.672s] [TX] JH0+RPos+5
+[177.766s] [TX] JH0+RPos+5
+[177.875s] [TX] JH0+RPos+5
+[177.969s] [TX] JH0+RPos+5
+#1780   云台累计 +178.0000°
+[178.078s] [TX] JH0+RPos+5
+[178.172s] [TX] JH0+RPos+5
+[178.266s] [TX] JH0+RPos+5
+[178.375s] [TX] JH0+RPos+5
+[178.469s] [TX] JH0+RPos+5
+[178.578s] [TX] JH0+RPos+5
+[178.672s] [TX] JH0+RPos+5
+[178.781s] [TX] JH0+RPos+5
+[178.875s] [TX] JH0+RPos+5
+[178.969s] [TX] JH0+RPos+5
+#1790   云台累计 +179.0000°
+[179.078s] [TX] JH0+RPos+5
+[179.172s] [TX] JH0+RPos+5
+[179.266s] [TX] JH0+RPos+5
+[179.375s] [TX] JH0+RPos+5
+[179.375s] [RX] RPos Success!
+[179.469s] [TX] JH0+RPos+5
+[179.578s] [TX] JH0+RPos+5
+[179.578s] [RX] RPos Success!
+[179.672s] [TX] JH0+RPos+5
+[179.766s] [TX] JH0+RPos+5
+[179.875s] [TX] JH0+RPos+5
+[179.969s] [TX] JH0+RPos+5
+#1800   云台累计 +180.0000°
+[180.094s] [TX] JH0+RPos+5
+[180.094s] [RX] RPos Success!
+[180.172s] [TX] JH0+RPos+5
+[180.266s] [TX] JH0+RPos+5
+[180.375s] [TX] JH0+RPos+5
+[180.469s] [TX] JH0+RPos+5
+[180.578s] [TX] JH0+RPos+5
+[180.672s] [TX] JH0+RPos+5
+[180.766s] [TX] JH0+RPos+5
+[180.875s] [TX] JH0+RPos+5
+[180.969s] [TX] JH0+RPos+5
+#1810   云台累计 +181.0000°
+[181.063s] [TX] JH0+RPos+5
+[181.172s] [TX] JH0+RPos+5
+[181.266s] [TX] JH0+RPos+5
+[181.375s] [TX] JH0+RPos+5
+[181.469s] [TX] JH0+RPos+5
+[181.563s] [TX] JH0+RPos+5
+[181.672s] [TX] JH0+RPos+5
+[181.781s] [TX] JH0+RPos+5
+[181.859s] [TX] JH0+RPos+5
+[181.969s] [TX] JH0+RPos+5
+#1820   云台累计 +182.0000°
+[182.094s] [TX] JH0+RPos+5
+[182.094s] [RX] RPos Success!
+[182.172s] [TX] JH0+RPos+5
+[182.266s] [TX] JH0+RPos+5
+[182.375s] [TX] JH0+RPos+5
+[182.469s] [TX] JH0+RPos+5
+[182.578s] [TX] JH0+RPos+5
+[182.578s] [RX] RPos Success!
+[182.672s] [TX] JH0+RPos+5
+[182.766s] [TX] JH0+RPos+5
+[182.875s] [TX] JH0+RPos+5
+[182.969s] [TX] JH0+RPos+5
+#1830   云台累计 +183.0000°
+[183.063s] [TX] JH0+RPos+5
+[183.172s] [TX] JH0+RPos+5
+[183.266s] [TX] JH0+RPos+5
+[183.375s] [TX] JH0+RPos+5
+[183.469s] [TX] JH0+RPos+5
+[183.469s] [RX] RPos Success!
+[183.578s] [TX] JH0+RPos+5
+[183.672s] [TX] JH0+RPos+5
+[183.766s] [TX] JH0+RPos+5
+[183.875s] [TX] JH0+RPos+5
+[183.984s] [TX] JH0+RPos+5
+#1840   云台累计 +184.0000°
+[184.063s] [TX] JH0+RPos+5
+[184.172s] [TX] JH0+RPos+5
+[184.281s] [TX] JH0+RPos+5
+[184.375s] [TX] JH0+RPos+5
+[184.469s] [TX] JH0+RPos+5
+[184.578s] [TX] JH0+RPos+5
+[184.578s] [RX] RPos Success!
+[184.672s] [TX] JH0+RPos+5
+[184.766s] [TX] JH0+RPos+5
+[184.875s] [TX] JH0+RPos+5
+[184.969s] [TX] JH0+RPos+5
+#1850   云台累计 +185.0000°
+[185.063s] [TX] JH0+RPos+5
+[185.172s] [TX] JH0+RPos+5
+[185.281s] [TX] JH0+RPos+5
+[185.375s] [TX] JH0+RPos+5
+[185.469s] [TX] JH0+RPos+5
+[185.563s] [TX] JH0+RPos+5
+[185.672s] [TX] JH0+RPos+5
+[185.766s] [TX] JH0+RPos+5
+[185.875s] [TX] JH0+RPos+5
+[185.875s] [RX] RPos Success!
+[185.969s] [TX] JH0+RPos+5
+#1860   云台累计 +186.0000°
+[186.078s] [TX] JH0+RPos+5
+[186.172s] [TX] JH0+RPos+5
+[186.266s] [TX] JH0+RPos+5
+[186.375s] [TX] JH0+RPos+5
+[186.469s] [TX] JH0+RPos+5
+[186.563s] [TX] JH0+RPos+5
+[186.672s] [TX] JH0+RPos+5
+[186.781s] [TX] JH0+RPos+5
+[186.859s] [TX] JH0+RPos+5
+[186.969s] [TX] JH0+RPos+5
+#1870   云台累计 +187.0000°
+[187.078s] [TX] JH0+RPos+5
+[187.172s] [TX] JH0+RPos+5
+[187.266s] [TX] JH0+RPos+5
+[187.375s] [TX] JH0+RPos+5
+[187.469s] [TX] JH0+RPos+5
+[187.578s] [TX] JH0+RPos+5
+[187.688s] [TX] JH0+RPos+5
+[187.766s] [TX] JH0+RPos+5
+[187.875s] [TX] JH0+RPos+5
+[187.875s] [RX] RPos Success!
+[187.969s] [TX] JH0+RPos+5
+#1880   云台累计 +188.0000°
+[188.063s] [TX] JH0+RPos+5
+[188.172s] [TX] JH0+RPos+5
+[188.266s] [TX] JH0+RPos+5
+[188.375s] [TX] JH0+RPos+5
+[188.469s] [TX] JH0+RPos+5
+[188.578s] [TX] JH0+RPos+5
+[188.672s] [TX] JH0+RPos+5
+[188.781s] [TX] JH0+RPos+5
+[188.875s] [TX] JH0+RPos+5
+[188.969s] [TX] JH0+RPos+5
+#1890   云台累计 +189.0000°
+[189.078s] [TX] JH0+RPos+5
+[189.172s] [TX] JH0+RPos+5
+[189.266s] [TX] JH0+RPos+5
+[189.375s] [TX] JH0+RPos+5
+[189.469s] [TX] JH0+RPos+5
+[189.563s] [TX] JH0+RPos+5
+[189.672s] [TX] JH0+RPos+5
+[189.781s] [TX] JH0+RPos+5
+[189.875s] [TX] JH0+RPos+5
+[189.969s] [TX] JH0+RPos+5
+#1900   云台累计 +190.0000°
+[190.063s] [TX] JH0+RPos+5
+[190.172s] [TX] JH0+RPos+5
+[190.266s] [TX] JH0+RPos+5
+[190.375s] [TX] JH0+RPos+5
+[190.469s] [TX] JH0+RPos+5
+[190.563s] [TX] JH0+RPos+5
+[190.688s] [TX] JH0+RPos+5
+[190.766s] [TX] JH0+RPos+5
+[190.875s] [TX] JH0+RPos+5
+[190.969s] [TX] JH0+RPos+5
+#1910   云台累计 +191.0000°
+[191.063s] [TX] JH0+RPos+5
+[191.172s] [TX] JH0+RPos+5
+[191.281s] [TX] JH0+RPos+5
+[191.375s] [TX] JH0+RPos+5
+[191.469s] [TX] JH0+RPos+5
+[191.578s] [TX] JH0+RPos+5
+[191.672s] [TX] JH0+RPos+5
+[191.766s] [TX] JH0+RPos+5
+[191.875s] [TX] JH0+RPos+5
+[191.969s] [TX] JH0+RPos+5
+#1920   云台累计 +192.0000°
+[192.078s] [TX] JH0+RPos+5
+[192.078s] [RX] RPos Success!
+[192.172s] [TX] JH0+RPos+5
+[192.266s] [TX] JH0+RPos+5
+[192.375s] [TX] JH0+RPos+5
+[192.469s] [TX] JH0+RPos+5
+[192.563s] [TX] JH0+RPos+5
+[192.688s] [TX] JH0+RPos+5
+[192.688s] [RX] RPos Success!
+[192.766s] [TX] JH0+RPos+5
+[192.875s] [TX] JH0+RPos+5
+[192.875s] [RX] RPos Success!
+[192.969s] [TX] JH0+RPos+5
+#1930   云台累计 +193.0000°
+[193.078s] [TX] JH0+RPos+5
+[193.078s] [RX] RPos Success!
+[193.172s] [TX] JH0+RPos+5
+[193.266s] [TX] JH0+RPos+5
+[193.375s] [TX] JH0+RPos+5
+[193.375s] [RX] RPos Success!
+[193.469s] [TX] JH0+RPos+5
+[193.594s] [TX] JH0+RPos+5
+[193.672s] [TX] JH0+RPos+5
+[193.766s] [TX] JH0+RPos+5
+[193.875s] [TX] JH0+RPos+5
+[193.969s] [TX] JH0+RPos+5
+#1940   云台累计 +194.0000°
+[194.063s] [TX] JH0+RPos+5
+[194.172s] [TX] JH0+RPos+5
+[194.172s] [RX] RPos Success!
+[194.266s] [TX] JH0+RPos+5
+[194.391s] [TX] JH0+RPos+5
+[194.391s] [RX] RPos Success!
+[194.469s] [TX] JH0+RPos+5
+[194.563s] [TX] JH0+RPos+5
+[194.672s] [TX] JH0+RPos+5
+[194.766s] [TX] JH0+RPos+5
+[194.766s] [RX] RPos Success!
+[194.875s] [TX] JH0+RPos+5
+[194.969s] [TX] JH0+RPos+5
+#1950   云台累计 +195.0000°
+[195.078s] [TX] JH0+RPos+5
+[195.172s] [TX] JH0+RPos+5
+[195.266s] [TX] JH0+RPos+5
+[195.375s] [TX] JH0+RPos+5
+[195.469s] [TX] JH0+RPos+5
+[195.563s] [TX] JH0+RPos+5
+[195.688s] [TX] JH0+RPos+5
+[195.688s] [RX] RPos Success!
+[195.766s] [TX] JH0+RPos+5
+[195.875s] [TX] JH0+RPos+5
+[195.969s] [TX] JH0+RPos+5
+#1960   云台累计 +196.0000°
+[196.063s] [TX] JH0+RPos+5
+[196.172s] [TX] JH0+RPos+5
+[196.266s] [TX] JH0+RPos+5
+[196.375s] [TX] JH0+RPos+5
+[196.469s] [TX] JH0+RPos+5
+[196.563s] [TX] JH0+RPos+5
+[196.672s] [TX] JH0+RPos+5
+[196.781s] [TX] JH0+RPos+5
+[196.875s] [TX] JH0+RPos+5
+[196.969s] [TX] JH0+RPos+5
+#1970   云台累计 +197.0000°
+[197.063s] [TX] JH0+RPos+5
+[197.172s] [TX] JH0+RPos+5
+[197.266s] [TX] JH0+RPos+5
+[197.375s] [TX] JH0+RPos+5
+[197.469s] [TX] JH0+RPos+5
+[197.578s] [TX] JH0+RPos+5
+[197.688s] [TX] JH0+RPos+5
+[197.766s] [TX] JH0+RPos+5
+[197.875s] [TX] JH0+RPos+5
+[197.969s] [TX] JH0+RPos+5
+#1980   云台累计 +198.0000°
+[198.063s] [TX] JH0+RPos+5
+[198.172s] [TX] JH0+RPos+5
+[198.266s] [TX] JH0+RPos+5
+[198.375s] [TX] JH0+RPos+5
+[198.469s] [TX] JH0+RPos+5
+[198.578s] [TX] JH0+RPos+5
+[198.672s] [TX] JH0+RPos+5
+[198.766s] [TX] JH0+RPos+5
+[198.875s] [TX] JH0+RPos+5
+[198.969s] [TX] JH0+RPos+5
+#1990   云台累计 +199.0000°
+[199.063s] [TX] JH0+RPos+5
+[199.172s] [TX] JH0+RPos+5
+[199.266s] [TX] JH0+RPos+5
+[199.375s] [TX] JH0+RPos+5
+[199.375s] [RX] RPos Success!
+[199.469s] [TX] JH0+RPos+5
+[199.563s] [TX] JH0+RPos+5
+[199.672s] [TX] JH0+RPos+5
+[199.766s] [TX] JH0+RPos+5
+[199.766s] [RX] RPos Success!
+[199.875s] [TX] JH0+RPos+5
+[199.984s] [TX] JH0+RPos+5
+#2000   云台累计 +200.0000°
+[200.078s] [TX] JH0+RPos+5
+[200.172s] [TX] JH0+RPos+5
+[200.266s] [TX] JH0+RPos+5
+[200.359s] [TX] JH0+RPos+5
+[200.469s] [TX] JH0+RPos+5
+[200.578s] [TX] JH0+RPos+5
+[200.578s] [RX] RPos Success!
+[200.672s] [TX] JH0+RPos+5
+[200.766s] [TX] JH0+RPos+5
+[200.875s] [TX] JH0+RPos+5
+[200.969s] [TX] JH0+RPos+5
+#2010   云台累计 +201.0000°
+[201.078s] [TX] JH0+RPos+5
+[201.172s] [TX] JH0+RPos+5
+[201.266s] [TX] JH0+RPos+5
+[201.391s] [TX] JH0+RPos+5
+[201.391s] [RX] RPos Success!
+[201.469s] [TX] JH0+RPos+5
+[201.563s] [TX] JH0+RPos+5
+[201.672s] [TX] JH0+RPos+5
+[201.781s] [TX] JH0+RPos+5
+[201.781s] [RX] RPos Success!
+[201.875s] [TX] JH0+RPos+5
+[201.969s] [TX] JH0+RPos+5
+#2020   云台累计 +202.0000°
+[202.078s] [TX] JH0+RPos+5
+[202.172s] [TX] JH0+RPos+5
+[202.266s] [TX] JH0+RPos+5
+[202.375s] [TX] JH0+RPos+5
+[202.469s] [TX] JH0+RPos+5
+[202.578s] [TX] JH0+RPos+5
+[202.672s] [TX] JH0+RPos+5
+[202.766s] [TX] JH0+RPos+5
+[202.875s] [TX] JH0+RPos+5
+[202.969s] [TX] JH0+RPos+5
+#2030   云台累计 +203.0000°
+[203.078s] [TX] JH0+RPos+5
+[203.172s] [TX] JH0+RPos+5
+[203.266s] [TX] JH0+RPos+5
+[203.375s] [TX] JH0+RPos+5
+[203.469s] [TX] JH0+RPos+5
+[203.578s] [TX] JH0+RPos+5
+[203.672s] [TX] JH0+RPos+5
+[203.766s] [TX] JH0+RPos+5
+[203.875s] [TX] JH0+RPos+5
+[203.969s] [TX] JH0+RPos+5
+#2040   云台累计 +204.0000°
+[204.078s] [TX] JH0+RPos+5
+[204.172s] [TX] JH0+RPos+5
+[204.266s] [TX] JH0+RPos+5
+[204.375s] [TX] JH0+RPos+5
+[204.484s] [TX] JH0+RPos+5
+[204.578s] [TX] JH0+RPos+5
+[204.672s] [TX] JH0+RPos+5
+[204.766s] [TX] JH0+RPos+5
+[204.875s] [TX] JH0+RPos+5
+[204.969s] [TX] JH0+RPos+5
+#2050   云台累计 +205.0000°
+[205.063s] [TX] JH0+RPos+5
+[205.172s] [TX] JH0+RPos+5
+[205.266s] [TX] JH0+RPos+5
+[205.375s] [TX] JH0+RPos+5
+[205.484s] [TX] JH0+RPos+5
+[205.578s] [TX] JH0+RPos+5
+[205.672s] [TX] JH0+RPos+5
+[205.766s] [TX] JH0+RPos+5
+[205.875s] [TX] JH0+RPos+5
+[205.969s] [TX] JH0+RPos+5
+#2060   云台累计 +206.0000°
+[206.078s] [TX] JH0+RPos+5
+[206.172s] [TX] JH0+RPos+5
+[206.266s] [TX] JH0+RPos+5
+[206.359s] [TX] JH0+RPos+5
+[206.469s] [TX] JH0+RPos+5
+[206.563s] [TX] JH0+RPos+5
+[206.688s] [TX] JH0+RPos+5
+[206.766s] [TX] JH0+RPos+5
+[206.875s] [TX] JH0+RPos+5
+[206.969s] [TX] JH0+RPos+5
+#2070   云台累计 +207.0000°
+[206.969s] [RX] RPos Success!
+[207.078s] [TX] JH0+RPos+5
+[207.172s] [TX] JH0+RPos+5
+[207.250s] [TX] JH0+RPos+5
+[207.391s] [TX] JH0+RPos+5
+[207.391s] [RX] RPos Success!
+[207.469s] [TX] JH0+RPos+5
+[207.578s] [TX] JH0+RPos+5
+[207.578s] [RX] RPos Success!
+[207.672s] [TX] JH0+RPos+5
+[207.781s] [TX] JH0+RPos+5
+[207.781s] [RX] RPos Success!
+[207.875s] [TX] JH0+RPos+5
+[207.969s] [TX] JH0+RPos+5
+#2080   云台累计 +208.0000°
+[208.078s] [TX] JH0+RPos+5
+[208.172s] [TX] JH0+RPos+5
+[208.266s] [TX] JH0+RPos+5
+[208.375s] [TX] JH0+RPos+5
+[208.375s] [RX] RPos Success!
+[208.469s] [TX] JH0+RPos+5
+[208.578s] [TX] JH0+RPos+5
+[208.672s] [TX] JH0+RPos+5
+[208.672s] [RX] RPos Success!
+[208.766s] [TX] JH0+RPos+5
+[208.875s] [TX] JH0+RPos+5
+[208.969s] [TX] JH0+RPos+5
+#2090   云台累计 +209.0000°
+[209.078s] [TX] JH0+RPos+5
+[209.078s] [RX] RPos Success!
+[209.172s] [TX] JH0+RPos+5
+[209.266s] [TX] JH0+RPos+5
+[209.375s] [TX] JH0+RPos+5
+[209.469s] [TX] JH0+RPos+5
+[209.594s] [TX] JH0+RPos+5
+[209.656s] [TX] JH0+RPos+5
+[209.766s] [TX] JH0+RPos+5
+[209.891s] [TX] JH0+RPos+5
+[209.969s] [TX] JH0+RPos+5
+#2100   云台累计 +210.0000°
+[210.078s] [TX] JH0+RPos+5
+[210.172s] [TX] JH0+RPos+5
+[210.266s] [TX] JH0+RPos+5
+[210.375s] [TX] JH0+RPos+5
+[210.469s] [TX] JH0+RPos+5
+[210.578s] [TX] JH0+RPos+5
+[210.672s] [TX] JH0+RPos+5
+[210.766s] [TX] JH0+RPos+5
+[210.875s] [TX] JH0+RPos+5
+[210.875s] [RX] RPos Success!
+[210.969s] [TX] JH0+RPos+5
+#2110   云台累计 +211.0000°
+[211.063s] [TX] JH0+RPos+5
+[211.172s] [TX] JH0+RPos+5
+[211.266s] [TX] JH0+RPos+5
+[211.375s] [TX] JH0+RPos+5
+[211.469s] [TX] JH0+RPos+5
+[211.469s] [RX] RPos Success!
+[211.578s] [TX] JH0+RPos+5
+[211.672s] [TX] JH0+RPos+5
+[211.766s] [TX] JH0+RPos+5
+[211.891s] [TX] JH0+RPos+5
+[211.969s] [TX] JH0+RPos+5
+#2120   云台累计 +212.0000°
+[212.078s] [TX] JH0+RPos+5
+[212.172s] [TX] JH0+RPos+5
+[212.266s] [TX] JH0+RPos+5
+[212.375s] [TX] JH0+RPos+5
+[212.469s] [TX] JH0+RPos+5
+[212.578s] [TX] JH0+RPos+5
+[212.672s] [TX] JH0+RPos+5
+[212.766s] [TX] JH0+RPos+5
+[212.875s] [TX] JH0+RPos+5
+[212.969s] [TX] JH0+RPos+5
+#2130   云台累计 +213.0000°
+[213.078s] [TX] JH0+RPos+5
+[213.078s] [RX] RPos Success!
+[213.188s] [TX] JH0+RPos+5
+[213.266s] [TX] JH0+RPos+5
+[213.375s] [TX] JH0+RPos+5
+[213.469s] [TX] JH0+RPos+5
+[213.578s] [TX] JH0+RPos+5
+[213.672s] [TX] JH0+RPos+5
+[213.766s] [TX] JH0+RPos+5
+[213.875s] [TX] JH0+RPos+5
+[213.969s] [TX] JH0+RPos+5
+#2140   云台累计 +214.0000°
+[214.063s] [TX] JH0+RPos+5
+[214.172s] [TX] JH0+RPos+5
+[214.266s] [TX] JH0+RPos+5
+[214.375s] [TX] JH0+RPos+5
+[214.469s] [TX] JH0+RPos+5
+[214.578s] [TX] JH0+RPos+5
+[214.672s] [TX] JH0+RPos+5
+[214.766s] [TX] JH0+RPos+5
+[214.891s] [TX] JH0+RPos+5
+[214.969s] [TX] JH0+RPos+5
+#2150   云台累计 +215.0000°
+[215.078s] [TX] JH0+RPos+5
+[215.172s] [TX] JH0+RPos+5
+[215.266s] [TX] JH0+RPos+5
+[215.375s] [TX] JH0+RPos+5
+[215.375s] [RX] RPos Success!
+[215.469s] [TX] JH0+RPos+5
+[215.563s] [TX] JH0+RPos+5
+[215.672s] [TX] JH0+RPos+5
+[215.766s] [TX] JH0+RPos+5
+[215.875s] [TX] JH0+RPos+5
+[215.984s] [TX] JH0+RPos+5
+#2160   云台累计 +216.0000°
+[216.063s] [TX] JH0+RPos+5
+[216.172s] [TX] JH0+RPos+5
+[216.266s] [TX] JH0+RPos+5
+[216.375s] [TX] JH0+RPos+5
+[216.469s] [TX] JH0+RPos+5
+[216.563s] [TX] JH0+RPos+5
+[216.672s] [TX] JH0+RPos+5
+[216.766s] [TX] JH0+RPos+5
+[216.875s] [TX] JH0+RPos+5
+[216.984s] [TX] JH0+RPos+5
+#2170   云台累计 +217.0000°
+[217.063s] [TX] JH0+RPos+5
+[217.172s] [TX] JH0+RPos+5
+[217.266s] [TX] JH0+RPos+5
+[217.375s] [TX] JH0+RPos+5
+[217.469s] [TX] JH0+RPos+5
+[217.469s] [RX] RPos Success!
+[217.563s] [TX] JH0+RPos+5
+[217.672s] [TX] JH0+RPos+5
+[217.781s] [TX] JH0+RPos+5
+[217.875s] [TX] JH0+RPos+5
+[217.969s] [TX] JH0+RPos+5
+#2180   云台累计 +218.0000°
+[218.063s] [TX] JH0+RPos+5
+[218.172s] [TX] JH0+RPos+5
+[218.172s] [RX] RPos Success!
+[218.266s] [TX] JH0+RPos+5
+[218.391s] [TX] JH0+RPos+5
+[218.469s] [TX] JH0+RPos+5
+[218.563s] [TX] JH0+RPos+5
+[218.672s] [TX] JH0+RPos+5
+[218.766s] [TX] JH0+RPos+5
+[218.875s] [TX] JH0+RPos+5
+[218.969s] [TX] JH0+RPos+5
+#2190   云台累计 +219.0000°
+[219.063s] [TX] JH0+RPos+5
+[219.172s] [TX] JH0+RPos+5
+[219.266s] [TX] JH0+RPos+5
+[219.391s] [TX] JH0+RPos+5
+[219.469s] [TX] JH0+RPos+5
+[219.469s] [RX] RPos Success!
+[219.563s] [TX] JH0+RPos+5
+[219.688s] [TX] JH0+RPos+5
+[219.766s] [TX] JH0+RPos+5
+[219.875s] [TX] JH0+RPos+5
+[219.875s] [RX] RPos Success!
+[219.969s] [TX] JH0+RPos+5
+#2200   云台累计 +220.0000°
+[220.063s] [TX] JH0+RPos+5
+[220.172s] [TX] JH0+RPos+5
+[220.266s] [TX] JH0+RPos+5
+[220.359s] [TX] JH0+RPos+5
+[220.469s] [TX] JH0+RPos+5
+[220.578s] [TX] JH0+RPos+5
+[220.672s] [TX] JH0+RPos+5
+[220.766s] [TX] JH0+RPos+5
+[220.875s] [TX] JH0+RPos+5
+[220.969s] [TX] JH0+RPos+5
+#2210   云台累计 +221.0000°
+[221.063s] [TX] JH0+RPos+5
+[221.172s] [TX] JH0+RPos+5
+[221.266s] [TX] JH0+RPos+5
+[221.375s] [TX] JH0+RPos+5
+[221.469s] [TX] JH0+RPos+5
+[221.563s] [TX] JH0+RPos+5
+[221.672s] [TX] JH0+RPos+5
+[221.766s] [TX] JH0+RPos+5
+[221.875s] [TX] JH0+RPos+5
+[221.969s] [TX] JH0+RPos+5
+#2220   云台累计 +222.0000°
+[221.969s] [RX] RPos Success!
+[222.063s] [TX] JH0+RPos+5
+[222.172s] [TX] JH0+RPos+5
+[222.172s] [RX] RPos Success!
+[222.266s] [TX] JH0+RPos+5
+[222.375s] [TX] JH0+RPos+5
+[222.469s] [TX] JH0+RPos+5
+[222.578s] [TX] JH0+RPos+5
+[222.578s] [RX] RPos Success!
+[222.672s] [TX] JH0+RPos+5
+[222.766s] [TX] JH0+RPos+5
+[222.875s] [TX] JH0+RPos+5
+[222.969s] [TX] JH0+RPos+5
+#2230   云台累计 +223.0000°
+[223.063s] [TX] JH0+RPos+5
+[223.188s] [TX] JH0+RPos+5
+[223.266s] [TX] JH0+RPos+5
+[223.266s] [RX] RPos Success!
+[223.375s] [TX] JH0+RPos+5
+[223.469s] [TX] JH0+RPos+5
+[223.563s] [TX] JH0+RPos+5
+[223.672s] [TX] JH0+RPos+5
+[223.766s] [TX] JH0+RPos+5
+[223.875s] [TX] JH0+RPos+5
+[223.875s] [RX] RPos Success!
+[223.969s] [TX] JH0+RPos+5
+#2240   云台累计 +224.0000°
+[224.063s] [TX] JH0+RPos+5
+[224.172s] [TX] JH0+RPos+5
+[224.266s] [TX] JH0+RPos+5
+[224.375s] [TX] JH0+RPos+5
+[224.484s] [TX] JH0+RPos+5
+[224.578s] [TX] JH0+RPos+5
+[224.672s] [TX] JH0+RPos+5
+[224.766s] [TX] JH0+RPos+5
+[224.875s] [TX] JH0+RPos+5
+[224.875s] [RX] RPos Success!
+[224.969s] [TX] JH0+RPos+5
+#2250   云台累计 +225.0000°
+[225.078s] [TX] JH0+RPos+5
+[225.172s] [TX] JH0+RPos+5
+[225.266s] [TX] JH0+RPos+5
+[225.375s] [TX] JH0+RPos+5
+[225.469s] [TX] JH0+RPos+5
+[225.578s] [TX] JH0+RPos+5
+[225.672s] [TX] JH0+RPos+5
+[225.766s] [TX] JH0+RPos+5
+[225.875s] [TX] JH0+RPos+5
+[225.984s] [TX] JH0+RPos+5
+#2260   云台累计 +226.0000°
+[226.078s] [TX] JH0+RPos+5
+[226.172s] [TX] JH0+RPos+5
+[226.266s] [TX] JH0+RPos+5
+[226.375s] [TX] JH0+RPos+5
+[226.469s] [TX] JH0+RPos+5
+[226.578s] [TX] JH0+RPos+5
+[226.672s] [TX] JH0+RPos+5
+[226.766s] [TX] JH0+RPos+5
+[226.875s] [TX] JH0+RPos+5
+[226.969s] [TX] JH0+RPos+5
+#2270   云台累计 +227.0000°
+[227.078s] [TX] JH0+RPos+5
+[227.172s] [TX] JH0+RPos+5
+[227.281s] [TX] JH0+RPos+5
+[227.375s] [TX] JH0+RPos+5
+[227.469s] [TX] JH0+RPos+5
+[227.563s] [TX] JH0+RPos+5
+[227.672s] [TX] JH0+RPos+5
+[227.766s] [TX] JH0+RPos+5
+[227.875s] [TX] JH0+RPos+5
+[227.969s] [TX] JH0+RPos+5
+#2280   云台累计 +228.0000°
+[228.078s] [TX] JH0+RPos+5
+[228.172s] [TX] JH0+RPos+5
+[228.266s] [TX] JH0+RPos+5
+[228.375s] [TX] JH0+RPos+5
+[228.375s] [RX] RPos Success!
+[228.469s] [TX] JH0+RPos+5
+[228.578s] [TX] JH0+RPos+5
+[228.672s] [TX] JH0+RPos+5
+[228.766s] [TX] JH0+RPos+5
+[228.875s] [TX] JH0+RPos+5
+[228.969s] [TX] JH0+RPos+5
+#2290   云台累计 +229.0000°
+[229.078s] [TX] JH0+RPos+5
+[229.078s] [RX] RPos Success!
+[229.172s] [TX] JH0+RPos+5
+[229.266s] [TX] JH0+RPos+5
+[229.375s] [TX] JH0+RPos+5
+[229.375s] [RX] RPos Success!
+[229.469s] [TX] JH0+RPos+5
+[229.578s] [TX] JH0+RPos+5
+[229.672s] [TX] JH0+RPos+5
+[229.766s] [TX] JH0+RPos+5
+[229.875s] [TX] JH0+RPos+5
+[229.969s] [TX] JH0+RPos+5
+#2300   云台累计 +230.0000°
+[230.078s] [TX] JH0+RPos+5
+[230.188s] [TX] JH0+RPos+5
+[230.266s] [TX] JH0+RPos+5
+[230.375s] [TX] JH0+RPos+5
+[230.469s] [TX] JH0+RPos+5
+[230.578s] [TX] JH0+RPos+5
+[230.672s] [TX] JH0+RPos+5
+[230.766s] [TX] JH0+RPos+5
+[230.875s] [TX] JH0+RPos+5
+[230.969s] [TX] JH0+RPos+5
+#2310   云台累计 +231.0000°
+[231.078s] [TX] JH0+RPos+5
+[231.172s] [TX] JH0+RPos+5
+[231.172s] [RX] RPos Success!
+[231.266s] [TX] JH0+RPos+5
+[231.391s] [TX] JH0+RPos+5
+[231.469s] [TX] JH0+RPos+5
+[231.563s] [TX] JH0+RPos+5
+[231.672s] [TX] JH0+RPos+5
+[231.672s] [RX] RPos Success!
+[231.766s] [TX] JH0+RPos+5
+[231.875s] [TX] JH0+RPos+5
+[231.969s] [TX] JH0+RPos+5
+#2320   云台累计 +232.0000°
+[232.078s] [TX] JH0+RPos+5
+[232.172s] [TX] JH0+RPos+5
+[232.281s] [TX] JH0+RPos+5
+[232.375s] [TX] JH0+RPos+5
+[232.469s] [TX] JH0+RPos+5
+[232.563s] [TX] JH0+RPos+5
+[232.672s] [TX] JH0+RPos+5
+[232.766s] [TX] JH0+RPos+5
+[232.875s] [TX] JH0+RPos+5
+[232.969s] [TX] JH0+RPos+5
+#2330   云台累计 +233.0000°
+[233.063s] [TX] JH0+RPos+5
+[233.172s] [TX] JH0+RPos+5
+[233.266s] [TX] JH0+RPos+5
+[233.375s] [TX] JH0+RPos+5
+[233.469s] [TX] JH0+RPos+5
+[233.563s] [TX] JH0+RPos+5
+[233.672s] [TX] JH0+RPos+5
+[233.781s] [TX] JH0+RPos+5
+[233.875s] [TX] JH0+RPos+5
+[233.969s] [TX] JH0+RPos+5
+#2340   云台累计 +234.0000°
+[234.078s] [TX] JH0+RPos+5
+[234.172s] [TX] JH0+RPos+5
+[234.266s] [TX] JH0+RPos+5
+[234.375s] [TX] JH0+RPos+5
+[234.375s] [RX] RPos Success!
+[234.469s] [TX] JH0+RPos+5
+[234.578s] [TX] JH0+RPos+5
+[234.672s] [TX] JH0+RPos+5
+[234.766s] [TX] JH0+RPos+5
+[234.875s] [TX] JH0+RPos+5
+[234.969s] [TX] JH0+RPos+5
+#2350   云台累计 +235.0000°
+[235.078s] [TX] JH0+RPos+5
+[235.172s] [TX] JH0+RPos+5
+[235.266s] [TX] JH0+RPos+5
+[235.375s] [TX] JH0+RPos+5
+[235.469s] [TX] JH0+RPos+5
+[235.563s] [TX] JH0+RPos+5
+[235.672s] [TX] JH0+RPos+5
+[235.766s] [TX] JH0+RPos+5
+[235.875s] [TX] JH0+RPos+5
+[235.969s] [TX] JH0+RPos+5
+#2360   云台累计 +236.0000°
+[236.063s] [TX] JH0+RPos+5
+[236.188s] [TX] JH0+RPos+5
+[236.266s] [TX] JH0+RPos+5
+[236.375s] [TX] JH0+RPos+5
+[236.375s] [RX] RPos Success!
+[236.469s] [TX] JH0+RPos+5
+[236.563s] [TX] JH0+RPos+5
+[236.672s] [TX] JH0+RPos+5
+[236.766s] [TX] JH0+RPos+5
+[236.875s] [TX] JH0+RPos+5
+[236.984s] [TX] JH0+RPos+5
+#2370   云台累计 +237.0000°
+[237.063s] [TX] JH0+RPos+5
+[237.172s] [TX] JH0+RPos+5
+[237.281s] [TX] JH0+RPos+5
+[237.375s] [TX] JH0+RPos+5
+[237.469s] [TX] JH0+RPos+5
+[237.578s] [TX] JH0+RPos+5
+[237.672s] [TX] JH0+RPos+5
+[237.766s] [TX] JH0+RPos+5
+[237.875s] [TX] JH0+RPos+5
+[237.875s] [RX] RPos Success!
+[237.969s] [TX] JH0+RPos+5
+#2380   云台累计 +238.0000°
+[238.063s] [TX] JH0+RPos+5
+[238.172s] [TX] JH0+RPos+5
+[238.266s] [TX] JH0+RPos+5
+[238.375s] [TX] JH0+RPos+5
+[238.469s] [TX] JH0+RPos+5
+[238.578s] [TX] JH0+RPos+5
+[238.578s] [RX] RPos Success!
+[238.672s] [TX] JH0+RPos+5
+[238.781s] [TX] JH0+RPos+5
+[238.875s] [TX] JH0+RPos+5
+[238.969s] [TX] JH0+RPos+5
+#2390   云台累计 +239.0000°
+[239.063s] [TX] JH0+RPos+5
+[239.172s] [TX] JH0+RPos+5
+[239.266s] [TX] JH0+RPos+5
+[239.266s] [RX] RPos Success!
+[239.375s] [TX] JH0+RPos+5
+[239.469s] [TX] JH0+RPos+5
+[239.578s] [TX] JH0+RPos+5
+[239.672s] [TX] JH0+RPos+5
+[239.766s] [TX] JH0+RPos+5
+[239.891s] [TX] JH0+RPos+5
+[239.891s] [RX] RPos Success!
+[239.969s] [TX] JH0+RPos+5
+#2400   云台累计 +240.0000°
+[240.078s] [TX] JH0+RPos+5
+[240.172s] [TX] JH0+RPos+5
+[240.266s] [TX] JH0+RPos+5
+[240.375s] [TX] JH0+RPos+5
+[240.469s] [TX] JH0+RPos+5
+[240.578s] [TX] JH0+RPos+5
+[240.672s] [TX] JH0+RPos+5
+[240.766s] [TX] JH0+RPos+5
+[240.875s] [TX] JH0+RPos+5
+[240.984s] [TX] JH0+RPos+5
+#2410   云台累计 +241.0000°
+[241.078s] [TX] JH0+RPos+5
+[241.172s] [TX] JH0+RPos+5
+[241.266s] [TX] JH0+RPos+5
+[241.375s] [TX] JH0+RPos+5
+[241.469s] [TX] JH0+RPos+5
+[241.563s] [TX] JH0+RPos+5
+[241.672s] [TX] JH0+RPos+5
+[241.766s] [TX] JH0+RPos+5
+[241.891s] [TX] JH0+RPos+5
+[241.953s] [TX] JH0+RPos+5
+#2420   云台累计 +242.0000°
+[242.078s] [TX] JH0+RPos+5
+[242.172s] [TX] JH0+RPos+5
+[242.266s] [TX] JH0+RPos+5
+[242.375s] [TX] JH0+RPos+5
+[242.469s] [TX] JH0+RPos+5
+[242.578s] [TX] JH0+RPos+5
+[242.672s] [TX] JH0+RPos+5
+[242.766s] [TX] JH0+RPos+5
+[242.875s] [TX] JH0+RPos+5
+[242.875s] [RX] RPos Success!
+[242.969s] [TX] JH0+RPos+5
+#2430   云台累计 +243.0000°
+[243.063s] [TX] JH0+RPos+5
+[243.172s] [TX] JH0+RPos+5
+[243.172s] [RX] RPos Success!
+[243.266s] [TX] JH0+RPos+5
+[243.375s] [TX] JH0+RPos+5
+[243.469s] [TX] JH0+RPos+5
+[243.578s] [TX] JH0+RPos+5
+[243.672s] [TX] JH0+RPos+5
+[243.766s] [TX] JH0+RPos+5
+[243.875s] [TX] JH0+RPos+5
+[243.969s] [TX] JH0+RPos+5
+#2440   云台累计 +244.0000°
+[244.078s] [TX] JH0+RPos+5
+[244.172s] [TX] JH0+RPos+5
+[244.266s] [TX] JH0+RPos+5
+[244.375s] [TX] JH0+RPos+5
+[244.469s] [TX] JH0+RPos+5
+[244.563s] [TX] JH0+RPos+5
+[244.688s] [TX] JH0+RPos+5
+[244.766s] [TX] JH0+RPos+5
+[244.766s] [RX] RPos Success!
+[244.875s] [TX] JH0+RPos+5
+[244.875s] [RX] RPos Success!
+[244.969s] [TX] JH0+RPos+5
+#2450   云台累计 +245.0000°
+[245.063s] [TX] JH0+RPos+5
+[245.172s] [TX] JH0+RPos+5
+[245.266s] [TX] JH0+RPos+5
+[245.375s] [TX] JH0+RPos+5
+[245.469s] [TX] JH0+RPos+5
+[245.469s] [RX] RPos Success!
+[245.578s] [TX] JH0+RPos+5
+[245.672s] [TX] JH0+RPos+5
+[245.766s] [TX] JH0+RPos+5
+[245.875s] [TX] JH0+RPos+5
+[245.984s] [TX] JH0+RPos+5
+#2460   云台累计 +246.0000°
+[246.063s] [TX] JH0+RPos+5
+[246.172s] [TX] JH0+RPos+5
+[246.172s] [RX] RPos Success!
+[246.266s] [TX] JH0+RPos+5
+[246.375s] [TX] JH0+RPos+5
+[246.469s] [TX] JH0+RPos+5
+[246.578s] [TX] JH0+RPos+5
+[246.672s] [TX] JH0+RPos+5
+[246.766s] [TX] JH0+RPos+5
+[246.875s] [TX] JH0+RPos+5
+[246.969s] [TX] JH0+RPos+5
+#2470   云台累计 +247.0000°
+[246.969s] [RX] RPos Success!
+[247.078s] [TX] JH0+RPos+5
+[247.172s] [TX] JH0+RPos+5
+[247.172s] [RX] RPos Success!
+[247.281s] [TX] JH0+RPos+5
+[247.375s] [TX] JH0+RPos+5
+[247.469s] [TX] JH0+RPos+5
+[247.578s] [TX] JH0+RPos+5
+[247.672s] [TX] JH0+RPos+5
+[247.766s] [TX] JH0+RPos+5
+[247.875s] [TX] JH0+RPos+5
+[247.969s] [TX] JH0+RPos+5
+#2480   云台累计 +248.0000°
+[248.063s] [TX] JH0+RPos+5
+[248.188s] [TX] JH0+RPos+5
+[248.250s] [TX] JH0+RPos+5
+[248.375s] [TX] JH0+RPos+5
+[248.484s] [TX] JH0+RPos+5
+[248.563s] [TX] JH0+RPos+5
+[248.672s] [TX] JH0+RPos+5
+[248.766s] [TX] JH0+RPos+5
+[248.875s] [TX] JH0+RPos+5
+[248.969s] [TX] JH0+RPos+5
+#2490   云台累计 +249.0000°
+[249.078s] [TX] JH0+RPos+5
+[249.172s] [TX] JH0+RPos+5
+[249.172s] [RX] RPos Success!
+[249.266s] [TX] JH0+RPos+5
+[249.375s] [TX] JH0+RPos+5
+[249.469s] [TX] JH0+RPos+5
+[249.578s] [TX] JH0+RPos+5
+[249.672s] [TX] JH0+RPos+5
+[249.766s] [TX] JH0+RPos+5
+[249.875s] [TX] JH0+RPos+5
+[249.969s] [TX] JH0+RPos+5
+#2500   云台累计 +250.0000°
+[250.078s] [TX] JH0+RPos+5
+[250.078s] [RX] RPos Success!
+[250.172s] [TX] JH0+RPos+5
+[250.266s] [TX] JH0+RPos+5
+[250.375s] [TX] JH0+RPos+5
+[250.469s] [TX] JH0+RPos+5
+[250.469s] [RX] RPos Success!
+[250.578s] [TX] JH0+RPos+5
+[250.672s] [TX] JH0+RPos+5
+[250.766s] [TX] JH0+RPos+5
+[250.875s] [TX] JH0+RPos+5
+[250.969s] [TX] JH0+RPos+5
+#2510   云台累计 +251.0000°
+[251.078s] [TX] JH0+RPos+5
+[251.172s] [TX] JH0+RPos+5
+[251.266s] [TX] JH0+RPos+5
+[251.375s] [TX] JH0+RPos+5
+[251.375s] [RX] RPos Success!
+[251.469s] [TX] JH0+RPos+5
+[251.578s] [TX] JH0+RPos+5
+[251.672s] [TX] JH0+RPos+5
+[251.766s] [TX] JH0+RPos+5
+[251.875s] [TX] JH0+RPos+5
+[251.969s] [TX] JH0+RPos+5
+#2520   云台累计 +252.0000°
+[252.078s] [TX] JH0+RPos+5
+[252.172s] [TX] JH0+RPos+5
+[252.266s] [TX] JH0+RPos+5
+[252.375s] [TX] JH0+RPos+5
+[252.469s] [TX] JH0+RPos+5
+[252.578s] [TX] JH0+RPos+5
+[252.672s] [TX] JH0+RPos+5
+[252.766s] [TX] JH0+RPos+5
+[252.875s] [TX] JH0+RPos+5
+[252.969s] [TX] JH0+RPos+5
+#2530   云台累计 +253.0000°
+[253.094s] [TX] JH0+RPos+5
+[253.172s] [TX] JH0+RPos+5
+[253.266s] [TX] JH0+RPos+5
+[253.375s] [TX] JH0+RPos+5
+[253.375s] [RX] RPos Success!
+[253.469s] [TX] JH0+RPos+5
+[253.563s] [TX] JH0+RPos+5
+[253.672s] [TX] JH0+RPos+5
+[253.766s] [TX] JH0+RPos+5
+[253.875s] [TX] JH0+RPos+5
+[253.969s] [TX] JH0+RPos+5
+#2540   云台累计 +254.0000°
+[254.063s] [TX] JH0+RPos+5
+[254.172s] [TX] JH0+RPos+5
+[254.281s] [TX] JH0+RPos+5
+[254.375s] [TX] JH0+RPos+5
+[254.469s] [TX] JH0+RPos+5
+[254.563s] [TX] JH0+RPos+5
+[254.672s] [TX] JH0+RPos+5
+[254.766s] [TX] JH0+RPos+5
+[254.875s] [TX] JH0+RPos+5
+[254.969s] [TX] JH0+RPos+5
+#2550   云台累计 +255.0000°
+[255.078s] [TX] JH0+RPos+5
+[255.172s] [TX] JH0+RPos+5
+[255.266s] [TX] JH0+RPos+5
+[255.375s] [TX] JH0+RPos+5
+[255.469s] [TX] JH0+RPos+5
+[255.578s] [TX] JH0+RPos+5
+[255.672s] [TX] JH0+RPos+5
+[255.750s] [TX] JH0+RPos+5
+[255.891s] [TX] JH0+RPos+5
+[255.891s] [RX] RPos Success!
+[255.969s] [TX] JH0+RPos+5
+#2560   云台累计 +256.0000°
+[256.078s] [TX] JH0+RPos+5
+[256.172s] [TX] JH0+RPos+5
+[256.266s] [TX] JH0+RPos+5
+[256.375s] [TX] JH0+RPos+5
+[256.469s] [TX] JH0+RPos+5
+[256.469s] [RX] RPos Success!
+[256.578s] [TX] JH0+RPos+5
+[256.672s] [TX] JH0+RPos+5
+[256.766s] [TX] JH0+RPos+5
+[256.875s] [TX] JH0+RPos+5
+[256.969s] [TX] JH0+RPos+5
+#2570   云台累计 +257.0000°
+[257.078s] [TX] JH0+RPos+5
+[257.172s] [TX] JH0+RPos+5
+[257.266s] [TX] JH0+RPos+5
+[257.375s] [TX] JH0+RPos+5
+[257.375s] [RX] RPos Success!
+[257.469s] [TX] JH0+RPos+5
+[257.578s] [TX] JH0+RPos+5
+[257.672s] [TX] JH0+RPos+5
+[257.766s] [TX] JH0+RPos+5
+[257.875s] [TX] JH0+RPos+5
+[257.875s] [RX] RPos Success!
+[257.969s] [TX] JH0+RPos+5
+#2580   云台累计 +258.0000°
+[258.063s] [TX] JH0+RPos+5
+[258.172s] [TX] JH0+RPos+5
+[258.172s] [RX] RPos Success!
+[258.266s] [TX] JH0+RPos+5
+[258.375s] [TX] JH0+RPos+5
+[258.469s] [TX] JH0+RPos+5
+[258.578s] [TX] JH0+RPos+5
+[258.672s] [TX] JH0+RPos+5
+[258.766s] [TX] JH0+RPos+5
+[258.875s] [TX] JH0+RPos+5
+[258.969s] [TX] JH0+RPos+5
+#2590   云台累计 +259.0000°
+[259.078s] [TX] JH0+RPos+5
+[259.172s] [TX] JH0+RPos+5
+[259.266s] [TX] JH0+RPos+5
+[259.375s] [TX] JH0+RPos+5
+[259.469s] [TX] JH0+RPos+5
+[259.563s] [TX] JH0+RPos+5
+[259.672s] [TX] JH0+RPos+5
+[259.781s] [TX] JH0+RPos+5
+[259.875s] [TX] JH0+RPos+5
+[259.969s] [TX] JH0+RPos+5
+#2600   云台累计 +260.0000°
+[260.078s] [TX] JH0+RPos+5
+[260.172s] [TX] JH0+RPos+5
+[260.266s] [TX] JH0+RPos+5
+[260.375s] [TX] JH0+RPos+5
+[260.469s] [TX] JH0+RPos+5
+[260.578s] [TX] JH0+RPos+5
+[260.672s] [TX] JH0+RPos+5
+[260.766s] [TX] JH0+RPos+5
+[260.875s] [TX] JH0+RPos+5
+[260.969s] [TX] JH0+RPos+5
+#2610   云台累计 +261.0000°
+[261.078s] [TX] JH0+RPos+5
+[261.188s] [TX] JH0+RPos+5
+[261.266s] [TX] JH0+RPos+5
+[261.375s] [TX] JH0+RPos+5
+[261.469s] [TX] JH0+RPos+5
+[261.563s] [TX] JH0+RPos+5
+[261.672s] [TX] JH0+RPos+5
+[261.766s] [TX] JH0+RPos+5
+[261.875s] [TX] JH0+RPos+5
+[261.969s] [TX] JH0+RPos+5
+#2620   云台累计 +262.0000°
+[262.063s] [TX] JH0+RPos+5
+[262.172s] [TX] JH0+RPos+5
+[262.172s] [RX] RPos Success!
+[262.266s] [TX] JH0+RPos+5
+[262.391s] [TX] JH0+RPos+5
+[262.469s] [TX] JH0+RPos+5
+[262.578s] [TX] JH0+RPos+5
+[262.672s] [TX] JH0+RPos+5
+[262.766s] [TX] JH0+RPos+5
+[262.875s] [TX] JH0+RPos+5
+[262.969s] [TX] JH0+RPos+5
+#2630   云台累计 +263.0000°
+[263.078s] [TX] JH0+RPos+5
+[263.078s] [RX] RPos Success!
+[263.172s] [TX] JH0+RPos+5
+[263.266s] [TX] JH0+RPos+5
+[263.375s] [TX] JH0+RPos+5
+[263.469s] [TX] JH0+RPos+5
+[263.578s] [TX] JH0+RPos+5
+[263.672s] [TX] JH0+RPos+5
+[263.766s] [TX] JH0+RPos+5
+[263.875s] [TX] JH0+RPos+5
+[263.969s] [TX] JH0+RPos+5
+#2640   云台累计 +264.0000°
+[264.078s] [TX] JH0+RPos+5
+[264.172s] [TX] JH0+RPos+5
+[264.172s] [RX] RPos Success!
+[264.266s] [TX] JH0+RPos+5
+[264.375s] [TX] JH0+RPos+5
+[264.375s] [RX] RPos Success!
+[264.469s] [TX] JH0+RPos+5
+[264.578s] [TX] JH0+RPos+5
+[264.672s] [TX] JH0+RPos+5
+[264.766s] [TX] JH0+RPos+5
+[264.875s] [TX] JH0+RPos+5
+[264.969s] [TX] JH0+RPos+5
+#2650   云台累计 +265.0000°
+[264.969s] [RX] RPos Success!
+[265.078s] [TX] JH0+RPos+5
+[265.078s] [RX] RPos Success!
+[265.172s] [TX] JH0+RPos+5
+[265.266s] [TX] JH0+RPos+5
+[265.375s] [TX] JH0+RPos+5
+[265.469s] [TX] JH0+RPos+5
+[265.594s] [TX] JH0+RPos+5
+[265.672s] [TX] JH0+RPos+5
+[265.766s] [TX] JH0+RPos+5
+[265.875s] [TX] JH0+RPos+5
+[265.969s] [TX] JH0+RPos+5
+#2660   云台累计 +266.0000°
+[266.078s] [TX] JH0+RPos+5
+[266.172s] [TX] JH0+RPos+5
+[266.266s] [TX] JH0+RPos+5
+[266.375s] [TX] JH0+RPos+5
+[266.375s] [RX] RPos Success!
+[266.469s] [TX] JH0+RPos+5
+[266.578s] [TX] JH0+RPos+5
+[266.672s] [TX] JH0+RPos+5
+[266.766s] [TX] JH0+RPos+5
+[266.875s] [TX] JH0+RPos+5
+[266.969s] [TX] JH0+RPos+5
+#2670   云台累计 +267.0000°
+[267.078s] [TX] JH0+RPos+5
+[267.078s] [RX] RPos Success!
+[267.188s] [TX] JH0+RPos+5
+[267.266s] [TX] JH0+RPos+5
+[267.359s] [TX] JH0+RPos+5
+[267.484s] [TX] JH0+RPos+5
+[267.563s] [TX] JH0+RPos+5
+[267.672s] [TX] JH0+RPos+5
+[267.766s] [TX] JH0+RPos+5
+[267.875s] [TX] JH0+RPos+5
+[267.969s] [TX] JH0+RPos+5
+#2680   云台累计 +268.0000°
+[268.063s] [TX] JH0+RPos+5
+[268.172s] [TX] JH0+RPos+5
+[268.266s] [TX] JH0+RPos+5
+[268.375s] [TX] JH0+RPos+5
+[268.469s] [TX] JH0+RPos+5
+[268.563s] [TX] JH0+RPos+5
+[268.672s] [TX] JH0+RPos+5
+[268.781s] [TX] JH0+RPos+5
+[268.875s] [TX] JH0+RPos+5
+[268.969s] [TX] JH0+RPos+5
+#2690   云台累计 +269.0000°
+[269.063s] [TX] JH0+RPos+5
+[269.172s] [TX] JH0+RPos+5
+[269.266s] [TX] JH0+RPos+5
+[269.375s] [TX] JH0+RPos+5
+[269.469s] [TX] JH0+RPos+5
+[269.578s] [TX] JH0+RPos+5
+[269.672s] [TX] JH0+RPos+5
+[269.766s] [TX] JH0+RPos+5
+[269.875s] [TX] JH0+RPos+5
+[269.969s] [TX] JH0+RPos+5
+#2700   云台累计 +270.0000°
+[270.078s] [TX] JH0+RPos+5
+[270.172s] [TX] JH0+RPos+5
+[270.266s] [TX] JH0+RPos+5
+[270.375s] [TX] JH0+RPos+5
+[270.469s] [TX] JH0+RPos+5
+[270.563s] [TX] JH0+RPos+5
+[270.672s] [TX] JH0+RPos+5
+[270.672s] [RX] RPos Success!
+[270.766s] [TX] JH0+RPos+5
+[270.875s] [TX] JH0+RPos+5
+[270.969s] [TX] JH0+RPos+5
+#2710   云台累计 +271.0000°
+[271.063s] [TX] JH0+RPos+5
+[271.188s] [TX] JH0+RPos+5
+[271.266s] [TX] JH0+RPos+5
+[271.375s] [TX] JH0+RPos+5
+[271.375s] [RX] RPos Success!
+[271.469s] [TX] JH0+RPos+5
+[271.578s] [TX] JH0+RPos+5
+[271.578s] [RX] RPos Success!
+[271.672s] [TX] JH0+RPos+5
+[271.766s] [TX] JH0+RPos+5
+[271.875s] [TX] JH0+RPos+5
+[271.875s] [RX] RPos Success!
+[271.969s] [TX] JH0+RPos+5
+#2720   云台累计 +272.0000°
+[272.078s] [TX] JH0+RPos+5
+[272.172s] [TX] JH0+RPos+5
+[272.266s] [TX] JH0+RPos+5
+[272.359s] [TX] JH0+RPos+5
+[272.484s] [TX] JH0+RPos+5
+[272.578s] [TX] JH0+RPos+5
+[272.656s] [TX] JH0+RPos+5
+[272.766s] [TX] JH0+RPos+5
+[272.891s] [TX] JH0+RPos+5
+[272.969s] [TX] JH0+RPos+5
+#2730   云台累计 +273.0000°
+[273.063s] [TX] JH0+RPos+5
+[273.188s] [TX] JH0+RPos+5
+[273.188s] [RX] RPos Success!
+[273.266s] [TX] JH0+RPos+5
+[273.375s] [TX] JH0+RPos+5
+[273.469s] [TX] JH0+RPos+5
+[273.578s] [TX] JH0+RPos+5
+[273.672s] [TX] JH0+RPos+5
+[273.672s] [RX] RPos Success!
+[273.766s] [TX] JH0+RPos+5
+[273.875s] [TX] JH0+RPos+5
+[273.969s] [TX] JH0+RPos+5
+#2740   云台累计 +274.0000°
+[274.078s] [TX] JH0+RPos+5
+[274.172s] [TX] JH0+RPos+5
+[274.266s] [TX] JH0+RPos+5
+[274.375s] [TX] JH0+RPos+5
+[274.469s] [TX] JH0+RPos+5
+[274.563s] [TX] JH0+RPos+5
+[274.672s] [TX] JH0+RPos+5
+[274.766s] [TX] JH0+RPos+5
+[274.875s] [TX] JH0+RPos+5
+[274.969s] [TX] JH0+RPos+5
+#2750   云台累计 +275.0000°
+[275.094s] [TX] JH0+RPos+5
+[275.172s] [TX] JH0+RPos+5
+[275.266s] [TX] JH0+RPos+5
+[275.375s] [TX] JH0+RPos+5
+[275.469s] [TX] JH0+RPos+5
+[275.563s] [TX] JH0+RPos+5
+[275.672s] [TX] JH0+RPos+5
+[275.672s] [RX] RPos Success!
+[275.766s] [TX] JH0+RPos+5
+[275.875s] [TX] JH0+RPos+5
+[275.984s] [TX] JH0+RPos+5
+#2760   云台累计 +276.0000°
+[275.984s] [RX] RPos Success!
+[276.078s] [TX] JH0+RPos+5
+[276.172s] [TX] JH0+RPos+5
+[276.266s] [TX] JH0+RPos+5
+[276.375s] [TX] JH0+RPos+5
+[276.469s] [TX] JH0+RPos+5
+[276.578s] [TX] JH0+RPos+5
+[276.578s] [RX] RPos Success!
+[276.672s] [TX] JH0+RPos+5
+[276.766s] [TX] JH0+RPos+5
+[276.875s] [TX] JH0+RPos+5
+[276.969s] [TX] JH0+RPos+5
+#2770   云台累计 +277.0000°
+[277.078s] [TX] JH0+RPos+5
+[277.172s] [TX] JH0+RPos+5
+[277.266s] [TX] JH0+RPos+5
+[277.375s] [TX] JH0+RPos+5
+[277.469s] [TX] JH0+RPos+5
+[277.563s] [TX] JH0+RPos+5
+[277.672s] [TX] JH0+RPos+5
+[277.672s] [RX] RPos Success!
+[277.766s] [TX] JH0+RPos+5
+[277.875s] [TX] JH0+RPos+5
+[277.891s] [RX] RPos Success!
+[277.969s] [TX] JH0+RPos+5
+#2780   云台累计 +278.0000°
+[278.078s] [TX] JH0+RPos+5
+[278.172s] [TX] JH0+RPos+5
+[278.266s] [TX] JH0+RPos+5
+[278.375s] [TX] JH0+RPos+5
+[278.469s] [TX] JH0+RPos+5
+[278.578s] [TX] JH0+RPos+5
+[278.672s] [TX] JH0+RPos+5
+[278.766s] [TX] JH0+RPos+5
+[278.875s] [TX] JH0+RPos+5
+[278.875s] [RX] RPos Success!
+[278.969s] [TX] JH0+RPos+5
+#2790   云台累计 +279.0000°
+[279.078s] [TX] JH0+RPos+5
+[279.172s] [TX] JH0+RPos+5
+[279.266s] [TX] JH0+RPos+5
+[279.375s] [TX] JH0+RPos+5
+[279.469s] [TX] JH0+RPos+5
+[279.563s] [TX] JH0+RPos+5
+[279.672s] [TX] JH0+RPos+5
+[279.766s] [TX] JH0+RPos+5
+[279.875s] [TX] JH0+RPos+5
+[279.969s] [TX] JH0+RPos+5
+#2800   云台累计 +280.0000°
+[280.078s] [TX] JH0+RPos+5
+[280.172s] [TX] JH0+RPos+5
+[280.266s] [TX] JH0+RPos+5
+[280.375s] [TX] JH0+RPos+5
+[280.469s] [TX] JH0+RPos+5
+[280.578s] [TX] JH0+RPos+5
+[280.672s] [TX] JH0+RPos+5
+[280.766s] [TX] JH0+RPos+5
+[280.875s] [TX] JH0+RPos+5
+[280.969s] [TX] JH0+RPos+5
+#2810   云台累计 +281.0000°
+[281.078s] [TX] JH0+RPos+5
+[281.172s] [TX] JH0+RPos+5
+[281.266s] [TX] JH0+RPos+5
+[281.375s] [TX] JH0+RPos+5
+[281.469s] [TX] JH0+RPos+5
+[281.578s] [TX] JH0+RPos+5
+[281.688s] [TX] JH0+RPos+5
+[281.766s] [TX] JH0+RPos+5
+[281.875s] [TX] JH0+RPos+5
+[281.969s] [TX] JH0+RPos+5
+#2820   云台累计 +282.0000°
+[282.078s] [TX] JH0+RPos+5
+[282.172s] [TX] JH0+RPos+5
+[282.266s] [TX] JH0+RPos+5
+[282.375s] [TX] JH0+RPos+5
+[282.375s] [RX] RPos Success!
+[282.469s] [TX] JH0+RPos+5
+[282.578s] [TX] JH0+RPos+5
+[282.672s] [TX] JH0+RPos+5
+[282.766s] [TX] JH0+RPos+5
+[282.875s] [TX] JH0+RPos+5
+[282.969s] [TX] JH0+RPos+5
+#2830   云台累计 +283.0000°
+[283.078s] [TX] JH0+RPos+5
+[283.172s] [TX] JH0+RPos+5
+[283.266s] [TX] JH0+RPos+5
+[283.375s] [TX] JH0+RPos+5
+[283.375s] [RX] RPos Success!
+[283.469s] [TX] JH0+RPos+5
+[283.578s] [TX] JH0+RPos+5
+[283.672s] [TX] JH0+RPos+5
+[283.766s] [TX] JH0+RPos+5
+[283.875s] [TX] JH0+RPos+5
+[283.969s] [TX] JH0+RPos+5
+#2840   云台累计 +284.0000°
+[284.078s] [TX] JH0+RPos+5
+[284.172s] [TX] JH0+RPos+5
+[284.266s] [TX] JH0+RPos+5
+[284.375s] [TX] JH0+RPos+5
+[284.469s] [TX] JH0+RPos+5
+[284.578s] [TX] JH0+RPos+5
+[284.672s] [TX] JH0+RPos+5
+[284.766s] [TX] JH0+RPos+5
+[284.875s] [TX] JH0+RPos+5
+[284.969s] [TX] JH0+RPos+5
+#2850   云台累计 +285.0000°
+[285.078s] [TX] JH0+RPos+5
+[285.172s] [TX] JH0+RPos+5
+[285.266s] [TX] JH0+RPos+5
+[285.375s] [TX] JH0+RPos+5
+[285.484s] [TX] JH0+RPos+5
+[285.563s] [TX] JH0+RPos+5
+[285.672s] [TX] JH0+RPos+5
+[285.766s] [TX] JH0+RPos+5
+[285.875s] [TX] JH0+RPos+5
+[285.969s] [TX] JH0+RPos+5
+#2860   云台累计 +286.0000°
+[286.078s] [TX] JH0+RPos+5
+[286.078s] [RX] RPos Success!
+[286.172s] [TX] JH0+RPos+5
+[286.266s] [TX] JH0+RPos+5
+[286.375s] [TX] JH0+RPos+5
+[286.469s] [TX] JH0+RPos+5
+[286.563s] [TX] JH0+RPos+5
+[286.672s] [TX] JH0+RPos+5
+[286.672s] [RX] RPos Success!
+[286.781s] [TX] JH0+RPos+5
+[286.875s] [TX] JH0+RPos+5
+[286.969s] [TX] JH0+RPos+5
+#2870   云台累计 +287.0000°
+[287.078s] [TX] JH0+RPos+5
+[287.156s] [TX] JH0+RPos+5
+[287.156s] [RX] RPos Success!
+[287.281s] [TX] JH0+RPos+5
+[287.375s] [TX] JH0+RPos+5
+[287.469s] [TX] JH0+RPos+5
+[287.563s] [TX] JH0+RPos+5
+[287.672s] [TX] JH0+RPos+5
+[287.766s] [TX] JH0+RPos+5
+[287.875s] [TX] JH0+RPos+5
+[287.969s] [TX] JH0+RPos+5
+#2880   云台累计 +288.0000°
+[288.063s] [TX] JH0+RPos+5
+[288.172s] [TX] JH0+RPos+5
+[288.266s] [TX] JH0+RPos+5
+[288.375s] [TX] JH0+RPos+5
+[288.484s] [TX] JH0+RPos+5
+[288.563s] [TX] JH0+RPos+5
+[288.672s] [TX] JH0+RPos+5
+[288.672s] [RX] RPos Success!
+[288.766s] [TX] JH0+RPos+5
+[288.875s] [TX] JH0+RPos+5
+[288.969s] [TX] JH0+RPos+5
+#2890   云台累计 +289.0000°
+[289.078s] [TX] JH0+RPos+5
+[289.172s] [TX] JH0+RPos+5
+[289.266s] [TX] JH0+RPos+5
+[289.375s] [TX] JH0+RPos+5
+[289.469s] [TX] JH0+RPos+5
+[289.469s] [RX] RPos Success!
+[289.594s] [TX] JH0+RPos+5
+[289.672s] [TX] JH0+RPos+5
+[289.766s] [TX] JH0+RPos+5
+[289.875s] [TX] JH0+RPos+5
+[289.969s] [TX] JH0+RPos+5
+#2900   云台累计 +290.0000°
+[290.063s] [TX] JH0+RPos+5
+[290.172s] [TX] JH0+RPos+5
+[290.266s] [TX] JH0+RPos+5
+[290.375s] [TX] JH0+RPos+5
+[290.469s] [TX] JH0+RPos+5
+[290.563s] [TX] JH0+RPos+5
+[290.688s] [TX] JH0+RPos+5
+[290.750s] [TX] JH0+RPos+5
+[290.875s] [TX] JH0+RPos+5
+[290.984s] [TX] JH0+RPos+5
+#2910   云台累计 +291.0000°
+[291.063s] [TX] JH0+RPos+5
+[291.172s] [TX] JH0+RPos+5
+[291.266s] [TX] JH0+RPos+5
+[291.375s] [TX] JH0+RPos+5
+[291.375s] [RX] RPos Success!
+[291.469s] [TX] JH0+RPos+5
+[291.563s] [TX] JH0+RPos+5
+[291.672s] [TX] JH0+RPos+5
+[291.766s] [TX] JH0+RPos+5
+[291.875s] [TX] JH0+RPos+5
+[291.875s] [RX] RPos Success!
+[291.969s] [TX] JH0+RPos+5
+#2920   云台累计 +292.0000°
+[292.078s] [TX] JH0+RPos+5
+[292.188s] [TX] JH0+RPos+5
+[292.266s] [TX] JH0+RPos+5
+[292.375s] [TX] JH0+RPos+5
+[292.469s] [TX] JH0+RPos+5
+[292.563s] [TX] JH0+RPos+5
+[292.672s] [TX] JH0+RPos+5
+[292.766s] [TX] JH0+RPos+5
+[292.875s] [TX] JH0+RPos+5
+[292.969s] [TX] JH0+RPos+5
+#2930   云台累计 +293.0000°
+[292.969s] [RX] RPos Success!
+[293.078s] [TX] JH0+RPos+5
+[293.172s] [TX] JH0+RPos+5
+[293.266s] [TX] JH0+RPos+5
+[293.391s] [TX] JH0+RPos+5
+[293.469s] [TX] JH0+RPos+5
+[293.563s] [TX] JH0+RPos+5
+[293.672s] [TX] JH0+RPos+5
+[293.766s] [TX] JH0+RPos+5
+[293.875s] [TX] JH0+RPos+5
+[293.875s] [RX] RPos Success!
+[293.969s] [TX] JH0+RPos+5
+#2940   云台累计 +294.0000°
+[294.078s] [TX] JH0+RPos+5
+[294.172s] [TX] JH0+RPos+5
+[294.266s] [TX] JH0+RPos+5
+[294.375s] [TX] JH0+RPos+5
+[294.469s] [TX] JH0+RPos+5
+[294.563s] [TX] JH0+RPos+5
+[294.688s] [TX] JH0+RPos+5
+[294.766s] [TX] JH0+RPos+5
+[294.859s] [TX] JH0+RPos+5
+[294.969s] [TX] JH0+RPos+5
+#2950   云台累计 +295.0000°
+[295.078s] [TX] JH0+RPos+5
+[295.188s] [TX] JH0+RPos+5
+[295.266s] [TX] JH0+RPos+5
+[295.375s] [TX] JH0+RPos+5
+[295.469s] [TX] JH0+RPos+5
+[295.578s] [TX] JH0+RPos+5
+[295.672s] [TX] JH0+RPos+5
+[295.766s] [TX] JH0+RPos+5
+[295.859s] [TX] JH0+RPos+5
+[295.969s] [TX] JH0+RPos+5
+#2960   云台累计 +296.0000°
+[296.078s] [TX] JH0+RPos+5
+[296.172s] [TX] JH0+RPos+5
+[296.266s] [TX] JH0+RPos+5
+[296.375s] [TX] JH0+RPos+5
+[296.469s] [TX] JH0+RPos+5
+[296.578s] [TX] JH0+RPos+5
+[296.672s] [TX] JH0+RPos+5
+[296.766s] [TX] JH0+RPos+5
+[296.875s] [TX] JH0+RPos+5
+[296.969s] [TX] JH0+RPos+5
+#2970   云台累计 +297.0000°
+[297.063s] [TX] JH0+RPos+5
+[297.172s] [TX] JH0+RPos+5
+[297.281s] [TX] JH0+RPos+5
+[297.359s] [TX] JH0+RPos+5
+[297.469s] [TX] JH0+RPos+5
+[297.578s] [TX] JH0+RPos+5
+[297.672s] [TX] JH0+RPos+5
+[297.766s] [TX] JH0+RPos+5
+[297.875s] [TX] JH0+RPos+5
+[297.969s] [TX] JH0+RPos+5
+#2980   云台累计 +298.0000°
+[298.078s] [TX] JH0+RPos+5
+[298.156s] [TX] JH0+RPos+5
+[298.266s] [TX] JH0+RPos+5
+[298.391s] [TX] JH0+RPos+5
+[298.469s] [TX] JH0+RPos+5
+[298.578s] [TX] JH0+RPos+5
+[298.578s] [RX] RPos Success!
+[298.672s] [TX] JH0+RPos+5
+[298.766s] [TX] JH0+RPos+5
+[298.875s] [TX] JH0+RPos+5
+[298.969s] [TX] JH0+RPos+5
+#2990   云台累计 +299.0000°
+[299.078s] [TX] JH0+RPos+5
+[299.172s] [TX] JH0+RPos+5
+[299.266s] [TX] JH0+RPos+5
+[299.375s] [TX] JH0+RPos+5
+[299.469s] [TX] JH0+RPos+5
+[299.578s] [TX] JH0+RPos+5
+[299.672s] [TX] JH0+RPos+5
+[299.766s] [TX] JH0+RPos+5
+[299.875s] [TX] JH0+RPos+5
+[299.969s] [TX] JH0+RPos+5
+#3000   云台累计 +300.0000°
+[300.063s] [TX] JH0+RPos+5
+[300.172s] [TX] JH0+RPos+5
+[300.266s] [TX] JH0+RPos+5
+[300.375s] [TX] JH0+RPos+5
+[300.469s] [TX] JH0+RPos+5
+[300.578s] [TX] JH0+RPos+5
+[300.672s] [TX] JH0+RPos+5
+[300.766s] [TX] JH0+RPos+5
+[300.875s] [TX] JH0+RPos+5
+[300.969s] [TX] JH0+RPos+5
+#3010   云台累计 +301.0000°
+[301.078s] [TX] JH0+RPos+5
+[301.172s] [TX] JH0+RPos+5
+[301.266s] [TX] JH0+RPos+5
+[301.375s] [TX] JH0+RPos+5
+[301.469s] [TX] JH0+RPos+5
+[301.578s] [TX] JH0+RPos+5
+[301.672s] [TX] JH0+RPos+5
+[301.766s] [TX] JH0+RPos+5
+[301.875s] [TX] JH0+RPos+5
+[301.969s] [TX] JH0+RPos+5
+#3020   云台累计 +302.0000°
+[302.078s] [TX] JH0+RPos+5
+[302.172s] [TX] JH0+RPos+5
+[302.266s] [TX] JH0+RPos+5
+[302.375s] [TX] JH0+RPos+5
+[302.375s] [RX] RPos Success!
+[302.469s] [TX] JH0+RPos+5
+[302.578s] [TX] JH0+RPos+5
+[302.672s] [TX] JH0+RPos+5
+[302.766s] [TX] JH0+RPos+5
+[302.875s] [TX] JH0+RPos+5
+[302.969s] [TX] JH0+RPos+5
+#3030   云台累计 +303.0000°
+[303.078s] [TX] JH0+RPos+5
+[303.172s] [TX] JH0+RPos+5
+[303.266s] [TX] JH0+RPos+5
+[303.391s] [TX] JH0+RPos+5
+[303.469s] [TX] JH0+RPos+5
+[303.578s] [TX] JH0+RPos+5
+[303.672s] [TX] JH0+RPos+5
+[303.766s] [TX] JH0+RPos+5
+[303.875s] [TX] JH0+RPos+5
+[303.969s] [TX] JH0+RPos+5
+#3040   云台累计 +304.0000°
+[304.078s] [TX] JH0+RPos+5
+[304.172s] [TX] JH0+RPos+5
+[304.266s] [TX] JH0+RPos+5
+[304.375s] [TX] JH0+RPos+5
+[304.469s] [TX] JH0+RPos+5
+[304.563s] [TX] JH0+RPos+5
+[304.672s] [TX] JH0+RPos+5
+[304.766s] [TX] JH0+RPos+5
+[304.875s] [TX] JH0+RPos+5
+[304.969s] [TX] JH0+RPos+5
+#3050   云台累计 +305.0000°
+[305.063s] [TX] JH0+RPos+5
+[305.172s] [TX] JH0+RPos+5
+[305.266s] [TX] JH0+RPos+5
+[305.375s] [TX] JH0+RPos+5
+[305.375s] [RX] RPos Success!
+[305.469s] [TX] JH0+RPos+5
+[305.578s] [TX] JH0+RPos+5
+[305.672s] [TX] JH0+RPos+5
+[305.781s] [TX] JH0+RPos+5
+[305.875s] [TX] JH0+RPos+5
+[305.969s] [TX] JH0+RPos+5
+#3060   云台累计 +306.0000°
+[306.063s] [TX] JH0+RPos+5
+[306.172s] [TX] JH0+RPos+5
+[306.266s] [TX] JH0+RPos+5
+[306.375s] [TX] JH0+RPos+5
+[306.469s] [TX] JH0+RPos+5
+[306.578s] [TX] JH0+RPos+5
+[306.672s] [TX] JH0+RPos+5
+[306.766s] [TX] JH0+RPos+5
+[306.875s] [TX] JH0+RPos+5
+[306.984s] [TX] JH0+RPos+5
+#3070   云台累计 +307.0000°
+[306.984s] [RX] RPos Success!
+[307.063s] [TX] JH0+RPos+5
+[307.172s] [TX] JH0+RPos+5
+[307.266s] [TX] JH0+RPos+5
+[307.266s] [RX] RPos Success!
+[307.375s] [TX] JH0+RPos+5
+[307.469s] [TX] JH0+RPos+5
+[307.469s] [RX] RPos Success!
+[307.578s] [TX] JH0+RPos+5
+[307.672s] [TX] JH0+RPos+5
+[307.766s] [TX] JH0+RPos+5
+[307.875s] [TX] JH0+RPos+5
+[307.969s] [TX] JH0+RPos+5
+#3080   云台累计 +308.0000°
+[308.063s] [TX] JH0+RPos+5
+[308.172s] [TX] JH0+RPos+5
+[308.281s] [TX] JH0+RPos+5
+[308.375s] [TX] JH0+RPos+5
+[308.469s] [TX] JH0+RPos+5
+[308.578s] [TX] JH0+RPos+5
+[308.672s] [TX] JH0+RPos+5
+[308.766s] [TX] JH0+RPos+5
+[308.875s] [TX] JH0+RPos+5
+[308.969s] [TX] JH0+RPos+5
+#3090   云台累计 +309.0000°
+[309.063s] [TX] JH0+RPos+5
+[309.172s] [TX] JH0+RPos+5
+[309.266s] [TX] JH0+RPos+5
+[309.375s] [TX] JH0+RPos+5
+[309.469s] [TX] JH0+RPos+5
+[309.469s] [RX] RPos Success!
+[309.563s] [TX] JH0+RPos+5
+[309.672s] [TX] JH0+RPos+5
+[309.766s] [TX] JH0+RPos+5
+[309.875s] [TX] JH0+RPos+5
+[309.875s] [RX] RPos Success!
+[309.969s] [TX] JH0+RPos+5
+#3100   云台累计 +310.0000°
+[310.078s] [TX] JH0+RPos+5
+[310.172s] [TX] JH0+RPos+5
+[310.281s] [TX] JH0+RPos+5
+[310.375s] [TX] JH0+RPos+5
+[310.469s] [TX] JH0+RPos+5
+[310.563s] [TX] JH0+RPos+5
+[310.672s] [TX] JH0+RPos+5
+[310.766s] [TX] JH0+RPos+5
+[310.875s] [TX] JH0+RPos+5
+[310.969s] [TX] JH0+RPos+5
+#3110   云台累计 +311.0000°
+[311.078s] [TX] JH0+RPos+5
+[311.172s] [TX] JH0+RPos+5
+[311.266s] [TX] JH0+RPos+5
+[311.375s] [TX] JH0+RPos+5
+[311.469s] [TX] JH0+RPos+5
+[311.563s] [TX] JH0+RPos+5
+[311.672s] [TX] JH0+RPos+5
+[311.766s] [TX] JH0+RPos+5
+[311.891s] [TX] JH0+RPos+5
+[311.891s] [RX] RPos Success!
+[311.969s] [TX] JH0+RPos+5
+#3120   云台累计 +312.0000°
+[312.078s] [TX] JH0+RPos+5
+[312.172s] [TX] JH0+RPos+5
+[312.266s] [TX] JH0+RPos+5
+[312.375s] [TX] JH0+RPos+5
+[312.469s] [TX] JH0+RPos+5
+[312.578s] [TX] JH0+RPos+5
+[312.672s] [TX] JH0+RPos+5
+[312.766s] [TX] JH0+RPos+5
+[312.875s] [TX] JH0+RPos+5
+[312.969s] [TX] JH0+RPos+5
+#3130   云台累计 +313.0000°
+[313.078s] [TX] JH0+RPos+5
+[313.172s] [TX] JH0+RPos+5
+[313.266s] [TX] JH0+RPos+5
+[313.375s] [TX] JH0+RPos+5
+[313.469s] [TX] JH0+RPos+5
+[313.578s] [TX] JH0+RPos+5
+[313.672s] [TX] JH0+RPos+5
+[313.766s] [TX] JH0+RPos+5
+[313.875s] [TX] JH0+RPos+5
+[313.875s] [RX] RPos Success!
+[313.969s] [TX] JH0+RPos+5
+#3140   云台累计 +314.0000°
+[314.078s] [TX] JH0+RPos+5
+[314.172s] [TX] JH0+RPos+5
+[314.266s] [TX] JH0+RPos+5
+[314.375s] [TX] JH0+RPos+5
+[314.469s] [TX] JH0+RPos+5
+[314.578s] [TX] JH0+RPos+5
+[314.672s] [TX] JH0+RPos+5
+[314.766s] [TX] JH0+RPos+5
+[314.875s] [TX] JH0+RPos+5
+[314.969s] [TX] JH0+RPos+5
+#3150   云台累计 +315.0000°
+[315.078s] [TX] JH0+RPos+5
+[315.172s] [TX] JH0+RPos+5
+[315.266s] [TX] JH0+RPos+5
+[315.375s] [TX] JH0+RPos+5
+[315.469s] [TX] JH0+RPos+5
+[315.578s] [TX] JH0+RPos+5
+[315.672s] [TX] JH0+RPos+5
+[315.781s] [TX] JH0+RPos+5
+[315.875s] [TX] JH0+RPos+5
+[315.969s] [TX] JH0+RPos+5
+#3160   云台累计 +316.0000°
+[316.078s] [TX] JH0+RPos+5
+[316.172s] [TX] JH0+RPos+5
+[316.266s] [TX] JH0+RPos+5
+[316.375s] [TX] JH0+RPos+5
+[316.469s] [TX] JH0+RPos+5
+[316.578s] [TX] JH0+RPos+5
+[316.672s] [TX] JH0+RPos+5
+[316.766s] [TX] JH0+RPos+5
+[316.875s] [TX] JH0+RPos+5
+[316.875s] [RX] RPos Success!
+[316.969s] [TX] JH0+RPos+5
+#3170   云台累计 +317.0000°
+[317.078s] [TX] JH0+RPos+5
+[317.078s] [RX] RPos Success!
+[317.172s] [TX] JH0+RPos+5
+[317.281s] [TX] JH0+RPos+5
+[317.375s] [TX] JH0+RPos+5
+[317.469s] [TX] JH0+RPos+5
+[317.578s] [TX] JH0+RPos+5
+[317.656s] [TX] JH0+RPos+5
+[317.781s] [TX] JH0+RPos+5
+[317.781s] [RX] RPos Success!
+[317.875s] [TX] JH0+RPos+5
+[317.969s] [TX] JH0+RPos+5
+#3180   云台累计 +318.0000°
+[318.063s] [TX] JH0+RPos+5
+[318.156s] [TX] JH0+RPos+5
+[318.281s] [TX] JH0+RPos+5
+[318.375s] [TX] JH0+RPos+5
+[318.469s] [TX] JH0+RPos+5
+[318.578s] [TX] JH0+RPos+5
+[318.672s] [TX] JH0+RPos+5
+[318.766s] [TX] JH0+RPos+5
+[318.875s] [TX] JH0+RPos+5
+[318.969s] [TX] JH0+RPos+5
+#3190   云台累计 +319.0000°
+[319.078s] [TX] JH0+RPos+5
+[319.172s] [TX] JH0+RPos+5
+[319.266s] [TX] JH0+RPos+5
+[319.375s] [TX] JH0+RPos+5
+[319.469s] [TX] JH0+RPos+5
+[319.578s] [TX] JH0+RPos+5
+[319.672s] [TX] JH0+RPos+5
+[319.766s] [TX] JH0+RPos+5
+[319.875s] [TX] JH0+RPos+5
+[319.969s] [TX] JH0+RPos+5
+#3200   云台累计 +320.0000°
+[320.078s] [TX] JH0+RPos+5
+[320.172s] [TX] JH0+RPos+5
+[320.266s] [TX] JH0+RPos+5
+[320.375s] [TX] JH0+RPos+5
+[320.375s] [RX] RPos Success!
+[320.469s] [TX] JH0+RPos+5
+[320.578s] [TX] JH0+RPos+5
+[320.672s] [TX] JH0+RPos+5
+[320.766s] [TX] JH0+RPos+5
+[320.875s] [TX] JH0+RPos+5
+[320.969s] [TX] JH0+RPos+5
+#3210   云台累计 +321.0000°
+[321.063s] [TX] JH0+RPos+5
+[321.172s] [TX] JH0+RPos+5
+[321.266s] [TX] JH0+RPos+5
+[321.375s] [TX] JH0+RPos+5
+[321.469s] [TX] JH0+RPos+5
+[321.578s] [TX] JH0+RPos+5
+[321.672s] [TX] JH0+RPos+5
+[321.766s] [TX] JH0+RPos+5
+[321.875s] [TX] JH0+RPos+5
+[321.969s] [TX] JH0+RPos+5
+#3220   云台累计 +322.0000°
+[322.078s] [TX] JH0+RPos+5
+[322.078s] [RX] RPos Success!
+[322.172s] [TX] JH0+RPos+5
+[322.266s] [TX] JH0+RPos+5
+[322.375s] [TX] JH0+RPos+5
+[322.469s] [TX] JH0+RPos+5
+[322.578s] [TX] JH0+RPos+5
+[322.672s] [TX] JH0+RPos+5
+[322.766s] [TX] JH0+RPos+5
+[322.875s] [TX] JH0+RPos+5
+[322.969s] [TX] JH0+RPos+5
+#3230   云台累计 +323.0000°
+[323.078s] [TX] JH0+RPos+5
+[323.172s] [TX] JH0+RPos+5
+[323.266s] [TX] JH0+RPos+5
+[323.375s] [TX] JH0+RPos+5
+[323.375s] [RX] RPos Success!
+[323.469s] [TX] JH0+RPos+5
+[323.578s] [TX] JH0+RPos+5
+[323.672s] [TX] JH0+RPos+5
+[323.766s] [TX] JH0+RPos+5
+[323.875s] [TX] JH0+RPos+5
+[323.969s] [TX] JH0+RPos+5
+#3240   云台累计 +324.0000°
+[324.078s] [TX] JH0+RPos+5
+[324.172s] [TX] JH0+RPos+5
+[324.266s] [TX] JH0+RPos+5
+[324.359s] [TX] JH0+RPos+5
+[324.484s] [TX] JH0+RPos+5
+[324.563s] [TX] JH0+RPos+5
+[324.672s] [TX] JH0+RPos+5
+[324.766s] [TX] JH0+RPos+5
+[324.875s] [TX] JH0+RPos+5
+[324.984s] [TX] JH0+RPos+5
+#3250   云台累计 +325.0000°
+[325.063s] [TX] JH0+RPos+5
+[325.172s] [TX] JH0+RPos+5
+[325.266s] [TX] JH0+RPos+5
+[325.375s] [TX] JH0+RPos+5
+[325.469s] [TX] JH0+RPos+5
+[325.469s] [RX] RPos Success!
+[325.578s] [TX] JH0+RPos+5
+[325.672s] [TX] JH0+RPos+5
+[325.766s] [TX] JH0+RPos+5
+[325.875s] [TX] JH0+RPos+5
+[325.969s] [TX] JH0+RPos+5
+#3260   云台累计 +326.0000°
+[326.078s] [TX] JH0+RPos+5
+[326.172s] [TX] JH0+RPos+5
+[326.266s] [TX] JH0+RPos+5
+[326.375s] [TX] JH0+RPos+5
+[326.469s] [TX] JH0+RPos+5
+[326.578s] [TX] JH0+RPos+5
+[326.672s] [TX] JH0+RPos+5
+[326.766s] [TX] JH0+RPos+5
+[326.875s] [TX] JH0+RPos+5
+[326.969s] [TX] JH0+RPos+5
+#3270   云台累计 +327.0000°
+[327.094s] [TX] JH0+RPos+5
+[327.172s] [TX] JH0+RPos+5
+[327.266s] [TX] JH0+RPos+5
+[327.375s] [TX] JH0+RPos+5
+[327.469s] [TX] JH0+RPos+5
+[327.578s] [TX] JH0+RPos+5
+[327.672s] [TX] JH0+RPos+5
+[327.766s] [TX] JH0+RPos+5
+[327.875s] [TX] JH0+RPos+5
+[327.969s] [TX] JH0+RPos+5
+#3280   云台累计 +328.0000°
+[328.078s] [TX] JH0+RPos+5
+[328.172s] [TX] JH0+RPos+5
+[328.266s] [TX] JH0+RPos+5
+[328.375s] [TX] JH0+RPos+5
+[328.469s] [TX] JH0+RPos+5
+[328.578s] [TX] JH0+RPos+5
+[328.672s] [TX] JH0+RPos+5
+[328.766s] [TX] JH0+RPos+5
+[328.875s] [TX] JH0+RPos+5
+[328.969s] [TX] JH0+RPos+5
+#3290   云台累计 +329.0000°
+[329.063s] [TX] JH0+RPos+5
+[329.172s] [TX] JH0+RPos+5
+[329.266s] [TX] JH0+RPos+5
+[329.375s] [TX] JH0+RPos+5
+[329.469s] [TX] JH0+RPos+5
+[329.578s] [TX] JH0+RPos+5
+[329.672s] [TX] JH0+RPos+5
+[329.766s] [TX] JH0+RPos+5
+[329.875s] [TX] JH0+RPos+5
+[329.969s] [TX] JH0+RPos+5
+#3300   云台累计 +330.0000°
+[330.078s] [TX] JH0+RPos+5
+[330.172s] [TX] JH0+RPos+5
+[330.266s] [TX] JH0+RPos+5
+[330.375s] [TX] JH0+RPos+5
+[330.469s] [TX] JH0+RPos+5
+[330.578s] [TX] JH0+RPos+5
+[330.672s] [TX] JH0+RPos+5
+[330.781s] [TX] JH0+RPos+5
+[330.875s] [TX] JH0+RPos+5
+[330.969s] [TX] JH0+RPos+5
+#3310   云台累计 +331.0000°
+[331.078s] [TX] JH0+RPos+5
+[331.172s] [TX] JH0+RPos+5
+[331.266s] [TX] JH0+RPos+5
+[331.375s] [TX] JH0+RPos+5
+[331.469s] [TX] JH0+RPos+5
+[331.578s] [TX] JH0+RPos+5
+[331.672s] [TX] JH0+RPos+5
+[331.766s] [TX] JH0+RPos+5
+[331.875s] [TX] JH0+RPos+5
+[331.969s] [TX] JH0+RPos+5
+#3320   云台累计 +332.0000°
+[332.078s] [TX] JH0+RPos+5
+[332.172s] [TX] JH0+RPos+5
+[332.266s] [TX] JH0+RPos+5
+[332.375s] [TX] JH0+RPos+5
+[332.469s] [TX] JH0+RPos+5
+[332.578s] [TX] JH0+RPos+5
+[332.672s] [TX] JH0+RPos+5
+[332.766s] [TX] JH0+RPos+5
+[332.875s] [TX] JH0+RPos+5
+[332.875s] [RX] RPos Success!
+[332.969s] [TX] JH0+RPos+5
+#3330   云台累计 +333.0000°
+[333.078s] [TX] JH0+RPos+5
+[333.172s] [TX] JH0+RPos+5
+[333.172s] [RX] RPos Success!
+[333.266s] [TX] JH0+RPos+5
+[333.375s] [TX] JH0+RPos+5
+[333.469s] [TX] JH0+RPos+5
+[333.578s] [TX] JH0+RPos+5
+[333.672s] [TX] JH0+RPos+5
+[333.766s] [TX] JH0+RPos+5
+[333.875s] [TX] JH0+RPos+5
+[333.969s] [TX] JH0+RPos+5
+#3340   云台累计 +334.0000°
+[334.078s] [TX] JH0+RPos+5
+[334.172s] [TX] JH0+RPos+5
+[334.266s] [TX] JH0+RPos+5
+[334.375s] [TX] JH0+RPos+5
+[334.469s] [TX] JH0+RPos+5
+[334.578s] [TX] JH0+RPos+5
+[334.672s] [TX] JH0+RPos+5
+[334.766s] [TX] JH0+RPos+5
+[334.875s] [TX] JH0+RPos+5
+[334.969s] [TX] JH0+RPos+5
+#3350   云台累计 +335.0000°
+[335.078s] [TX] JH0+RPos+5
+[335.172s] [TX] JH0+RPos+5
+[335.266s] [TX] JH0+RPos+5
+[335.375s] [TX] JH0+RPos+5
+[335.469s] [TX] JH0+RPos+5
+[335.578s] [TX] JH0+RPos+5
+[335.672s] [TX] JH0+RPos+5
+[335.766s] [TX] JH0+RPos+5
+[335.875s] [TX] JH0+RPos+5
+[335.969s] [TX] JH0+RPos+5
+#3360   云台累计 +336.0000°
+[336.078s] [TX] JH0+RPos+5
+[336.172s] [TX] JH0+RPos+5
+[336.266s] [TX] JH0+RPos+5
+[336.375s] [TX] JH0+RPos+5
+[336.469s] [TX] JH0+RPos+5
+[336.578s] [TX] JH0+RPos+5
+[336.578s] [RX] RPos Success!
+[336.672s] [TX] JH0+RPos+5
+[336.766s] [TX] JH0+RPos+5
+[336.875s] [TX] JH0+RPos+5
+[336.875s] [RX] RPos Success!
+[336.969s] [TX] JH0+RPos+5
+#3370   云台累计 +337.0000°
+[337.078s] [TX] JH0+RPos+5
+[337.078s] [RX] RPos Success!
+[337.172s] [TX] JH0+RPos+5
+[337.266s] [TX] JH0+RPos+5
+[337.375s] [TX] JH0+RPos+5
+[337.375s] [RX] RPos Success!
+[337.469s] [TX] JH0+RPos+5
+[337.578s] [TX] JH0+RPos+5
+[337.672s] [TX] JH0+RPos+5
+[337.766s] [TX] JH0+RPos+5
+[337.875s] [TX] JH0+RPos+5
+[337.969s] [TX] JH0+RPos+5
+#3380   云台累计 +338.0000°
+[338.078s] [TX] JH0+RPos+5
+[338.172s] [TX] JH0+RPos+5
+[338.281s] [TX] JH0+RPos+5
+[338.375s] [TX] JH0+RPos+5
+[338.469s] [TX] JH0+RPos+5
+[338.578s] [TX] JH0+RPos+5
+[338.672s] [TX] JH0+RPos+5
+[338.766s] [TX] JH0+RPos+5
+[338.875s] [TX] JH0+RPos+5
+[338.984s] [TX] JH0+RPos+5
+#3390   云台累计 +339.0000°
+[339.078s] [TX] JH0+RPos+5
+[339.156s] [TX] JH0+RPos+5
+[339.266s] [TX] JH0+RPos+5
+[339.375s] [TX] JH0+RPos+5
+[339.469s] [TX] JH0+RPos+5
+[339.578s] [TX] JH0+RPos+5
+[339.672s] [TX] JH0+RPos+5
+[339.766s] [TX] JH0+RPos+5
+[339.875s] [TX] JH0+RPos+5
+[339.969s] [TX] JH0+RPos+5
+#3400   云台累计 +340.0000°
+[340.078s] [TX] JH0+RPos+5
+[340.078s] [RX] RPos Success!
+[340.172s] [TX] JH0+RPos+5
+[340.281s] [TX] JH0+RPos+5
+[340.375s] [TX] JH0+RPos+5
+[340.469s] [TX] JH0+RPos+5
+[340.578s] [TX] JH0+RPos+5
+[340.672s] [TX] JH0+RPos+5
+[340.766s] [TX] JH0+RPos+5
+[340.875s] [TX] JH0+RPos+5
+[340.969s] [TX] JH0+RPos+5
+#3410   云台累计 +341.0000°
+[341.063s] [TX] JH0+RPos+5
+[341.172s] [TX] JH0+RPos+5
+[341.281s] [TX] JH0+RPos+5
+[341.375s] [TX] JH0+RPos+5
+[341.469s] [TX] JH0+RPos+5
+[341.563s] [TX] JH0+RPos+5
+[341.672s] [TX] JH0+RPos+5
+[341.781s] [TX] JH0+RPos+5
+[341.875s] [TX] JH0+RPos+5
+[341.969s] [TX] JH0+RPos+5
+#3420   云台累计 +342.0000°
+[342.078s] [TX] JH0+RPos+5
+[342.172s] [TX] JH0+RPos+5
+[342.172s] [RX] RPos Success!
+[342.266s] [TX] JH0+RPos+5
+[342.375s] [TX] JH0+RPos+5
+[342.469s] [TX] JH0+RPos+5
+[342.578s] [TX] JH0+RPos+5
+[342.672s] [TX] JH0+RPos+5
+[342.766s] [TX] JH0+RPos+5
+[342.875s] [TX] JH0+RPos+5
+[342.969s] [TX] JH0+RPos+5
+#3430   云台累计 +343.0000°
+[343.078s] [TX] JH0+RPos+5
+[343.172s] [TX] JH0+RPos+5
+[343.266s] [TX] JH0+RPos+5
+[343.375s] [TX] JH0+RPos+5
+[343.469s] [TX] JH0+RPos+5
+[343.578s] [TX] JH0+RPos+5
+[343.672s] [TX] JH0+RPos+5
+[343.766s] [TX] JH0+RPos+5
+[343.875s] [TX] JH0+RPos+5
+[343.969s] [TX] JH0+RPos+5
+#3440   云台累计 +344.0000°
+[344.063s] [TX] JH0+RPos+5
+[344.172s] [TX] JH0+RPos+5
+[344.266s] [TX] JH0+RPos+5
+[344.375s] [TX] JH0+RPos+5
+[344.469s] [TX] JH0+RPos+5
+[344.578s] [TX] JH0+RPos+5
+[344.672s] [TX] JH0+RPos+5
+[344.766s] [TX] JH0+RPos+5
+[344.875s] [TX] JH0+RPos+5
+[344.969s] [TX] JH0+RPos+5
+#3450   云台累计 +345.0000°
+[345.063s] [TX] JH0+RPos+5
+[345.172s] [TX] JH0+RPos+5
+[345.266s] [TX] JH0+RPos+5
+[345.266s] [RX] RPos Success!
+[345.375s] [TX] JH0+RPos+5
+[345.375s] [RX] RPos Success!
+[345.469s] [TX] JH0+RPos+5
+[345.578s] [TX] JH0+RPos+5
+[345.578s] [RX] RPos Success!
+[345.672s] [TX] JH0+RPos+5
+[345.766s] [TX] JH0+RPos+5
+[345.875s] [TX] JH0+RPos+5
+[345.875s] [RX] RPos Success!
+[345.969s] [TX] JH0+RPos+5
+#3460   云台累计 +346.0000°
+[346.078s] [TX] JH0+RPos+5
+[346.172s] [TX] JH0+RPos+5
+[346.281s] [TX] JH0+RPos+5
+[346.375s] [TX] JH0+RPos+5
+[346.469s] [TX] JH0+RPos+5
+[346.578s] [TX] JH0+RPos+5
+[346.656s] [TX] JH0+RPos+5
+[346.766s] [TX] JH0+RPos+5
+[346.766s] [RX] RPos Success!
+[346.891s] [TX] JH0+RPos+5
+[346.969s] [TX] JH0+RPos+5
+#3470   云台累计 +347.0000°
+[347.078s] [TX] JH0+RPos+5
+[347.172s] [TX] JH0+RPos+5
+[347.250s] [TX] JH0+RPos+5
+[347.375s] [TX] JH0+RPos+5
+[347.375s] [RX] RPos Success!
+[347.484s] [TX] JH0+RPos+5
+[347.578s] [TX] JH0+RPos+5
+[347.672s] [TX] JH0+RPos+5
+[347.766s] [TX] JH0+RPos+5
+[347.875s] [TX] JH0+RPos+5
+[347.969s] [TX] JH0+RPos+5
+#3480   云台累计 +348.0000°
+[348.063s] [TX] JH0+RPos+5
+[348.172s] [TX] JH0+RPos+5
+[348.266s] [TX] JH0+RPos+5
+[348.375s] [TX] JH0+RPos+5
+[348.469s] [TX] JH0+RPos+5
+[348.578s] [TX] JH0+RPos+5
+[348.672s] [TX] JH0+RPos+5
+[348.766s] [TX] JH0+RPos+5
+[348.875s] [TX] JH0+RPos+5
+[348.875s] [RX] RPos Success!
+[348.969s] [TX] JH0+RPos+5
+#3490   云台累计 +349.0000°
+[349.078s] [TX] JH0+RPos+5
+[349.172s] [TX] JH0+RPos+5
+[349.266s] [TX] JH0+RPos+5
+[349.375s] [TX] JH0+RPos+5
+[349.469s] [TX] JH0+RPos+5
+[349.578s] [TX] JH0+RPos+5
+[349.672s] [TX] JH0+RPos+5
+[349.766s] [TX] JH0+RPos+5
+[349.875s] [TX] JH0+RPos+5
+[349.875s] [RX] RPos Success!
+[349.969s] [TX] JH0+RPos+5
+#3500   云台累计 +350.0000°
+[350.078s] [TX] JH0+RPos+5
+[350.172s] [TX] JH0+RPos+5
+[350.266s] [TX] JH0+RPos+5
+[350.375s] [TX] JH0+RPos+5
+[350.469s] [TX] JH0+RPos+5
+[350.578s] [TX] JH0+RPos+5
+[350.578s] [RX] RPos Success!
+[350.672s] [TX] JH0+RPos+5
+[350.766s] [TX] JH0+RPos+5
+[350.875s] [TX] JH0+RPos+5
+[350.969s] [TX] JH0+RPos+5
+#3510   云台累计 +351.0000°
+[351.078s] [TX] JH0+RPos+5
+[351.172s] [TX] JH0+RPos+5
+[351.266s] [TX] JH0+RPos+5
+[351.375s] [TX] JH0+RPos+5
+[351.469s] [TX] JH0+RPos+5
+[351.578s] [TX] JH0+RPos+5
+[351.672s] [TX] JH0+RPos+5
+[351.766s] [TX] JH0+RPos+5
+[351.891s] [TX] JH0+RPos+5
+[351.891s] [RX] RPos Success!
+[351.953s] [TX] JH0+RPos+5
+#3520   云台累计 +352.0000°
+[352.094s] [TX] JH0+RPos+5
+[352.094s] [RX] RPos Success!
+[352.172s] [TX] JH0+RPos+5
+[352.266s] [TX] JH0+RPos+5
+[352.375s] [TX] JH0+RPos+5
+[352.469s] [TX] JH0+RPos+5
+[352.469s] [RX] RPos Success!
+[352.578s] [TX] JH0+RPos+5
+[352.672s] [TX] JH0+RPos+5
+[352.766s] [TX] JH0+RPos+5
+[352.875s] [TX] JH0+RPos+5
+[352.969s] [TX] JH0+RPos+5
+#3530   云台累计 +353.0000°
+[353.063s] [TX] JH0+RPos+5
+[353.172s] [TX] JH0+RPos+5
+[353.266s] [TX] JH0+RPos+5
+[353.375s] [TX] JH0+RPos+5
+[353.469s] [TX] JH0+RPos+5
+[353.578s] [TX] JH0+RPos+5
+[353.672s] [TX] JH0+RPos+5
+[353.766s] [TX] JH0+RPos+5
+[353.875s] [TX] JH0+RPos+5
+[353.969s] [TX] JH0+RPos+5
+#3540   云台累计 +354.0000°
+[354.078s] [TX] JH0+RPos+5
+[354.172s] [TX] JH0+RPos+5
+[354.266s] [TX] JH0+RPos+5
+[354.375s] [TX] JH0+RPos+5
+[354.375s] [RX] RPos Success!
+[354.469s] [TX] JH0+RPos+5
+[354.578s] [TX] JH0+RPos+5
+[354.672s] [TX] JH0+RPos+5
+[354.766s] [TX] JH0+RPos+5
+[354.875s] [TX] JH0+RPos+5
+[354.969s] [TX] JH0+RPos+5
+#3550   云台累计 +355.0000°
+[355.078s] [TX] JH0+RPos+5
+[355.172s] [TX] JH0+RPos+5
+[355.172s] [RX] RPos Success!
+[355.281s] [TX] JH0+RPos+5
+[355.375s] [TX] JH0+RPos+5
+[355.469s] [TX] JH0+RPos+5
+[355.578s] [TX] JH0+RPos+5
+[355.672s] [TX] JH0+RPos+5
+[355.766s] [TX] JH0+RPos+5
+[355.875s] [TX] JH0+RPos+5
+[355.969s] [TX] JH0+RPos+5
+#3560   云台累计 +356.0000°
+[356.078s] [TX] JH0+RPos+5
+[356.078s] [RX] RPos Success!
+[356.172s] [TX] JH0+RPos+5
+[356.266s] [TX] JH0+RPos+5
+[356.375s] [TX] JH0+RPos+5
+[356.469s] [TX] JH0+RPos+5
+[356.578s] [TX] JH0+RPos+5
+[356.672s] [TX] JH0+RPos+5
+[356.766s] [TX] JH0+RPos+5
+[356.875s] [TX] JH0+RPos+5
+[356.969s] [TX] JH0+RPos+5
+#3570   云台累计 +357.0000°
+[357.078s] [TX] JH0+RPos+5
+[357.078s] [RX] RPos Success!
+[357.172s] [TX] JH0+RPos+5
+[357.266s] [TX] JH0+RPos+5
+[357.375s] [TX] JH0+RPos+5
+[357.469s] [TX] JH0+RPos+5
+[357.563s] [TX] JH0+RPos+5
+[357.672s] [TX] JH0+RPos+5
+[357.781s] [TX] JH0+RPos+5
+[357.875s] [TX] JH0+RPos+5
+[357.969s] [TX] JH0+RPos+5
+#3580   云台累计 +358.0000°
+[358.078s] [TX] JH0+RPos+5
+[358.172s] [TX] JH0+RPos+5
+[358.266s] [TX] JH0+RPos+5
+[358.375s] [TX] JH0+RPos+5
+[358.469s] [TX] JH0+RPos+5
+[358.578s] [TX] JH0+RPos+5
+[358.672s] [TX] JH0+RPos+5
+[358.750s] [TX] JH0+RPos+5
+[358.891s] [TX] JH0+RPos+5
+[358.891s] [RX] RPos Success!
+[358.969s] [TX] JH0+RPos+5
+#3590   云台累计 +359.0000°
+[359.063s] [TX] JH0+RPos+5
+[359.172s] [TX] JH0+RPos+5
+[359.266s] [TX] JH0+RPos+5
+[359.375s] [TX] JH0+RPos+5
+[359.469s] [TX] JH0+RPos+5
+[359.578s] [TX] JH0+RPos+5
+[359.672s] [TX] JH0+RPos+5
+[359.766s] [TX] JH0+RPos+5
+[359.875s] [TX] JH0+RPos+5
+[359.969s] [TX] JH0+RPos+5
+#3600   云台累计 +360.0000°
+结束：发送 3600 条，用时 359.9 s；云台指令累计 +360.0000°。
+[359.984s] [TX] JH0+Gpos
+[360.000s] [RX] pos36233.023
+[360.094s] [TX] JH0+Gpos
+[360.094s] [RX] RPos Success!
+[360.094s] [RX] pos36237.352
+[360.203s] [TX] JH0+Gpos
+[360.203s] [RX] pos36237.371
+实测：电机端 18232.383° -> 36237.371°，云台实际转了 +360.0998°。

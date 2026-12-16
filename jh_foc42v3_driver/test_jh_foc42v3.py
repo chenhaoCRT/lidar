@@ -19,15 +19,19 @@ pyserial 对象（真实时钟、真实收发）。
 import contextlib
 import io
 import math
+import os
 import re
+import shutil
 import socket
 import struct
 import sys
+import tempfile
 import threading
 import time
 import types
 import unittest
 from decimal import Decimal
+from unittest import mock
 
 import jh_foc42v3 as jh
 from jh_foc42v3 import (
@@ -669,12 +673,42 @@ class PortTests(TestCase):
     def test_usb_identity(self):
         self.assertEqual((jh.USB_VID, jh.USB_PID), (0x0483, 0x5740))    # 固件 usbd_desc.c
 
+    def test_default_port_is_the_fixed_alias(self):
+        # 车上 udev 规则 70-tank-usb.rules 按 USB 设备号给这块板建的别名。Linux 上默认只用它，
+        # 不回退到扫描出来的 /dev/ttyACMN（那是 chassisd 等节点同样的约定）；Windows 上才默认 auto
+        self.assertEqual(jh.PORT_ALIAS, "/dev/ttyLIDARMOTOR")
+        self.assertEqual(jh.DEFAULT_PORT, "auto" if sys.platform == "win32" else "/dev/ttyLIDARMOTOR")
+        self.assertEqual(jh.resolve_port(jh.PORT_ALIAS), jh.PORT_ALIAS)   # 不扫描，原样用
+
+    @unittest.skipIf(sys.platform == "win32", "Linux 的提示语")
+    def test_not_found_hint_on_linux(self):
+        with mock.patch.object(jh, "find_ports", lambda: [("COM9", False, "other")]):
+            with self.assertRaises(JhFocPortError) as cm:
+                jh.resolve_port("auto")
+        self.assertNotIn("COM 口", str(cm.exception))
+        self.assertIn("dialout", str(cm.exception))
+
     def test_open_error_is_translated_into_a_hint(self):
         missing = RuntimeError("could not open port 'COM9': FileNotFoundError(2, '系统找不到指定的文件。')")
         busy = RuntimeError("could not open port 'COM9': PermissionError(13, '拒绝访问。')")
         self.assertIn("不存在", jh._open_error_text("COM9", missing))
         self.assertIn("占用", jh._open_error_text("COM9", busy))
         self.assertIn("无法打开串口", jh._open_error_text("COM9", RuntimeError("boom")))
+
+    def test_open_error_hints_on_linux(self):
+        # pyserial 在 Linux 上的原文：could not open port <名字>: [Errno N] <原因>: '<名字>'
+        missing = RuntimeError("could not open port /dev/ttyACM0: "
+                               "[Errno 2] No such file or directory: '/dev/ttyACM0'")
+        denied = RuntimeError("could not open port /dev/ttyACM0: "
+                              "[Errno 13] Permission denied: '/dev/ttyACM0'")
+        self.assertIn("不存在", jh._open_error_text("/dev/ttyACM0", missing))
+        self.assertIn("dialout", jh._open_error_text("/dev/ttyACM0", denied))   # 不在 dialout 组
+        # 默认别名没建出来：说明是驱动板没接或 udev 规则没装，并给出按设备号找的办法
+        text = jh._open_error_text(jh.PORT_ALIAS, RuntimeError(
+            "could not open port /dev/ttyLIDARMOTOR: [Errno 2] No such file or directory: "
+            "'/dev/ttyLIDARMOTOR'"))
+        self.assertIn("udev", text)
+        self.assertIn("--port auto", text)
 
     def _fake_pyserial(self, outcomes):
         """装一个假的 pyserial：outcomes 依次是每次 serial_for_url 的结果（抛出的异常文本，或 'ok'）。"""
@@ -686,7 +720,7 @@ class PortTests(TestCase):
         calls = []
 
         def serial_for_url(name, **kw):
-            calls.append(kw)
+            calls.append(dict(kw, port=name))
             outcome = outcomes[min(len(calls), len(outcomes)) - 1]
             if outcome == "ok":
                 return good
@@ -774,6 +808,15 @@ class PortTests(TestCase):
         with self.assertRaises(jh.JhFocLinkError) as cm:
             JhFoc42V3.open("COM_JH_FOC_TEST_NO_SUCH_PORT")
         self.assertIn("不存在", str(cm.exception))
+
+    @unittest.skipIf(sys.platform == "win32", "Windows 上默认才是 auto 扫描")
+    def test_open_defaults_to_the_fixed_alias(self):
+        # 当库用：不传 port 打开的也是 /dev/ttyLIDARMOTOR，和命令行一致。
+        # 假的 list_ports 是 []：一旦去按设备号扫描就会出错，所以这里同时证明没有回退
+        module, calls, _, clock = self._fake_pyserial(["ok"])
+        with self._with_fake_pyserial(module):
+            JhFoc42V3.open(clock=clock, sleep=clock.sleep)
+        self.assertEqual(calls[0]["port"], "/dev/ttyLIDARMOTOR")
 
 
 # --------------------------------------------------------------------------- 云台步进
@@ -1075,6 +1118,7 @@ class CliTests(TestCase):
         saved = jh.JhFoc42V3.__dict__["open"]
 
         def fake_open(port="auto", baudrate=115200, **kw):
+            self.opened_port = port                   # 命令行实际拿来打开的串口名
             if prepare is not None:
                 prepare(fs)
             return JhFoc42V3(fs, clock=clock, sleep=clock.sleep, **kw)
@@ -1173,9 +1217,53 @@ class CliTests(TestCase):
 
     def test_subcommand_accepts_port_option(self):
         code, out, err = self.run_cli(["status", "--port", "COMX"])
-        self.assertEqual(code, 0)
+        self.assertEqual((code, self.opened_port), (0, "COMX"))
         code, out, err = self.run_cli(["--port", "COMX", "status"])
-        self.assertEqual(code, 0)
+        self.assertEqual((code, self.opened_port), (0, "COMX"))
+
+    def test_default_port_is_the_alias(self):
+        # 不写 --port：每个子命令打开的都是固定别名（这里是被替换的 open，不碰真的串口）
+        for argv in (["status"], ["--count", "1"], ["stop"], ["idle"],
+                     ["raw", "JH0+Gmode", "--listen", "0.05"]):
+            code, out, err = self.run_cli(argv)
+            self.assertEqual((code, err), (0, ""), argv)
+            self.assertEqual(self.opened_port, jh.DEFAULT_PORT, argv)
+
+    def test_alias_is_shown_with_its_device_node(self):
+        base = tempfile.mkdtemp()
+        try:
+            node = os.path.join(base, "ttyACM0")
+            open(node, "wb").close()
+            alias = os.path.join(base, "ttyLIDARMOTOR")
+            try:
+                os.symlink(node, alias)
+            except (OSError, NotImplementedError) as exc:      # Windows 没开开发者模式时建不了符号链接
+                self.skipTest("系统不允许建符号链接: %s" % exc)
+            use = lambda fs: setattr(fs, "port", alias)
+            code, out, err = self.run_cli(["--count", "1"], prepare=use)
+            self.assertEqual((code, err), (0, ""))
+            self.assertIn("驱动器 : %s -> %s" % (alias, node), out)
+            code, out, err = self.run_cli(["status"], prepare=use)
+            self.assertIn("串口   : %s -> %s" % (alias, node), out)
+        finally:
+            shutil.rmtree(base, ignore_errors=True)
+
+    def test_ports_shows_the_default_alias(self):
+        base = tempfile.mkdtemp()
+        try:
+            present = os.path.join(base, "ttyLIDARMOTOR")
+            open(present, "wb").close()
+            absent = os.path.join(base, "no-such-alias")
+            cases = ((present, "默认串口: " + present),
+                     (absent, "默认串口: %s（不存在" % absent))
+            for default, expected in cases:
+                with mock.patch.object(jh, "DEFAULT_PORT", default), \
+                        mock.patch.object(jh, "find_ports", lambda: [("COM9", False, "other")]):
+                    code, out, err = self.run_cli(["ports"])
+                self.assertEqual((code, err), (0, ""))
+                self.assertIn(expected, out)
+        finally:
+            shutil.rmtree(base, ignore_errors=True)
 
     def test_stop_and_idle(self):
         code, out, err = self.run_cli(["stop"])
@@ -1216,7 +1304,7 @@ class CliTests(TestCase):
         try:
             err = io.StringIO()
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
-                code = jh.main(["status"])
+                code = jh.main(["status", "--port", "auto"])   # 显式 auto：默认的别名在这台机器上可能真的存在
         finally:
             jh.find_ports, jh._require_pyserial = saved_find, saved_req
         self.assertEqual(code, 2)
@@ -1232,7 +1320,7 @@ class CliTests(TestCase):
             jh.serial = jh.list_ports = None
             err = io.StringIO()
             with contextlib.redirect_stderr(err):
-                code = jh.main(["status"])
+                code = jh.main(["status", "--port", "auto"])
         finally:
             jh.serial, jh.list_ports = saved
             for name, module in saved_modules.items():

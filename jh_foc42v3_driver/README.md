@@ -1,7 +1,7 @@
 # JH_FOC_42V3 云台电机驱动（Python，USB 串口）
 
 > 适用硬件：JH_FOC_42V3_CAN 闭环步进驱动器 + 42 步进电机 + MINIF11-50 谐波减速器（减速比 50:1）
-> 运行环境：Windows 电脑 / Linux 上位机（香橙派等），Python 3.6+，只依赖 `pyserial`
+> 运行环境：香橙派 AI Pro（Ubuntu 22.04，aarch64）/ Windows 电脑，Python 3.7+，只依赖 `pyserial`
 > 文件：`jh_foc42v3.py`（驱动 + 命令行）、`test_jh_foc42v3.py`（单元测试 + 模拟固件）、`requirements.txt`
 
 ## 1. 它做什么
@@ -26,26 +26,52 @@
 pip install pyserial
 ```
 
-| 系统 | 驱动器出现在哪里 | 备注 |
+| 系统 | 串口 | 备注 |
 |---|---|---|
-| Windows 10/11 | 设备管理器里的“USB 串行设备 (COMx)” | 系统自带驱动。本机是 COM7 |
-| Linux | `/dev/ttyACM0` | 用户要在 `dialout` 组里：`sudo usermod -aG dialout $USER` |
+| 香橙派（Linux） | **`/dev/ttyLIDARMOTOR`** | 默认值。固定别名，当前指向 `/dev/ttyACM0` |
+| Windows 10/11 | `auto` | 默认值。按 USB `VID:PID = 0483:5740` 自动找；设备管理器里的“USB 串行设备 (COMx)”，系统自带驱动，原来在 COM7 上验证 |
 
-程序按 USB `VID:PID = 0483:5740` 自动找串口。驱动板底部的拨码开关要在 USB 侧。
+香橙派上程序**只用固定别名 `/dev/ttyLIDARMOTOR`**，不回退到 `/dev/ttyACM0`——这个编号按枚举顺序分配，
+多接一个设备就可能变。别名由车上的 udev 规则按设备号建（规则在 `~/tank/deploy/`），设备插哪个口都不变：
+
+```bash
+ls -l /dev/ttyLIDARMOTOR                     # -> /dev/ttyACM0
+python3 jh_foc42v3.py ports                  # 列出串口，最后一行是默认串口及其指向
+groups                                       # 要有 dialout；没有的话 sudo usermod -aG dialout $USER，重新登录生效
+cd ~/tank && sudo ./deploy/install-usb-rules.sh   # 别名不存在时：安装规则并立即生效，不用重插驱动板
+```
+
+别名不存在时程序报错退出，不会改用别的串口（避免把电机指令发给别的设备）；确实要按设备号找时写
+`--port auto`。驱动板底部的拨码开关要在 USB 侧。本机 `python3`（miniconda 3.9）和 `/usr/bin/python3`
+（3.10）都已装好 pyserial 3.5。
 
 ## 3. 用法
 
 ```bash
-python jh_foc42v3.py                                    # 每 0.1 秒一条 JH0+RPos+5（云台 1°/s），一直发，Ctrl+C 停
-python jh_foc42v3.py --count 3600                       # 按默认速度转一圈（约 6 分钟）
-python jh_foc42v3.py --period 1 --count 10              # 改成 1 秒一条，只发 10 条
-python jh_foc42v3.py --step 1 --count 360               # 每条转 1°，36 秒转一圈
-python jh_foc42v3.py --direction -1 ...                 # 反方向
-python jh_foc42v3.py status                             # 只读：模式/位置/电压/温度，不动电机
-python jh_foc42v3.py stop                               # 急停
-python jh_foc42v3.py idle                               # 切空闲模式，电机不输出
-python jh_foc42v3.py raw "JH0+Gencoder"                 # 发任意一条指令并打印应答
-python jh_foc42v3.py ports                              # 列出串口
+python3 jh_foc42v3.py                                   # 默认串口，每 0.1 秒一条 JH0+RPos+5（云台 1°/s），一直发，Ctrl+C 停
+python3 jh_foc42v3.py --count 3600                      # 按默认速度转一圈（约 6 分钟）
+python3 jh_foc42v3.py --period 1 --count 10             # 改成 1 秒一条，只发 10 条
+python3 jh_foc42v3.py --step 1 --count 360              # 每条转 1°，36 秒转一圈
+python3 jh_foc42v3.py --direction -1 ...                # 反方向
+python3 jh_foc42v3.py status                            # 只读：模式/位置/电压/温度，不动电机
+python3 jh_foc42v3.py stop                              # 急停
+python3 jh_foc42v3.py idle                              # 切空闲模式，电机不输出
+python3 jh_foc42v3.py raw "JH0+Gencoder"                # 发任意一条指令并打印应答
+python3 jh_foc42v3.py ports                             # 列出串口
+```
+
+Windows 上把 `python3` 换成 `python`。
+
+香橙派上的输出（实测，`--count 100`，10 秒，云台 +10°）：
+
+```
+驱动器 : /dev/ttyLIDARMOTOR -> /dev/ttyACM0
+状态   : 模式 Pos (mode3)  电压 11.84 V  温度 43.3 °C  编码器 15731
+云台   : 减速比 50:1   每条指令 云台 +0.1000° = 电机 +5.0000°   周期 0.100 s   共 100 条
+#10     云台累计 +1.0000°
+#100    云台累计 +10.0000°
+结束：发送 100 条，用时 9.9 s；云台指令累计 +10.0000°。
+实测：电机端 146.140° -> 646.128°，云台实际转了 +9.9998°。
 ```
 
 按默认速度转一圈的输出（Windows，实测，`--count 3600`，完整收发记录在 `full_turn_0.1deg_per_0.1s_log.txt`）：
@@ -70,7 +96,7 @@ python jh_foc42v3.py ports                              # 列出串口
 
 | 参数 | 默认 | 说明 |
 |---|---|---|
-| `--port PORT` | `auto` | 串口名；`auto` 按 USB VID:PID 自动找 |
+| `--port PORT` | Linux：`/dev/ttyLIDARMOTOR`；Windows：`auto` | 串口名；`auto` 按 USB VID:PID 自动找 |
 | `--step DEG` | `0.1` | 每条指令云台转角（度） |
 | `--ratio N` | `50` | 减速比 |
 | `--period SEC` | `0.1` | 指令周期（秒） |
@@ -91,7 +117,7 @@ python jh_foc42v3.py ports                              # 列出串口
 ```python
 from jh_foc42v3 import JhFoc42V3, GimbalStepper
 
-dev = JhFoc42V3.open("auto")                     # 或 "COM7" / "/dev/ttyACM0"
+dev = JhFoc42V3.open()                           # 默认串口，同命令行；也可给 "auto" / "COM7"
 gimbal = GimbalStepper(dev, gear_ratio=50, step_deg="0.1", period_s=0.1)   # 这些就是默认值
 gimbal.setup()                                   # 进位置环，记下起始位置
 gimbal.run(count=10)                             # 阻塞，按周期发 10 条
@@ -107,7 +133,8 @@ dev.close()
   `Mode Error!`（不在位置模式，比如驱动器重新上电）会自动重进位置环，后面的指令照发。
 * **Ctrl+C**：停止发送。最后几条指令电机会走完并保持位置环锁定；加 `--idle-on-exit` 则释放电机。
 * **时间精度**：节拍按“启动时刻 + k × 周期”排，不累积漂移。Windows 上相邻两条指令的间隔会在
-  94 ms / 109 ms 之间跳（`time.sleep` 精度约 16 ms），平均周期是准的；Linux 上约 1 ms。
+  94 ms / 109 ms 之间跳（`time.sleep` 精度约 16 ms），平均周期是准的。香橙派上没有这个问题：
+  `time.sleep` 只多睡 0.1 ms 上下，实测 100 条指令的 99 个间隔在 `--verbose` 日志里全是 100 ms。
 
 ## 7. 两个真机上踩到的坑（驱动里已经处理）
 
@@ -116,17 +143,35 @@ dev.close()
 2. **串口打开之后不能再重新配置。** Windows 上 pyserial 每改一次读超时都会重新配置串口；
    这块驱动板在**电机使能时约 40% 的重新配置会失败**（个别卡 30 秒才返回），打开串口那一次配置
    约一半概率立刻失败。读写本身是稳的。所以驱动把读超时在打开时定死，之后只循环读；打开失败自动重试。
+   这条只发生在 Windows 上：Linux 的 pyserial 改读超时不碰串口（靠 `select` 计时），在香橙派上用不到。
 
 ## 8. 测试
 
 ```bash
-python -m unittest test_jh_foc42v3 -v      # 74 项，约 3 秒；没有 pyserial 时跳过其中 2 项
+python3 -m unittest test_jh_foc42v3 -v     # 81 项，约 5~7 秒；没有 pyserial 时跳过其中 3 项
 ```
 
 `test_jh_foc42v3.py` 里的 `FakeSerial` 按固件行为模拟驱动器，时间用假时钟推进；其中一项用 TCP
 伺服模拟固件，让驱动走一遍真实的 pyserial 收发路径。
 
-## 9. 真机验证记录（2026-12-04，COM7，出厂固件，12.26 V）
+## 9. 真机验证记录
+
+### 香橙派 AI Pro（2026-12-11，`/dev/ttyLIDARMOTOR`，11.84 V）
+
+| 测试 | 参数 | 结果 |
+|---|---|---|
+| 只读状态 | `status` | 正常，空闲模式 |
+| 默认速度正转 | **0.1°/条，0.1 s，100 条** | 指令间隔 9.900 s（理想 9.900），相邻两条指令的间隔全是 100 ms；实测云台 **+9.9998°** |
+| 默认速度反转 | 0.1°/条，0.1 s，100 条，`--direction -1` | 指令间隔 9.900 s；实测云台 **-10.0002°** |
+
+两次都带 `--idle-on-exit`，结束后电机切回空闲。应答和下面的 Windows 记录一样：`RPos` 受理时不应答，
+到位后发 `RPos Success!`。转一整圈（3600 条）在这台机器上还没跑过，需要时：
+
+```bash
+python3 jh_foc42v3.py --count 3600
+```
+
+### Windows（2026-12-04，COM7，出厂固件，12.26 V）
 
 | 测试 | 参数 | 结果 |
 |---|---|---|

@@ -20,15 +20,19 @@
 
     from jh_foc42v3 import JhFoc42V3, GimbalStepper
 
-    dev = JhFoc42V3.open("auto")
+    dev = JhFoc42V3.open()                         # 默认串口，同命令行
     gimbal = GimbalStepper(dev, gear_ratio=50, step_deg="0.1", period_s=0.1)
     gimbal.setup()
     gimbal.run(count=10)          # 也可以在自己的循环里调用 gimbal.step()
     dev.close()
+
+串口：默认 /dev/ttyLIDARMOTOR——车上 udev 规则按 USB 设备号给这块板建的固定别名，
+不随 /dev/ttyACMN 的编号变。Windows 上默认 auto（按设备号扫描）；--port 可显式指定。
 """
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 import time
@@ -50,6 +54,17 @@ __all__ = [
 # 驱动器 USB 描述符（固件 usbd_desc.c）：manufacturer="JHM"，product="JHM_42_FOC"
 USB_VID = 0x0483          # STMicroelectronics
 USB_PID = 0x5740          # STM32 虚拟串口
+
+# 驱动器的固定别名：车上 /etc/udev/rules.d/70-tank-usb.rules 按 USB 设备号 0483:5740 建的
+# SYMLINK（-> /dev/ttyACMN）。编号 N 随枚举顺序变，别名不变，所以默认只用别名、不回退到
+# 按设备号扫描出来的节点；需要扫描时显式写 --port auto。
+PORT_ALIAS = "/dev/ttyLIDARMOTOR"
+
+_WIN = sys.platform == "win32"
+DEFAULT_PORT = "auto" if _WIN else PORT_ALIAS     # --port 的默认值
+# --port auto 没找到驱动器时，错误提示里按系统给的排查方向
+_FOUND_HINT = ("Windows 是否已识别出 COM 口" if _WIN
+               else "系统是否识别出了驱动器（ls /dev/ttyACM*），当前用户是否在 dialout 组里")
 
 # 工作模式（串口 JH0+Gmode 返回 mode0..mode4）
 MODE_IDLE, MODE_CURRENT, MODE_SPEED, MODE_POS, MODE_ANGLE = 0, 1, 2, 3, 4
@@ -224,8 +239,8 @@ def resolve_port(port: str = "auto") -> str:
     if not hits:
         raise JhFocPortError(
             "没有找到 JH_FOC 驱动器（USB VID:PID=%04X:%04X）。请检查：Type-C 线是否为数据线、"
-            "驱动板底部拨码开关是否拨到 USB 侧、Windows 是否已识别出 COM 口。\n当前串口:%s"
-            % (USB_VID, USB_PID, listing or "\n    (无)")
+            "驱动板底部拨码开关是否拨到 USB 侧、%s。\n当前串口:%s"
+            % (USB_VID, USB_PID, _FOUND_HINT, listing or "\n    (无)")
         )
     raise JhFocPortError("找到多个驱动器，请用 --port 指定:%s" % listing)
 
@@ -250,7 +265,13 @@ def _open_error_text(name: str, exc: Exception, attempts: int = OPEN_ATTEMPTS) -
     """把 pyserial 的打开失败原因翻译成能照着做的提示。"""
     text = str(exc)
     if any(s in text for s in ("FileNotFoundError", "No such file", "找不到")):
+        if name == PORT_ALIAS:      # 默认别名没建出来
+            return ("固定别名 %s 不存在：驱动板没接，或者 udev 规则没装（装法见 README 第 2 节）。"
+                    "确认后用 ports 子命令查看；临时可以用 --port auto 按设备号找：%s" % (name, text))
         return "串口 %s 不存在（用 ports 子命令看当前的串口名，或换 --port）：%s" % (name, text)
+    if "Permission denied" in text:       # Linux：当前用户不在串口所属的组里
+        return ("串口 %s 没有读写权限：把当前用户加进 dialout 组后重新登录"
+                "（sudo usermod -aG dialout $USER）：%s" % (name, text))
     if _is_transient_open_error(exc):
         return ("串口 %s 连续 %d 次都配置失败（驱动板电机使能时偶发的问题，正常重试即可成功）。"
                 "重新插拔 USB 线后再试：%s" % (name, attempts, text))
@@ -303,9 +324,11 @@ class JhFoc42V3:
 
     # -- 生命周期 -----------------------------------------------------------
     @classmethod
-    def open(cls, port: str = "auto", baudrate: int = 115200, attempts: int = None,
+    def open(cls, port: str = DEFAULT_PORT, baudrate: int = 115200, attempts: int = None,
              **kwargs: Any) -> "JhFoc42V3":
-        """打开串口。port='auto' 时按 USB VID:PID 自动找驱动器。电脑端波特率无要求。
+        """打开串口。port 默认是 DEFAULT_PORT：Linux 上是固定别名 /dev/ttyLIDARMOTOR，
+        Windows 上是 'auto'（按 USB VID:PID 自动找驱动器）；Linux 上要扫描也得显式写 'auto'。
+        电脑端波特率无要求。
 
         “配置串口失败”是这块板子的瞬时错误，会自动重试（最多 attempts 次，默认 OPEN_ATTEMPTS）；
         串口不存在或被别的程序占用则不重试，直接报 JhFocLinkError。
@@ -755,7 +778,7 @@ class GimbalStepper:
 # --------------------------------------------------------------------------- 命令行
 _EXAMPLES = """\
 示例:
-  python jh_foc42v3.py                                    自动找驱动器，每 0.1 秒一条指令，每条云台 +0.1 度
+  python jh_foc42v3.py                                    默认串口（Linux: /dev/ttyLIDARMOTOR），每 0.1 秒一条指令，每条云台 +0.1 度
   python jh_foc42v3.py --count 3600                       转一圈（3600 条，约 6 分钟）
   python jh_foc42v3.py --period 1 --count 10              改成 1 秒一条，只发 10 条
   python jh_foc42v3.py --direction -1                     反方向
@@ -763,6 +786,13 @@ _EXAMPLES = """\
   python jh_foc42v3.py --dry-run                          不接硬件，只看会发什么指令
   python jh_foc42v3.py status                             只读状态
 """
+
+
+def _describe_port(name: str) -> str:
+    """命令行里显示的串口名：是别名（符号链接）时带上它指向的设备节点。"""
+    if os.path.islink(name):
+        return "%s -> %s" % (name, os.path.realpath(name))
+    return name
 
 
 def _error_hint(exc: Exception) -> str:
@@ -843,7 +873,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         gimbal = _build(args, dev)
         gimbal.setup()
         st = dev.status()
-        print("驱动器 : %s" % dev.port)
+        print("驱动器 : %s" % _describe_port(dev.port))
         print("状态   : 模式 %s (mode%d)  电压 %.2f V  温度 %.1f °C  编码器 %d" % (
             MODE_NAMES.get(st["mode"], "?"), st["mode"], st["voltage"], st["temperature"], st["encoder"]))
         print("云台   : 减速比 %s:1   每条指令 云台 %s° = 电机 %s°   周期 %.3f s   %s" % (
@@ -875,7 +905,7 @@ def cmd_status(args: argparse.Namespace) -> int:
         st = dev.status()
     finally:
         dev.close()
-    print("串口   : %s" % dev.port)
+    print("串口   : %s" % _describe_port(dev.port))
     print("模式   : %s (mode%d)" % (MODE_NAMES.get(st["mode"], "?"), st["mode"]))
     print("位置   : %.3f °   (电机端，多圈)" % st["position"])
     print("角度   : %.3f °   (单圈，-180~180)" % st["angle"])
@@ -927,6 +957,10 @@ def cmd_ports(args: argparse.Namespace) -> int:
         return 1
     for name, is_jh, desc in ports:
         print("%-16s %s%s" % (name, desc, "    <-- JH_FOC 驱动器" if is_jh else ""))
+    if os.path.exists(DEFAULT_PORT):
+        print("默认串口: %s" % _describe_port(DEFAULT_PORT))
+    else:
+        print("默认串口: %s（不存在：驱动板没接，或 udev 规则没装）" % DEFAULT_PORT)
     return 0
 
 
@@ -939,7 +973,8 @@ _DISPATCH = {
 def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--port", default=argparse.SUPPRESS, metavar="PORT",
-                        help="串口名（Windows: COM7；Linux: /dev/ttyACM0）。默认 auto，按 USB VID:PID 自动找")
+                        help="串口名（Linux: /dev/ttyLIDARMOTOR；Windows: COM7）。"
+                             "默认 %s；auto 按 USB VID:PID 自动找" % DEFAULT_PORT)
 
     p = argparse.ArgumentParser(
         description="JH_FOC_42V3 闭环步进驱动器 USB 串口驱动：按固定周期发位置环相对运动指令，"
@@ -979,7 +1014,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = build_parser()
-    args = parser.parse_args(argv, namespace=argparse.Namespace(port="auto"))
+    args = parser.parse_args(argv, namespace=argparse.Namespace(port=DEFAULT_PORT))
     _tolerant_stdout()
     args.cmd = args.cmd or "run"
     try:

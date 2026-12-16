@@ -1,0 +1,10 @@
+# Python 字节码
+__pycache__/
+*.pyc
+
+# 实拍样张与扫描数据（体积大，不入库）
+captures/
+
+# ZWO SDK 原始压缩包及解压目录（110 MB，不入库）
+/ASI_Camera_SDK.zip
+/ASI_Camera_SDK/

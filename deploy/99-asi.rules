@@ -1,0 +1,6 @@
+# ZWO ASI Cameras and filter wheels (USB VID 03c3)
+# 1. Raise usbfs_memory_mb to 200 MB for high-resolution USB3 frames
+#    (one ASI1600MC full-frame RAW16 image is 32.8 MB; kernel default is only 16 MB)
+# 2. Grant non-root read/write access (0666) to ZWO USB device nodes
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="03c3", RUN+="/bin/sh -c '/bin/echo 200 >/sys/module/usbcore/parameters/usbfs_memory_mb'"
+SUBSYSTEM=="usb", ATTR{idVendor}=="03c3", MODE="0666"

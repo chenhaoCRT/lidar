@@ -1,10 +1,11 @@
 from pathlib import Path
 import time, math, serial, fcntl, struct, sys
+from imu_reference import checked_imu, legacy, hardware
 from jh_foc42v3_driver.jh_foc42v3 import JhFoc42V3,MODE_POS,MODE_IDLE
 
 PERIOD=.1
 # Camera level expressed in raw IMU Pitch degrees. Keep safety checks in raw coordinates.
-CAMERA_ZERO=-4.0
+CAMERA_ZERO=0.0
 def camera_pitch(raw):
  return CAMERA_ZERO-raw
 
@@ -23,7 +24,7 @@ def ready():
 def run():
  ready()
  p0=sample()
- check((-81.3<p0<.2) and abs(sample()-p0)<.15,'start')
+ check((-81.3<legacy(p0)<.2) and abs(sample()-p0)<.15,'start')
  ready()
  print('raw',p0,'camera',camera_pitch(p0),flush=True)
  if sys.argv[1:]!=['--zero'] or abs(camera_pitch(p0))<=.06: return
@@ -46,7 +47,7 @@ def run():
      check(wait>-.025,('late',wait))
      if wait>0: time.sleep(wait)
     check(time.monotonic()-start<215,'timeout')
-    check(-81.4<p+.1*d<.25,'boundary')
+    check(-81.4<legacy(p+.1*d)<.25,'boundary')
     last=time.monotonic()
     m.move_relative(d*5)
     net+=d
@@ -61,7 +62,7 @@ def run():
      last=None
     pos=m.get_position()
     check(abs(pos-origin-net*5)<3,('encoder',pos,net))
-    check(abs(q-p)<.32 and -81.5<q<19.5,('jump',p,q))
+    check(abs(q-p)<.32 and -81.5<legacy(q)<19.5,('jump',p,q))
     history.append(q)
     if i>=7: check(.21<(q-history[-8])*d<1.15,('direction',p,q))
     if i>=50: check(abs((q-history[-51])*d-5)<.9,('local tracking',q))
@@ -97,16 +98,16 @@ def sample(clear=True):
   if b[0]==81: acc=(x*16,y*16,z*16)
   if b[0]==83 and acc:
    ax,ay,az=acc
-   p=y*180
+   p=legacy(y*180)
    g=math.degrees(math.atan2(-ax,az))
    check(-82<p<20 and -83<g<21 and abs(x*180)<6,('range',p,g))
    norm=math.sqrt(ax*ax+ay*ay+az*az)
    check(abs(norm-1)<.09 and abs(ay)<.09 and abs(g-p)<8,('gravity',acc,p,g))
    if abs(g-p)>=3: raise GravityMismatch((p,g))
-   return p
+   return hardware(p)
  raise RuntimeError('IMU timeout')
 if __name__=='__main__':
- with serial.Serial('/dev/ttyIMU',9600,timeout=.045,exclusive=True) as s,JhFoc42V3.open('/dev/ttyLIDARMOTOR') as m:
+ with checked_imu() as s,JhFoc42V3.open('/dev/ttyLIDARMOTOR') as m:
   fcntl.flock(m.ser.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
   run()
 

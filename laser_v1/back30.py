@@ -47,7 +47,7 @@ def frame(p):
  w=np.where(abs(np.arange(len(diff))[:,None]-peak)<=14,np.maximum(diff-6,0),0)
  line=449+(w*np.arange(len(diff))[:,None]).sum(axis=0)/np.maximum(1,w.sum(axis=0))
  line[(diff.max(axis=0)<14)|(w.sum(axis=0)<40)]=np.nan
- angles.append((q+r)/2)
+ angles.append(hardware((q+r)/2))
  rows.append(line)
  with (root/'pairs.csv').open('a') as h:
   if not n: print('index,pitch_deg,on,off,valid',file=h)
@@ -63,6 +63,7 @@ def finish():
   print('OUTPUT',root)
 from pathlib import Path
 import time, math, serial, fcntl, struct, sys
+from imu_reference import checked_imu, legacy, hardware
 from jh_foc42v3_driver.jh_foc42v3 import JhFoc42V3,MODE_POS,MODE_IDLE
 
 PERIOD=.1
@@ -186,7 +187,7 @@ def sample(clear=True):
   if b[0]==81: acc=(x*16,y*16,z*16)
   if b[0]==83 and acc:
    ax,ay,az=acc
-   p=y*180
+   p=legacy(y*180)
    g=math.degrees(math.atan2(-ax,az))
    check(-82<p<=30 and -83<g<31 and abs(x*180)<6,('range',p,g))
    norm=math.sqrt(ax*ax+ay*ay+az*az)
@@ -195,7 +196,7 @@ def sample(clear=True):
    return p
  raise RuntimeError('IMU timeout')
 if __name__=='__main__':
- with AsiCamera.open() as cam,serial.Serial('/dev/ttyIMU',9600,timeout=.045,exclusive=True) as s,JhFoc42V3.open('/dev/ttyLIDARMOTOR') as m:
+ with AsiCamera.open() as cam,checked_imu() as s,JhFoc42V3.open('/dev/ttyLIDARMOTOR') as m:
   fcntl.flock(m.ser.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
   cam.set_roi(width=4656,height=3520,img_type=AsiImgType.RAW8)
   cam.set_gain(60)

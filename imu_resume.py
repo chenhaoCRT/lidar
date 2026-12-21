@@ -1,5 +1,6 @@
 from pathlib import Path
 import time, math, serial, fcntl, struct, sys
+from imu_reference import checked_imu, legacy, hardware
 from jh_foc42v3_driver.jh_foc42v3 import JhFoc42V3,MODE_POS,MODE_IDLE
 
 PERIOD=.1
@@ -90,7 +91,7 @@ def sample(clear=True):
   if b[0]==81: acc=(x*16,y*16,z*16)
   if b[0]==83 and acc:
    ax,ay,az=acc
-   p=y*180
+   p=legacy(y*180)
    g=math.degrees(math.atan2(-ax,az))
    check(-82<p<20 and -83<g<21 and abs(x*180)<6,('range',p,g))
    norm=math.sqrt(ax*ax+ay*ay+az*az)
@@ -99,7 +100,7 @@ def sample(clear=True):
    return p
  raise RuntimeError('IMU timeout')
 if __name__=='__main__':
- with serial.Serial('/dev/ttyIMU',9600,timeout=.045,exclusive=True) as s,JhFoc42V3.open('/dev/ttyLIDARMOTOR') as m:
+ with checked_imu() as s,JhFoc42V3.open('/dev/ttyLIDARMOTOR') as m:
   fcntl.flock(m.ser.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
   run()
 

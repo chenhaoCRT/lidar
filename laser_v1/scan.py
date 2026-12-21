@@ -46,6 +46,7 @@ def read(path):
     return cv2.imdecode(np.fromfile(str(path),dtype=np.uint8),cv2.IMREAD_COLOR)
 
 def save(out,angles,ys,f,source):
+    zero = 0.0 if source == 'hardware' else -4.0
     out=Path(out)
     out.mkdir(parents=True,exist_ok=True)
     angles=np.asarray(angles,float)
@@ -68,7 +69,7 @@ def save(out,angles,ys,f,source):
     # Y up, Z forward, rotation about optical centre assumed.
     i,j=np.where(good)
     d=z[i,j]
-    t=np.deg2rad(-4-angles[i])
+    t=np.deg2rad(zero-angles[i])
     v=(CY-ys[i,j])*d/f
     xyz=np.column_stack([U[j]*d/f,v*np.cos(t)+d*np.sin(t),d*np.cos(t)-v*np.sin(t)])
     with (out/'cloud.ply').open('wb') as fp:
@@ -77,7 +78,7 @@ def save(out,angles,ys,f,source):
         xyz.astype('<f4').tofile(fp)
     info=dict(source=source,rows=len(angles),valid_rows=int(good.any(axis=1).sum()),points=len(i),
           median_mm=float(np.median(d)) if len(d) else None,color_range_mm=[lo,hi],
-          focal_px_assumed=f,zero_pitch_deg=-4,step_deg=.1)
+          focal_px_assumed=f,zero_pitch_deg=zero,step_deg=.1)
     (out/'summary.json').write_text(json.dumps(info,indent=2))
     print(info)
 

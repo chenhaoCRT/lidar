@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>IMU 标定与验证</title><style>body{max-width:970px;margin:auto;padding:4%;font:16px/1.8 "Microsoft YaHei",sans-serif;color:#153745}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #d0dfe5}th{background:#134a57;color:white}a,h2{color:#006960}pre{background:#eef5f6;padding:16px;overflow:auto}</style><h1>2026-12-21　IMU 硬件归零与静态俯仰补偿验证</h1>
+<p><strong>结论</strong>　以电机轴编码器读数按标称 50∶1 折算的转角为参考，固定补偿参数后，42 个非起始样本的平均绝对偏差从 0.900° 降至 0.114°，降幅 87.4%。现场没有独立倾角仪，尚不能据此确定相机的绝对角度精度。多次保护停机后分段完成，连续运行可靠性仍待验证。</p>
+<p><a href="validation_20261221_210942/validation.csv">验证明细</a> · <a href="validation_20261221_210942/points.csv">原始测点</a> · <a href="开发板/imu_static_pitch.py">静态补偿代码</a> · <a href="SHA256SUMS.txt">文件摘要</a></p>
+<p><img alt="去程与回程的相对偏差" src="validation_20261221_210942/comparison.png" /></p>
+<p>上图横轴为电机标称折算角度，纵轴为相对起点的测量转角减去编码器折算转角。橙色为原始 IMU，绿色为补偿结果。下图放大了补偿后偏差，实线为 +15° 走向 −75°，虚线为回程。</p>
+<h2>1　硬件参考与安全坐标</h2>
+<p>IMU 保持固定，现场确认镜头俯仰水平。原始 Pitch 约 −2.725°，先据此修正软件零点。随后按通讯协议设置双轴硬件角度参考，写入前 Roll −0.098°、Pitch −2.728°。发送保存指令后，寄存器 0x79、0x7A 回读为 −18、−496，50 帧 Pitch 均值 −0.0032°。未做断电重启验证，未执行板面水平加速度计校准或三轴磁场校准。</p>
+<p><a href="开发板/calibration/hw_20261221_175041/before.json">设置前</a> · <a href="开发板/calibration/hw_20261221_175041/after.json">保存后</a> · <a href="开发板/imu_reference.py">坐标转换</a></p>
+<p>回零和新实机采集使用硬件零点。旧限位检查先将硬件 Pitch 减去 2.724609375° 映射回历史坐标。启动检查要求硬件参考与记录匹配。历史脚本备份仅用于追溯，不能直接用于已归零的设备。静态补偿只参与本轮测量，未用于电机闭环、限位或正式激光点云重建。全程未启动激光。</p>
+<h2>2　先拟合，再独立验证</h2>
+<p><a href="relative_20261221_205941/points.csv">拟合轮数据</a> 共 43 组。用 X、Z 加速度在俯仰平面拟合圆心，得到等效偏移 Bx = 0.0721106874 g、Bz = 0.0047297029 g。该值适用于本安装姿态的静态估计。验证轮开始前固定两参数，在起点取参考向量，后续各段共用该向量。</p>
+<pre><code>θ = atan2(Bx − ax, az − Bz) × 180 / π
+补偿转角 = θ − θ起点
+相对偏差 = 测量转角 − 电机轴编码器展开转角 / 50
+</code></pre>
+<p>按 0.5° 下发小步，每 5° 停稳取 6 帧，记录加速度、Pitch、电机位置和编码器。路线为 0° → +15° → −75° → +15° → 0°。编码器每圈 16384 计数，利用各段电机多圈位置确定圈数，统一以首帧编码器为基准。两种转角估计最大相差 0.00874°，不代表独立的机械精度验证。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">原始 IMU</th>
+<th style="text-align: right;">软件补偿</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平均绝对偏差</td>
+<td style="text-align: right;">0.8996°</td>
+<td style="text-align: right;">0.1135°</td>
+</tr>
+<tr>
+<td>均方根偏差</td>
+<td style="text-align: right;">1.2945°</td>
+<td style="text-align: right;">0.1458°</td>
+</tr>
+<tr>
+<td>最大绝对偏差</td>
+<td style="text-align: right;">3.2830°</td>
+<td style="text-align: right;">0.2590°</td>
+</tr>
+<tr>
+<td>去程平均绝对偏差</td>
+<td style="text-align: right;">1.0885°</td>
+<td style="text-align: right;">0.0374°</td>
+</tr>
+<tr>
+<td>回程平均绝对偏差</td>
+<td style="text-align: right;">0.8959°</td>
+<td style="text-align: right;">0.2003°</td>
+</tr>
+<tr>
+<td>17 个内侧同角度点的双向平均读数差</td>
+<td style="text-align: right;">0.2134°</td>
+<td style="text-align: right;">0.1912°</td>
+</tr>
+</tbody>
+</table>
+<p>−75° 端点处，编码器折算转角 −74.994°，原始 IMU 转角 −71.711°，补偿后 −74.966°。仍有方向相关偏差，尚不能区分机械回差、安装变形和传感器影响。</p>
+<h2>3　分段与异常记录</h2>
+<p>开发板时间为 2026-12-21。最初两次尝试未并入统计。21:06:44 在 +15° 出现横向加速度 −0.173 g，21:08:14 回程在目标 +7.5° 读到约 +7°。随后降低速度，增加逐步到位等待与位置复核。以下四段按序合并，保留独立的 steps.csv 和 points.csv。</p>
+<table>
+<thead>
+<tr>
+<th>开始时间</th>
+<th style="text-align: right;">采用点数</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="开发板/calibration/validation_20261221_210942/">21:09:42</a></td>
+<td style="text-align: right;">21</td>
+<td>起点至 +15° 后扫到 −70°。接近 −72° 时单帧加速度合量超过 1.09 g，保护停机</td>
+</tr>
+<tr>
+<td><a href="开发板/calibration/validation_20261221_211309/">21:13:09</a></td>
+<td style="text-align: right;">5</td>
+<td>−75° 至 −55°。回程 −50° 横向加速度约 0.116 g，保护停机</td>
+</tr>
+<tr>
+<td><a href="开发板/calibration/validation_20261221_211441/">21:14:41</a></td>
+<td style="text-align: right;">11</td>
+<td>−50° 至 0°。目标 +5° 时读到 +5.5°，保护停机</td>
+</tr>
+<tr>
+<td><a href="开发板/calibration/validation_20261221_211646/">21:16:46</a></td>
+<td style="text-align: right;">6</td>
+<td>先退至 +4°，同向补采 +5°、+10°、+15°，再返回起点</td>
+</tr>
+</tbody>
+</table>
+<p>每次续测前均复核静止状态，未放宽保护阈值。最终电机模式 0，报告速度 −0.002 rpm，退出位置环后 Pitch 约 −0.0055°，STOP 标记已恢复。下一步应优先排查重复步进与加速度尖峰，加入独立倾角参考，复测连续往返的一致性。</p>
+<h2>4　离线复现</h2>
+<p>在本目录的副本中使用 Python 3、NumPy 和 Matplotlib，依次运行以下命令。程序会在副本内重写结果表和图，不访问串口。</p>
+<pre><code>python relative_20261221_205941/fit.py
+python validation_20261221_210942/analyze.py
+python validation_20261221_210942/plot.py
+</code></pre>
+<p>拟合脚本另有仅用去程拟合的探索性结果。独立验证使用上一轮全部点拟合的固定参数。合并表的 motor_deg 为分段驱动位置，跨段分析请使用 validation.csv 内的 motor_delta。开发板目录包含当日脚本、参数备份及原始采集文件。现场通过临时命令执行的运动过程以分段数据和上述事件记录留档。</p></html>

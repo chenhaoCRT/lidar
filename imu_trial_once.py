@@ -1,4 +1,5 @@
 import time,serial,math,struct,sys,fcntl
+from imu_reference import checked_imu, legacy, hardware
 from jh_foc42v3_driver.jh_foc42v3 import JhFoc42V3,MODE_POS,MODE_IDLE
 def check(ok,msg):
  if not ok: raise RuntimeError(msg)
@@ -14,7 +15,7 @@ def sample():
   if b[0]==81: acc=(x*16,y*16,z*16)
   if b[0]==83 and acc:
    ax,ay,az=acc
-   p=y*180
+   p=legacy(y*180)
    g=math.degrees(math.atan2(-ax,az))
    check(abs(math.sqrt(ax*ax+ay*ay+az*az)-1)<0.09 and abs(ay)<0.09 and abs(g-p)<3 and abs(x*180)<6,('gravity',acc,p,g))
    check(-86.2<p<24.5 and -87<g<25,('range',p,g))
@@ -31,7 +32,7 @@ def step(delta):
  p=sample()
  print(round(target,3),round(pos,3),round(p,3),flush=True)
  return p
-with serial.Serial('/dev/ttyIMU',9600,timeout=.045,exclusive=True) as s,JhFoc42V3.open('/dev/ttyLIDARMOTOR') as m:
+with checked_imu() as s,JhFoc42V3.open('/dev/ttyLIDARMOTOR') as m:
  fcntl.flock(m.ser.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
  p0=sample()
  print('start',p0,m.status(),flush=True)

@@ -1,0 +1,82 @@
+1352 INFO: PyInstaller: 6.15.0, contrib hooks: 2025.8
+1352 INFO: Python: 3.8.3 (conda)
+1352 INFO: Platform: Windows-10-10.0.26100-SP0
+1352 INFO: Python environment: D:\anaconda\Anaconda
+1353 INFO: wrote C:\Users\Lenovo\Documents\ChatGPT\����\PLYViewer\PLYViewer.spec
+1384 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\Lenovo\\Documents\\ChatGPT\\����\\PLYViewer',
+ 'D:\\anaconda\\Anaconda\\python38.zip',
+ 'D:\\anaconda\\Anaconda\\DLLs',
+ 'D:\\anaconda\\Anaconda\\lib',
+ 'D:\\anaconda\\Anaconda',
+ 'C:\\Users\\Lenovo\\AppData\\Roaming\\Python\\Python38\\site-packages',
+ 'D:\\anaconda\\Anaconda\\lib\\site-packages',
+ 'D:\\anaconda\\Anaconda\\lib\\site-packages\\win32',
+ 'D:\\anaconda\\Anaconda\\lib\\site-packages\\win32\\lib',
+ 'D:\\anaconda\\Anaconda\\lib\\site-packages\\Pythonwin',
+ 'D:\\anaconda\\Anaconda\\lib\\site-packages\\setuptools\\_vendor',
+ 'C:\\Users\\Lenovo\\Documents\\ChatGPT\\����\\PLYViewer']
+3920 INFO: checking Analysis
+3920 INFO: Building Analysis because Analysis-00.toc is non existent
+3920 INFO: Running Analysis Analysis-00.toc
+3920 INFO: Target bytecode optimization level: 0
+3920 INFO: Initializing module dependency graph...
+3920 INFO: Initializing module graph hook caches...
+4031 INFO: Analyzing modules for base_library.zip ...
+7278 INFO: Processing standard module hook 'hook-heapq.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+7378 INFO: Processing standard module hook 'hook-encodings.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+10089 INFO: Processing standard module hook 'hook-pickle.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+12085 INFO: Caching module dependency graph...
+12147 INFO: Looking for Python shared library...
+12226 INFO: Using Python shared library: D:\anaconda\Anaconda\python38.dll
+12226 INFO: Analyzing C:\Users\Lenovo\Documents\ChatGPT\����\PLYViewer\viewer.py
+12283 INFO: Processing standard module hook 'hook-numpy.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+14081 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+14372 INFO: Processing standard module hook 'hook-xml.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+14710 INFO: Processing standard module hook 'hook-_ctypes.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+15231 INFO: Processing standard module hook 'hook-difflib.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+15354 INFO: Processing standard module hook 'hook-platform.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+16451 INFO: Processing standard module hook 'hook-sysconfig.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+16631 INFO: Processing standard module hook 'hook-psutil.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+18545 INFO: Processing standard module hook 'hook-PyQt5.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+19041 INFO: Processing standard module hook 'hook-PyQt5.QtCore.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+19871 INFO: Processing standard module hook 'hook-PyQt5.QtWidgets.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+20395 INFO: Processing standard module hook 'hook-PyQt5.QtGui.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+20984 INFO: Processing module hooks (post-graph stage)...
+21062 INFO: Performing binary vs. data reclassification (98 entries)
+22264 INFO: Looking for ctypes DLLs
+22288 INFO: Analyzing run-time hooks ...
+22289 INFO: Including run-time hook 'pyi_rth_pyqt5.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+22296 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+22306 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks'
+22318 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+22327 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+22336 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'D:\\anaconda\\Anaconda\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+22350 INFO: Creating base_library.zip...
+22407 INFO: Looking for dynamic libraries
+D:\anaconda\Anaconda\lib\site-packages\PyInstaller\building\build_main.py:227: UserWarning: The numpy.array_api submodule is still experimental. See NEP 47.
+  __import__(package)
+23149 INFO: Extra DLL search directories (AddDllDirectory): ['D:\\anaconda\\Anaconda\\lib\\site-packages\\PyQt5\\Qt5\\bin', 'D:\\anaconda\\Anaconda\\lib\\site-packages\\numpy\\.libs']
+23149 INFO: Extra DLL search directories (PATH): ['D:\\anaconda\\Anaconda\\lib\\site-packages\\PyQt5\\Qt5\\bin']
+25349 INFO: Warnings written to C:\Users\Lenovo\Documents\ChatGPT\����\PLYViewer\build\PLYViewer\warn-PLYViewer.txt
+25384 INFO: Graph cross-reference written to C:\Users\Lenovo\Documents\ChatGPT\����\PLYViewer\build\PLYViewer\xref-PLYViewer.html
+25444 INFO: checking PYZ
+25444 INFO: Building PYZ because PYZ-00.toc is non existent
+25444 INFO: Building PYZ (ZlibArchive) C:\Users\Lenovo\Documents\ChatGPT\����\PLYViewer\build\PLYViewer\PYZ-00.pyz
+25960 INFO: Building PYZ (ZlibArchive) C:\Users\Lenovo\Documents\ChatGPT\����\PLYViewer\build\PLYViewer\PYZ-00.pyz completed successfully.
+25977 INFO: checking PKG
+25977 INFO: Building PKG because PKG-00.toc is non existent
+25977 INFO: Building PKG (CArchive) PLYViewer.pkg
+36763 INFO: Building PKG (CArchive) PLYViewer.pkg completed successfully.
+36766 INFO: Bootloader D:\anaconda\Anaconda\lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+36766 INFO: checking EXE
+36767 INFO: Building EXE because EXE-00.toc is non existent
+36767 INFO: Building EXE from EXE-00.toc
+36768 INFO: Copying bootloader EXE to C:\Users\Lenovo\Documents\ChatGPT\����\PLYViewer\PLYViewer.exe
+36858 INFO: Copying icon to EXE
+36892 INFO: Copying 0 resources to EXE
+36892 INFO: Embedding manifest in EXE
+36927 INFO: Appending PKG archive to EXE
+36984 INFO: Fixing EXE headers
+37494 INFO: Building EXE from EXE-00.toc completed successfully.
+37497 INFO: Build complete! The results are available in: C:\Users\Lenovo\Documents\ChatGPT\����\PLYViewer

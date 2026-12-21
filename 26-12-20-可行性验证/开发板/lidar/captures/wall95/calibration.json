@@ -1,0 +1,21 @@
+{
+  "distance_cm": 95,
+  "source": "ASI Live preview, stretched RAW8, 105 ms",
+  "preview_wh": [
+    1164,
+    880
+  ],
+  "center_xy": [
+    581.5,
+    439.5
+  ],
+  "laser_y_at_center_px": 668.28,
+  "slope_y_per_x": 0.008448,
+  "dy_down_px": 228.78,
+  "full_frame_equivalent_dy_px": 915.1,
+  "full_frame_wh": [
+    4656,
+    3520
+  ],
+  "method": "midpoint of R>180 edges per column below center, least squares line; geometric center assumed; saturated stripe; single reference only"
+}

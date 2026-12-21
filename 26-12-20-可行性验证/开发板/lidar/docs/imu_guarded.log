@@ -1,0 +1,50 @@
+preflight {'mode': 0, 'position': 579.617, 'speed': -2.55, 'angle': -140.537, 'torque': 0.07, 'temperature': 38.478, 'voltage': 11.74, 'encoder': 3836}
+Traceback (most recent call last):
+  File "/home/HwHiAiUser/lidar/imu_guarded.py", line 103, in <module>
+    run()
+  File "/home/HwHiAiUser/lidar/imu_guarded.py", line 19, in run
+    ready()
+  File "/home/HwHiAiUser/lidar/imu_guarded.py", line 14, in ready
+    check(abs(e-a['encoder'])<=4 and abs(p-ref)<.12,'not stationary')
+  File "/home/HwHiAiUser/lidar/imu_guarded.py", line 77, in check
+    if not ok: raise RuntimeError(msg)
+RuntimeError: not stationary
+preflight {'mode': 0, 'position': 579.617, 'speed': -2.55, 'angle': -140.537, 'torque': 0.07, 'temperature': 39.789, 'voltage': 11.742, 'encoder': 3836}
+preflight {'mode': 0, 'position': 579.617, 'speed': -2.55, 'angle': -140.537, 'torque': 0.07, 'temperature': 39.602, 'voltage': 11.732, 'encoder': 3836}
+initial -10.8489990234375
+0.999 10 -9.95361328125 -0.105
+1.995 20 -8.98681640625 -0.138
+2.991 30 -8.031005859375 -0.182
+3.988 40 -7.0257568359375 -0.177
+4.984 50 -6.031494140625 -0.182
+5.98 60 -5.0921630859375 -0.243
+6.975 70 -4.0924072265625 -0.243
+7.977 80 -3.0816650390625 -0.233
+8.978 90 -2.098388671875 -0.249
+9.978 100 -1.131591796875 -0.283
+10.978 110 -0.1263427734375 -0.277
+11.98 120 0.8294677734375 -0.322
+12.981 130 1.7962646484375 -0.355
+13.984 140 2.7630615234375 -0.388
+14.983 150 3.7738037109375 -0.377
+15.982 160 4.76806640625 -0.383
+16.984 170 5.73486328125 -0.416
+17.985 180 6.7291259765625 -0.422
+18.985 190 7.7508544921875 -0.4
+19.986 200 8.7451171875 -0.406
+20.987 210 9.73388671875 -0.417
+21.988 220 10.711669921875 -0.439
+22.99 230 11.722412109375 -0.429
+23.991 240 12.7276611328125 -0.423
+24.989 250 13.73291015625 -0.418
+25.989 260 14.765625 -0.385
+26.99 270 15.7489013671875 -0.402
+27.991 280 16.7376708984375 -0.413
+Traceback (most recent call last):
+  File "/home/HwHiAiUser/lidar/imu_guarded.py", line 103, in <module>
+    run()
+  File "/home/HwHiAiUser/lidar/imu_guarded.py", line 50, in run
+    q=sample(False)
+  File "/home/HwHiAiUser/lidar/imu_guarded.py", line 81, in sample
+    elif s.in_waiting>88: raise RuntimeError('stale IMU')
+RuntimeError: stale IMU

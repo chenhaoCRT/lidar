@@ -1,0 +1,55 @@
+OUTPUT captures/scan_20261220_151613
+preflight {'mode': 0, 'position': 188.13, 'speed': 0.0, 'angle': -170.486, 'torque': 0.016, 'temperature': 37.916, 'voltage': 11.523, 'encoder': 2473}
+preflight {'mode': 0, 'position': 188.13, 'speed': 0.0, 'angle': -170.486, 'torque': 0.016, 'temperature': 38.852, 'voltage': 11.508, 'encoder': 2473}
+initial -3.93310546875
+1.997 10 -3.01025390625 -0.077
+3.987 20 -2.0379638671875 -0.105
+5.98 30 -1.07666015625 -0.144
+7.973 40 -0.098876953125 -0.166
+9.964 50 0.8843994140625 -0.182
+11.957 60 1.8402099609375 -0.227
+13.95 70 2.8289794921875 -0.238
+15.942 80 3.8177490234375 -0.249
+17.935 90 4.8175048828125 -0.249
+19.927 100 5.80078125 -0.266
+21.919 110 6.778564453125 -0.288
+23.912 120 7.811279296875 -0.256
+25.904 130 8.81103515625 -0.256
+27.896 140 9.7943115234375 -0.273
+29.889 150 10.78857421875 -0.278
+31.881 160 11.8048095703125 -0.262
+33.877 170 12.81005859375 -0.257
+35.866 180 13.809814453125 -0.257
+37.858 190 14.842529296875 -0.224
+39.852 200 15.853271484375 -0.214
+41.843 210 16.842041015625 -0.225
+43.834 220 17.8472900390625 -0.22
+45.827 230 18.8690185546875 -0.198
+reached 19 19.0008544921875
+51.172 10 18.1439208984375 -0.023
+55.737 20 17.1112060546875 -0.056
+59.953 30 16.14990234375 -0.017
+64.186 40 15.172119140625 0.005
+68.486 50 14.1339111328125 -0.033
+72.974 60 13.1231689453125 -0.044
+77.346 70 12.15087890625 -0.016
+{'source': 'hardware', 'rows': 77, 'valid_rows': 77, 'points': 53499, 'median_mm': 6742.79113729121, 'color_range_mm': [935.5563288361898, 11532.836149515457], 'focal_px_assumed': 1164, 'zero_pitch_deg': -4, 'step_deg': 0.1}
+OUTPUT captures/scan_20261220_151613
+Traceback (most recent call last):
+  File "/home/HwHiAiUser/lidar/laser_v1/real.py", line 144, in <module>
+    try: run()
+  File "/home/HwHiAiUser/lidar/laser_v1/real.py", line 97, in run
+    check(abs(pos-origin-net*5)<3,('encoder',pos,net))
+  File "/home/HwHiAiUser/lidar/laser_v1/real.py", line 117, in check
+    if not ok: raise RuntimeError(msg)
+RuntimeError: ('encoder', 954.58, 154)
+OUTPUT captures/scan_20261220_151838
+preflight {'mode': 0, 'position': 954.734, 'speed': 2.144, 'angle': -124.915, 'torque': 0.008, 'temperature': 38.852, 'voltage': 11.505, 'encoder': 4547}
+Traceback (most recent call last):
+  File "/home/HwHiAiUser/lidar/laser_v1/resume.py", line 149, in <module>
+    try: run()
+  File "/home/HwHiAiUser/lidar/laser_v1/resume.py", line 56, in run
+    check((-55<p0<1 or 16<p0<18.5) and abs(sample()-p0)<.15,'start')
+  File "/home/HwHiAiUser/lidar/laser_v1/resume.py", line 122, in check
+    if not ok: raise RuntimeError(msg)
+RuntimeError: start

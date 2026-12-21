@@ -1,0 +1,43 @@
+preflight {'mode': 0, 'position': -4931.477, 'speed': -0.0, 'angle': 108.413, 'torque': -0.078, 'temperature': 39.415, 'voltage': 11.771, 'encoder': 15166}
+preflight {'mode': 0, 'position': -4931.477, 'speed': -0.0, 'angle': 108.413, 'torque': -0.078, 'temperature': 39.415, 'voltage': 11.741, 'encoder': 15166}
+initial -80.892333984375
+4.982 50 -76.4208984375 -0.529
+9.988 100 -71.8505859375 -0.958
+15.011 150 -67.2528076171875 -1.36
+holding queued IMU
+20.428 200 -62.5177001953125 -1.625
+25.45 250 -57.8704833984375 -1.978
+holding queued IMU
+30.882 300 -53.10791015625 -2.216
+35.864 350 -48.4002685546875 -2.508
+40.881 400 -43.6981201171875 -2.806
+45.898 450 -39.0234375 -3.131
+holding queued IMU
+51.302 500 -34.1729736328125 -3.281
+Traceback (most recent call last):
+  File "/home/HwHiAiUser/lidar/imu_to_zero.py", line 104, in <module>
+    run()
+  File "/home/HwHiAiUser/lidar/imu_to_zero.py", line 50, in run
+    q=sample(False)
+  File "/home/HwHiAiUser/lidar/imu_to_zero.py", line 97, in sample
+    check(abs(norm-1)<.09 and abs(ay)<.09 and abs(g-p)<8,('gravity',acc,p,g))
+  File "/home/HwHiAiUser/lidar/imu_to_zero.py", line 77, in check
+    if not ok: raise RuntimeError(msg)
+RuntimeError: ('gravity', (0.34130859375, -0.041015625, 0.9541015625), -29.8553466796875, -19.68353889355357)
+preflight {'mode': 0, 'position': 2832.517, 'speed': -1.671, 'angle': -47.593, 'torque': -0.058, 'temperature': 37.728, 'voltage': 11.771, 'encoder': 8066}
+preflight {'mode': 0, 'position': 2832.517, 'speed': -1.671, 'angle': -47.593, 'torque': -0.058, 'temperature': 38.103, 'voltage': 11.781, 'encoder': 8066}
+initial -29.7509765625
+4.985 50 -25.1092529296875 -0.358
+9.994 100 -20.2972412109375 -0.546
+15.023 150 -15.5181884765625 -0.767
+holding queued IMU
+20.426 200 -10.5523681640625 -0.801
+25.429 250 -5.6304931640625 -0.88
+30.459 300 -0.7745361328125 -1.024
+reached 0 0.208740234375
+end {'mode': 0, 'position': 1852.405, 'speed': -0.0, 'angle': 52.383, 'torque': 0.034, 'temperature': 38.103, 'voltage': 11.741, 'encoder': 12614} 0.2142333984375
+preflight {'mode': 0, 'position': 37.222, 'speed': 0.196, 'angle': 37.551, 'torque': -0.054, 'temperature': 38.852, 'voltage': 11.711, 'encoder': 11941}
+preflight {'mode': 0, 'position': 37.222, 'speed': 0.196, 'angle': 37.551, 'torque': -0.054, 'temperature': 38.103, 'voltage': 11.712, 'encoder': 11941}
+raw 0.010986328125 camera -4.010986328125
+reached -4.0 -4.1363525390625
+end {'mode': 0, 'position': -182.439, 'speed': -0.0, 'angle': 178.11, 'torque': -0.104, 'temperature': 38.852, 'voltage': 11.711, 'encoder': 1954} raw -4.1583251953125 camera 0.1583251953125

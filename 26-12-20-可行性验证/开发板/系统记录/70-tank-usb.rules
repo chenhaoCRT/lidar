@@ -1,0 +1,49 @@
+# tank 车载 USB 设备固定别名（udev 规则）
+#
+# 安装：sudo ./deploy/install-usb-rules.sh（chassis-start.sh / web-start.sh 会自动调用）
+# 说明：deploy/README.md「USB 设备固定别名（udev）」
+#
+# 背景：/dev/ttyUSB0、/dev/video0 这类编号由内核按枚举顺序分配，车上多接一个
+# USB 串口/摄像头，底盘或相机就可能换编号，程序会连到错的设备。下面按 USB 设备号
+# （VID:PID）创建固定别名，程序一律只用别名；规则里不写物理端口，设备插哪个口都认得出：
+#
+#   /dev/ttyCHASSIS      底盘串口
+#   /dev/ttyLIDARMOTOR   激光雷达电机驱动板
+#   /dev/video-cam       摄像头（采集节点）
+#
+# 文件名用 70- 前缀：排在 60-persistent-*.rules 之后（要用它们算出的 ID_PATH 等属性）、
+# ModemManager 的 *-mm-*.rules 之前（自定义的 ID_MM_* 属性按惯例要早于 MM 的规则）。
+
+# ---- 底盘串口：CH340，设备号 1a86:7523 ----
+#
+# ID_MM_DEVICE_IGNORE：板上启用了 ModemManager，它默认把新出现的串口当调制解调器
+# 候选去探测（往口里发 AT 指令），会干扰底盘节点收发；这里让它跳过底盘串口。
+SUBSYSTEM=="tty", SUBSYSTEMS=="usb", \
+  ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", \
+  ATTRS{bcdDevice}=="0264", SYMLINK+="ttyCHASSIS", ENV{ID_MM_DEVICE_IGNORE}="1"
+
+# ---- 激光雷达电机驱动板：STM32 虚拟串口（CDC-ACM），设备号 0483:5740 ----
+# 节点是 /dev/ttyACMN。0483:5740 是 STM32 虚拟串口的通用设备号，以后再接一块 STM32 CDC
+# 设备会与本条冲突；这块板有序列号（udevadm info 可查），需要区分时补 ATTRS{serial}。
+SUBSYSTEM=="tty", SUBSYSTEMS=="usb", \
+  ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", \
+  SYMLINK+="ttyLIDARMOTOR", ENV{ID_MM_DEVICE_IGNORE}="1"
+
+# ---- 摄像头：icSpring UVC，设备号 2993:0858，序列号 20240307110322 ----
+# 有唯一序列号，按序列号绑定，插哪个口都能认出。只给 index 0（采集节点）建别名；
+# index 1 是同一摄像头的 UVC 元数据节点，不能用来取流。
+SUBSYSTEM=="video4linux", SUBSYSTEMS=="usb", ATTR{index}=="0", \
+  ATTRS{idVendor}=="2993", ATTRS{idProduct}=="0858", \
+  ATTRS{serial}=="20240307110322", \
+  SYMLINK+="video-cam"
+
+# ---- 新接入 USB 串口设备时，照下面追加一条（按设备号绑） ----
+# 查看设备的设备号：
+#   udevadm info -q property -n /dev/ttyUSB1 | grep -E 'ID_(VENDOR_ID|MODEL_ID)='
+# 同设备号接了两个设备时才需要补区分条件：有序列号的写 ATTRS{serial}=="<序列号>"，
+# 没有的（CH340 等）写 ENV{ID_PATH}=="<物理端口>"（这两个值也在 udevadm info 的输出里）。
+#
+# SUBSYSTEM=="tty", SUBSYSTEMS=="usb", \
+#   ATTRS{idVendor}=="xxxx", ATTRS{idProduct}=="yyyy", \
+#   SYMLINK+="ttyXXXX", ENV{ID_MM_DEVICE_IGNORE}="1"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", ATTRS{bcdDevice}=="8233", SYMLINK+="ttyIMU", ENV{ID_MM_DEVICE_IGNORE}="1"

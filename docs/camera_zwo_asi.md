@@ -6,6 +6,7 @@
 > 相关文件：
 > - `deploy/install-asi-sdk.sh`、`deploy/99-asi.rules`：系统级驱动与 udev 规则的一键部署脚本
 > - `lidar_system/camera.py`：ctypes 绑定 + 高层接口 `AsiCamera` + 命令行工具
+> - `lidar_system/_asi_types.py`：SDK 枚举、C 结构体、异常与配置数据类型
 > - `tests/test_camera.py`：纯离线单元测试（内存桩，不碰真机）
 > - `captures/`：实拍样张
 
@@ -107,6 +108,56 @@ cd ~/lidar && python3 -m lidar_system.camera list   # 不用 sudo 就能列出�
 ---
 
 ## 3. 命令行用法
+
+### 本机显示屏实时预览
+
+在开发板上运行，SSH 登录时也可用 `DISPLAY=:0` 指定本机屏幕。
+
+```bash
+DISPLAY=:0 python3 -m lidar_system.camera realtime
+```
+
+默认满幅 RAW16、150 ms 曝光，显示时缩放并拉伸亮度，约 6.6 FPS。
+按 A 切换亮度拉伸，按 + 或 - 调曝光，按 Q 或 Esc 退出并释放相机。
+满幅短曝光可能导致视频超时。程序会尝试重启视频流，连续三次超时后退出。
+预览不会保存图像。运行其他采集命令前请先退出预览。
+
+需要更流畅的局部画面时，可预览中央 1280×512 区域。
+
+```bash
+DISPLAY=:0 python3 -m lidar_system.camera realtime --width 1280 --height 512 --exposure-ms 10
+```
+
+### 高速条带采集
+
+```bash
+python3 -m lidar_system.camera fast --frames 600
+python3 -m lidar_system.camera fast --height 512 --start-y 1504 --frames 100 -o captures/last.npy
+```
+
+`fast` 默认 Bin1、满宽中央 256 行、RAW16、曝光 5 ms、取帧超时 2 秒。
+请根据激光线实际位置选取 `--start-y` 和 `--height`，建议使用偶数起点保持 Bayer 排列。
+命令只保存末帧。2026-12-17 在 ASI1600MC 上实测 600/600 帧、74.88 FPS、首帧 180 ms、
+SDK 报告零丢帧。另一次 1 秒超时测试在第 76 帧后中断，不能保证持续无丢帧。
+
+Python 连续处理可复用数组，避免逐帧读取增益、温度等控制项。
+
+```python
+import numpy as np
+from lidar_system.camera import AsiCamera
+
+with AsiCamera.open() as cam:
+    roi = cam.set_roi(height=256, img_type="raw16")
+    cam.set_exposure_us(5000)
+    buf = np.empty((roi.height, roi.width), dtype=np.uint16)
+    cam.start_video()
+    for _ in range(600):
+        cam.read_video_into(buf, timeout_ms=2000)
+        # 在这里处理 buf。下一帧会覆盖它，需要保留时用 buf.copy()。
+```
+
+视频流可能包含排队的旧帧，不能仅凭取帧时刻判定云台位置。严格逐点同步仍使用静拍。
+
 
 ```bash
 cd ~/lidar
@@ -277,7 +328,7 @@ with JhFoc42V3.open() as motor_dev, AsiCamera.open(name="1600") as cam:
 **视频流的稳定条件**
 
 满幅和高 ROI 在短曝光下会中断：第 1~2 帧之后每次取帧都超时，调低带宽（40%）和打开 `HighSpeedMode` 都无效，
-把帧周期拉长才恢复。原因没有查明；高度 ≤ 512 行的 ROI 不受影响。
+把帧周期拉长才恢复。原因没有查明；高度 ≤ 512 行的 ROI 在早期测试中未复现该中断，但仍可能偶发超时。
 
 | 配置（带宽 80） | 实测结果 |
 |---|---|
@@ -367,7 +418,7 @@ ASI1600MC 100 ms 曝光时饱和像素落在 65534 / 65535，低位 4 位都有�
 cd ~/lidar && python3 -m unittest discover -s tests -v
 ```
 
-`tests/test_camera.py`（32 项）用纯内存的 `FakeAsiLib` 和 `FakeClock`，全程离线、不碰真实 USB 相机，
+`tests/test_camera.py`（39 项）用纯内存的 `FakeAsiLib` 和 `FakeClock`，全程离线、不碰真实 USB 相机，
 和 `tests/test_motor.py`（31 项，同样不碰 `/dev/ttyLIDARMOTOR`）一起约 14 秒跑完。覆盖：
 
 枚举与哨兵解析、USB 权限诊断、按索引/型号/序列号选相机与无序列号机型、打开时写默认带宽

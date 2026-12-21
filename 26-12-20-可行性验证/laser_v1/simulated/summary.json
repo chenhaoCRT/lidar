@@ -1,0 +1,14 @@
+{
+  "source": "synthetic",
+  "rows": 1148,
+  "valid_rows": 1148,
+  "points": 1336272,
+  "median_mm": 1736.1410500235256,
+  "color_range_mm": [
+    869.8838743469246,
+    2001.0782376747707
+  ],
+  "focal_px_assumed": 1164,
+  "zero_pitch_deg": -4,
+  "step_deg": 0.1
+}

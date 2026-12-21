@@ -1,0 +1,14 @@
+{
+  "source": "wall",
+  "rows": 1,
+  "valid_rows": 1,
+  "points": 1039,
+  "median_mm": 949.8994229860579,
+  "color_range_mm": [
+    916.0421770156177,
+    978.9823761997484
+  ],
+  "focal_px_assumed": 1164,
+  "zero_pitch_deg": -4,
+  "step_deg": 0.1
+}

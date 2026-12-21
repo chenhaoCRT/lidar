@@ -662,6 +662,28 @@ class CaptureAndVideoTests(unittest.TestCase):
                 cam.capture_snap(exposure_us=10_000, timeout_s=1.0)
             self.assertEqual(fake.stop_exposure_calls, 2)
 
+    def test_auto_expose_returns_last_capture_and_honors_timeout(self):
+        fake = FakeAsiLib(scene_flux=0.25)
+        with open_fake(fake) as cam:
+            exp, frame = cam.auto_expose(start_exposure_us=20_000, max_iters=1)
+            self.assertEqual(exp, 20_000)
+            self.assertEqual(exp, frame.exposure_us)
+            fake.exp_never_finish = True
+            with self.assertRaises(AsiTimeoutError):
+                cam.auto_expose(timeout_s=0.01)
+            self.assertEqual(fake.stop_exposure_calls, 1)
+
+    def test_invalid_position_preserves_roi(self):
+        with open_fake(FakeAsiLib()) as cam:
+            before = cam.get_roi()
+            with self.assertRaises(AsiConfigError):
+                cam.set_roi(32, 24, start_x=40)
+            self.assertEqual(cam.get_roi(), before)
+
+    def test_large_bayer_percentiles_include_red_columns(self):
+        frame = make_bayer_frame(size=1024)
+        self.assertEqual(frame.stats()["p95"], 48000)
+
     def test_auto_expose_converges_to_target(self):
         # scene_flux=0.25 -> 100ms 刚好到 25% 满量程；从 20ms 起步应迭代收敛到 ~100ms
         fake = FakeAsiLib(scene_flux=0.25)
@@ -670,6 +692,57 @@ class CaptureAndVideoTests(unittest.TestCase):
             exp_us, frame = cam.auto_expose(target_p50_ratio=0.25, start_exposure_us=20_000)
             self.assertAlmostEqual(exp_us, 100_000, delta=15_000)
             self.assertAlmostEqual(frame.stats()["p50_pct"], 25.0, delta=5.0)
+
+    def test_reuse_video_buffer_without_control_queries(self):
+        fake = FakeAsiLib()
+        with open_fake(fake) as cam:
+            cam.set_roi(32, 24, img_type="raw16")
+            cam.start_video()
+            buf = np.empty((24, 32), np.uint16)
+            with mock.patch.object(cam, "get_control", side_effect=AssertionError):
+                for _ in range(3):
+                    buf.fill(0)
+                    cam.read_video_into(buf, timeout_ms=500)
+                    self.assertGreater(buf.max(), 0)
+            for invalid in (buf.T, buf[:, ::-1], buf.astype(np.uint8)):
+                with self.assertRaises(AsiConfigError):
+                    cam.read_video_into(invalid)
+            buf.flags.writeable = False
+            with self.assertRaises(AsiConfigError):
+                cam.read_video_into(buf)
+            self.assertEqual(fake._video_served, 3)
+
+    def test_realtime_keys_and_cleanup(self):
+        fake = FakeAsiLib(width=640, height=480)
+        with mock.patch.dict(os.environ, DISPLAY=":0"), mock.patch.multiple(
+            cv2, namedWindow=mock.DEFAULT, resizeWindow=mock.DEFAULT,
+            imshow=mock.DEFAULT, destroyWindow=mock.DEFAULT,
+            waitKey=mock.Mock(side_effect=list(map(ord, "a+-q"))),
+            getWindowProperty=mock.Mock(return_value=1),
+        ) as gui:
+            rc, out, err = run_cli(["realtime"], fake)
+        self.assertEqual(rc, 0, err)
+        self.assertEqual(gui["imshow"].call_count, 4)
+        self.assertEqual(gui["imshow"].call_args.args[1].dtype, np.uint8)
+        gui["destroyWindow"].assert_called_once()
+        self.assertFalse(fake.video_active)
+        self.assertEqual(fake.closed_count, 1)
+
+    def test_fast_defaults_and_single_frame(self):
+        fake = FakeAsiLib(height=512)
+        rc, out, err = run_cli(["fast", "--frames", "1"], fake)
+        self.assertEqual(rc, 0, err)
+        self.assertIn("64x256 Bin1 RAW16", out)
+        self.assertIn("5.000 ms", out)
+        self.assertEqual(fake.start_y, 128)
+
+    def test_first_video_frame_timeout(self):
+        fake = FakeAsiLib()
+        fake.video_ok_frames = 0
+        rc, out, err = run_cli(["video"], fake)
+        self.assertEqual(rc, 2)
+        self.assertIn("收到 0/10", out)
+        self.assertIn("超时", err)
 
     def test_video_mode_blocks_snap_and_roi_and_auto_stops_on_close(self):
         fake = FakeAsiLib()

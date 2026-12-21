@@ -35,7 +35,6 @@ from __future__ import annotations
 import argparse
 import ctypes
 import ctypes.util
-import enum
 import math
 import os
 import sys
@@ -47,6 +46,30 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 
 import cv2
 import numpy as np
+
+from ._asi_types import (
+    AsiBayerPattern,
+    AsiImgType,
+    AsiFlipStatus,
+    AsiCameraMode,
+    AsiErrorCode,
+    AsiControlType,
+    AsiExposureStatus,
+    AsiCameraInfoStruct,
+    AsiControlCapsStruct,
+    AsiIdStruct,
+    AsiError,
+    AsiSdkNotFoundError,
+    AsiCameraNotFoundError,
+    AsiPermissionError,
+    AsiConfigError,
+    AsiExposureError,
+    AsiTimeoutError,
+    CameraInfo,
+    ControlCaps,
+    ControlState,
+    RoiFormat,
+)
 
 __version__ = "1.1.0"
 
@@ -66,151 +89,6 @@ DEFAULT_POLL_INTERVAL_S = 0.005
 DEFAULT_VIDEO_EXPOSURE_MS = 110.0
 
 
-class AsiBayerPattern(enum.IntEnum):
-    RG = 0
-    BG = 1
-    GR = 2
-    GB = 3
-
-    @property
-    def label(self) -> str:
-        return {
-            AsiBayerPattern.RG: "RGGB",
-            AsiBayerPattern.BG: "BGGR",
-            AsiBayerPattern.GR: "GRBG",
-            AsiBayerPattern.GB: "GBRG",
-        }[self]
-
-
-class AsiImgType(enum.IntEnum):
-    RAW8 = 0
-    RGB24 = 1
-    RAW16 = 2
-    Y8 = 3
-    END = -1
-
-    @property
-    def bytes_per_pixel(self) -> int:
-        if self == AsiImgType.RAW16:
-            return 2
-        if self == AsiImgType.RGB24:
-            return 3
-        if self in (AsiImgType.RAW8, AsiImgType.Y8):
-            return 1
-        raise ValueError("Unsupported image type: %r" % (self,))
-
-    @classmethod
-    def parse(cls, value: Union[str, int, "AsiImgType"]) -> "AsiImgType":
-        if isinstance(value, cls):
-            if value == cls.END:
-                raise AsiConfigError("不支持的图像格式: END")
-            return value
-        if isinstance(value, int):
-            try:
-                res = cls(value)
-            except ValueError as exc:
-                raise AsiConfigError("未知图像格式编号: %r" % (value,)) from exc
-            if res == cls.END:
-                raise AsiConfigError("不支持的图像格式: -1")
-            return res
-        key = str(value).strip().upper()
-        if key.startswith("ASI_IMG_"):
-            key = key[len("ASI_IMG_"):]
-        mapping = {
-            "RAW8": cls.RAW8,
-            "RGB24": cls.RGB24,
-            "RAW16": cls.RAW16,
-            "Y8": cls.Y8,
-        }
-        if key not in mapping:
-            raise AsiConfigError("未知图像格式 %r，可选: raw8, rgb24, raw16, y8" % (value,))
-        return mapping[key]
-
-
-class AsiFlipStatus(enum.IntEnum):
-    NONE = 0
-    HORIZ = 1
-    VERT = 2
-    BOTH = 3
-
-
-class AsiCameraMode(enum.IntEnum):
-    NORMAL = 0
-    TRIG_SOFT_EDGE = 1
-    TRIG_RISE_EDGE = 2
-    TRIG_FALL_EDGE = 3
-    TRIG_SOFT_LEVEL = 4
-    TRIG_HIGH_LEVEL = 5
-    TRIG_LOW_LEVEL = 6
-    END = -1
-
-
-class AsiErrorCode(enum.IntEnum):
-    SUCCESS = 0
-    INVALID_INDEX = 1
-    INVALID_ID = 2
-    INVALID_CONTROL_TYPE = 3
-    CAMERA_CLOSED = 4
-    CAMERA_REMOVED = 5
-    INVALID_PATH = 6
-    INVALID_FILEFORMAT = 7
-    INVALID_SIZE = 8
-    INVALID_IMGTYPE = 9
-    OUTOF_BOUNDARY = 10
-    TIMEOUT = 11
-    INVALID_SEQUENCE = 12
-    BUFFER_TOO_SMALL = 13
-    VIDEO_MODE_ACTIVE = 14
-    EXPOSURE_IN_PROGRESS = 15
-    GENERAL_ERROR = 16
-    INVALID_MODE = 17
-    GPS_NOT_SUPPORTED = 18
-    GPS_VER_ERR = 19
-    GPS_FPGA_ERR = 20
-    GPS_PARAM_OUT_OF_RANGE = 21
-    GPS_DATA_INVALID = 22
-    END = 23
-
-
-class AsiControlType(enum.IntEnum):
-    GAIN = 0
-    EXPOSURE = 1
-    GAMMA = 2
-    WB_R = 3
-    WB_B = 4
-    OFFSET = 5
-    BANDWIDTHOVERLOAD = 6
-    OVERCLOCK = 7
-    TEMPERATURE = 8
-    FLIP = 9
-    AUTO_MAX_GAIN = 10
-    AUTO_MAX_EXP = 11
-    AUTO_TARGET_BRIGHTNESS = 12
-    HARDWARE_BIN = 13
-    HIGH_SPEED_MODE = 14
-    COOLER_POWER_PERC = 15
-    TARGET_TEMP = 16
-    COOLER_ON = 17
-    MONO_BIN = 18
-    FAN_ON = 19
-    PATTERN_ADJUST = 20
-    ANTI_DEW_HEATER = 21
-    FAN_ADJUST = 22
-    PWRLED_BRIGNT = 23
-    USBHUB_RESET = 24
-    GPS_SUPPORT = 25
-    GPS_START_LINE = 26
-    GPS_END_LINE = 27
-    ROLLING_INTERVAL = 28
-
-
-class AsiExposureStatus(enum.IntEnum):
-    IDLE = 0
-    WORKING = 1
-    SUCCESS = 2
-    FAILED = 3
-
-
 # OpenCV 4.5+ Bayer 常量兼容映射（同时保留旧名回退）
 _BAYER_TO_CV2_CODE = {
     AsiBayerPattern.RG: getattr(cv2, "COLOR_BayerRGGB2BGR", cv2.COLOR_BayerBG2BGR),
@@ -218,197 +96,6 @@ _BAYER_TO_CV2_CODE = {
     AsiBayerPattern.GR: getattr(cv2, "COLOR_BayerGRBG2BGR", cv2.COLOR_BayerGB2BGR),
     AsiBayerPattern.GB: getattr(cv2, "COLOR_BayerGBRG2BGR", cv2.COLOR_BayerGR2BGR),
 }
-
-
-# --------------------------------------------------------------------------- C 结构体定义（与 ASICamera2.h V1.42 严格一致）
-
-class AsiCameraInfoStruct(ctypes.Structure):
-    _fields_ = [
-        ("Name", ctypes.c_char * 64),
-        ("CameraID", ctypes.c_int),
-        ("MaxHeight", ctypes.c_long),
-        ("MaxWidth", ctypes.c_long),
-        ("IsColorCam", ctypes.c_int),
-        ("BayerPattern", ctypes.c_int),
-        ("SupportedBins", ctypes.c_int * 16),
-        ("SupportedVideoFormat", ctypes.c_int * 8),
-        ("PixelSize", ctypes.c_double),
-        ("MechanicalShutter", ctypes.c_int),
-        ("ST4Port", ctypes.c_int),
-        ("IsCoolerCam", ctypes.c_int),
-        ("IsUSB3Host", ctypes.c_int),
-        ("IsUSB3Camera", ctypes.c_int),
-        ("ElecPerADU", ctypes.c_float),
-        ("BitDepth", ctypes.c_int),
-        ("IsTriggerCam", ctypes.c_int),
-        ("Unused", ctypes.c_char * 16),
-    ]
-
-
-class AsiControlCapsStruct(ctypes.Structure):
-    _fields_ = [
-        ("Name", ctypes.c_char * 64),
-        ("Description", ctypes.c_char * 128),
-        ("MaxValue", ctypes.c_long),
-        ("MinValue", ctypes.c_long),
-        ("DefaultValue", ctypes.c_long),
-        ("IsAutoSupported", ctypes.c_int),
-        ("IsWritable", ctypes.c_int),
-        ("ControlType", ctypes.c_int),
-        ("Unused", ctypes.c_char * 32),
-    ]
-
-
-class AsiIdStruct(ctypes.Structure):
-    _fields_ = [("id", ctypes.c_ubyte * 8)]
-
-
-# --------------------------------------------------------------------------- 异常类
-
-class AsiError(RuntimeError):
-    """ZWO ASI 相机操作错误基类。"""
-
-    def __init__(self, message: str, error_code: Optional[int] = None) -> None:
-        super().__init__(message)
-        self.error_code = error_code
-
-
-class AsiSdkNotFoundError(AsiError):
-    """未找到 libASICamera2 动态库。"""
-
-
-class AsiCameraNotFoundError(AsiError):
-    """未检测到符合条件的 ZWO ASI 相机。"""
-
-
-class AsiPermissionError(AsiError):
-    """USB 设备权限不足（通常需要安装 99-asi.rules udev 规则）。"""
-
-
-class AsiConfigError(AsiError, ValueError):
-    """相机参数或 ROI 配置非法。"""
-
-
-class AsiExposureError(AsiError):
-    """单帧曝光失败。"""
-
-
-class AsiTimeoutError(AsiError):
-    """曝光或视频取帧超时。"""
-
-
-# --------------------------------------------------------------------------- 数据类
-
-@dataclass(frozen=True)
-class CameraInfo:
-    """相机静态规格信息。"""
-
-    index: int
-    camera_id: int
-    name: str
-    max_width: int
-    max_height: int
-    is_color: bool
-    bayer_pattern: AsiBayerPattern
-    supported_bins: Tuple[int, ...]
-    supported_formats: Tuple[AsiImgType, ...]
-    pixel_size_um: float
-    mechanical_shutter: bool
-    st4_port: bool
-    is_cooler_cam: bool
-    is_usb3_host: bool
-    is_usb3_camera: bool
-    elec_per_adu: float
-    bit_depth: int
-    is_trigger_cam: bool
-
-    @classmethod
-    def from_struct(cls, s: AsiCameraInfoStruct, index: int) -> "CameraInfo":
-        bins: List[int] = []
-        for b in s.SupportedBins:
-            if b <= 0:
-                break
-            bins.append(int(b))
-        fmts: List[AsiImgType] = []
-        for f in s.SupportedVideoFormat:
-            if f == int(AsiImgType.END):
-                break
-            try:
-                fmts.append(AsiImgType(int(f)))
-            except ValueError:
-                continue
-        return cls(
-            index=index,
-            camera_id=int(s.CameraID),
-            name=s.Name.decode("utf-8", errors="replace").strip("\x00"),
-            max_width=int(s.MaxWidth),
-            max_height=int(s.MaxHeight),
-            is_color=bool(s.IsColorCam),
-            bayer_pattern=AsiBayerPattern(int(s.BayerPattern)),
-            supported_bins=tuple(bins),
-            supported_formats=tuple(fmts),
-            pixel_size_um=float(s.PixelSize),
-            mechanical_shutter=bool(s.MechanicalShutter),
-            st4_port=bool(s.ST4Port),
-            is_cooler_cam=bool(s.IsCoolerCam),
-            is_usb3_host=bool(s.IsUSB3Host),
-            is_usb3_camera=bool(s.IsUSB3Camera),
-            elec_per_adu=float(s.ElecPerADU),
-            bit_depth=int(s.BitDepth),
-            is_trigger_cam=bool(s.IsTriggerCam),
-        )
-
-
-@dataclass(frozen=True)
-class ControlCaps:
-    """单个相机控制项的能力描述。"""
-
-    control_type: int
-    name: str
-    description: str
-    min_value: int
-    max_value: int
-    default_value: int
-    is_auto_supported: bool
-    is_writable: bool
-
-    @classmethod
-    def from_struct(cls, s: AsiControlCapsStruct) -> "ControlCaps":
-        return cls(
-            control_type=int(s.ControlType),
-            name=s.Name.decode("utf-8", errors="replace").strip("\x00"),
-            description=s.Description.decode("utf-8", errors="replace").strip("\x00"),
-            min_value=int(s.MinValue),
-            max_value=int(s.MaxValue),
-            default_value=int(s.DefaultValue),
-            is_auto_supported=bool(s.IsAutoSupported),
-            is_writable=bool(s.IsWritable),
-        )
-
-
-@dataclass(frozen=True)
-class ControlState:
-    """控制项能力与当前取值。"""
-
-    caps: ControlCaps
-    value: int
-    auto: bool
-
-
-@dataclass(frozen=True)
-class RoiFormat:
-    """当前 ROI 与图像格式。"""
-
-    width: int
-    height: int
-    bin: int
-    img_type: AsiImgType
-    start_x: int = 0
-    start_y: int = 0
-
-    @property
-    def buffer_size(self) -> int:
-        return self.width * self.height * self.img_type.bytes_per_pixel
 
 
 @dataclass
@@ -436,32 +123,39 @@ class CaptureFrame:
         # ASI1600 12-bit×16，两款实机饱和像素均落在 65534/65535）
         return 65535 if self.img_type == AsiImgType.RAW16 else 255
 
+    def _percentiles(self, levels: Sequence[int]) -> np.ndarray:
+        sample = self.data
+        if sample.size > 1_000_000:
+            # 两轴均用奇数步长，覆盖 Bayer 四种位置，RGB24 保留所有通道。
+            step = math.ceil(math.sqrt(sample.size / 500_000)) | 1
+            sample = sample[::step, ::step]
+        return np.percentile(sample, levels)
+
+    def _saturated_pct(self) -> float:
+        threshold = 65532 if self.img_type == AsiImgType.RAW16 else 255
+        return 100.0 * np.count_nonzero(self.data >= threshold) / self.data.size
+
     def stats(self) -> Dict[str, Any]:
         arr = self.data
         fs = float(self.full_scale)
-        sat_thresh = 65532 if self.img_type == AsiImgType.RAW16 else 255
-        sample = arr.ravel()
-        if sample.size > 1_000_000:
-            # 均匀步进抽样计算百分位，保证 9MP 帧统计足够快
-            step = max(1, sample.size // 500_000)
-            p_sample = sample[::step]
-        else:
-            p_sample = sample
-        p01, p50, p95, p99 = np.percentile(p_sample, [1, 50, 95, 99])
+        p01, p50, p95, p99 = self._percentiles([1, 50, 95, 99])
+        # 按所有通道合并统计，避免 numpy.std 创建满幅 float64 临时数组。
+        means, deviations = cv2.meanStdDev(arr.reshape(arr.shape[0], -1))
+        mean = float(means[0, 0])
         return {
             "shape": tuple(arr.shape),
             "dtype": str(arr.dtype),
             "min": int(arr.min()),
             "max": int(arr.max()),
-            "mean": float(arr.mean()),
-            "std": float(arr.std()),
+            "mean": mean,
+            "std": float(deviations[0, 0]),
             "p01": float(p01),
             "p50": float(p50),
             "p95": float(p95),
             "p99": float(p99),
-            "mean_pct": float(arr.mean() / fs * 100.0),
+            "mean_pct": mean / fs * 100.0,
             "p50_pct": float(p50 / fs * 100.0),
-            "saturated_pct": float(np.mean(arr >= sat_thresh) * 100.0),
+            "saturated_pct": self._saturated_pct(),
         }
 
     def to_bgr16(self, *, gray_world: bool = False) -> np.ndarray:
@@ -1207,10 +901,8 @@ class AsiCamera:
                 "ROI %dx%d 超出 bin=%d 下的最大分辨率 %dx%d" % (w, h, bin, max_w, max_h)
             )
 
-        rc = int(self._sdk.lib.ASISetROIFormat(cid, w, h, int(bin), int(fmt)))
-        _check_rc(rc, "ASISetROIFormat(%dx%d bin=%d %s)" % (w, h, bin, fmt.name))
-
-        if start_x is not None or start_y is not None:
+        set_position = start_x is not None or start_y is not None
+        if set_position:
             sx = 0 if start_x is None else int(start_x)
             sy = 0 if start_y is None else int(start_y)
             if sx < 0 or sy < 0 or sx + w > max_w or sy + h > max_h:
@@ -1218,17 +910,26 @@ class AsiCamera:
                     "ROI 起点 (%d, %d) + 尺寸 (%d, %d) 超出范围 %dx%d"
                     % (sx, sy, w, h, max_w, max_h)
                 )
+
+        self._roi = None  # SDK 部分设置成功后也必须重新读取尺寸
+        rc = int(self._sdk.lib.ASISetROIFormat(cid, w, h, int(bin), int(fmt)))
+        _check_rc(rc, "ASISetROIFormat(%dx%d bin=%d %s)" % (w, h, bin, fmt.name))
+
+        if set_position:
             rc_pos = int(self._sdk.lib.ASISetStartPos(cid, sx, sy))
             _check_rc(rc_pos, "ASISetStartPos(%d, %d)" % (sx, sy))
 
         return self.get_roi()
 
+    @staticmethod
+    def _buffer_layout(roi: RoiFormat) -> Tuple[Tuple[int, ...], type]:
+        dtype = np.uint16 if roi.img_type == AsiImgType.RAW16 else np.uint8
+        shape = (roi.height, roi.width, 3) if roi.img_type == AsiImgType.RGB24 else (roi.height, roi.width)
+        return shape, dtype
+
     def _allocate_buffer(self, roi: RoiFormat) -> np.ndarray:
-        if roi.img_type == AsiImgType.RAW16:
-            return np.empty((roi.height, roi.width), dtype=np.uint16)
-        if roi.img_type == AsiImgType.RGB24:
-            return np.empty((roi.height, roi.width, 3), dtype=np.uint8)
-        return np.empty((roi.height, roi.width), dtype=np.uint8)
+        shape, dtype = self._buffer_layout(roi)
+        return np.empty(shape, dtype=dtype)
 
     def _build_frame(
         self,
@@ -1340,6 +1041,7 @@ class AsiCamera:
         max_iters: int = 6,
         tol: float = 0.25,
         gain: Optional[int] = None,
+        timeout_s: Optional[float] = None,
     ) -> Tuple[int, CaptureFrame]:
         """软件迭代自动曝光，返回 (最终曝光us, 最终帧)。
 
@@ -1360,17 +1062,14 @@ class AsiCamera:
         exp_us = max(lo, min(hi, int(start_exposure_us)))
         frame: Optional[CaptureFrame] = None
         for _ in range(max(1, int(max_iters))):
-            frame = self.capture_snap(exposure_us=exp_us)
-            st = frame.stats()
+            frame = self.capture_snap(exposure_us=exp_us, timeout_s=timeout_s)
+            p50, p95 = frame._percentiles([50, 95])
+            sat = frame._saturated_pct()
             fs = float(frame.full_scale)
             target_val = fs * target_p50_ratio
-            p50 = st["p50"]
-            p95 = st["p95"]
-            sat = st["saturated_pct"]
-
             # 既满足中位数容差，又不严重饱和 -> 收敛
             if sat <= max_saturated_pct and abs(p50 - target_val) <= target_val * tol:
-                return exp_us, frame
+                break
 
             if sat > max_saturated_pct and p50 > target_val * 0.6:
                 scale = 0.35 if sat > 20.0 else 0.5
@@ -1387,11 +1086,11 @@ class AsiCamera:
             next_exp = int(round(exp_us * scale))
             next_exp = max(lo, min(hi, next_exp))
             if next_exp == exp_us:
-                return exp_us, frame
+                break
             exp_us = next_exp
 
         assert frame is not None
-        return exp_us, frame
+        return frame.exposure_us, frame
 
     # ------------------------------------------------------------------ 视频流（Video）
 
@@ -1413,15 +1112,22 @@ class AsiCamera:
         finally:
             self._video_active = False
 
-    def get_video_frame(self, *, timeout_ms: Optional[int] = None) -> CaptureFrame:
+    @staticmethod
+    def _video_timeout_ms(exposure_us: int) -> int:
+        return max(1000, round(exposure_us / 500 + 500))
+
+    def read_video_into(self, buf: np.ndarray, *, timeout_ms: Optional[int] = None) -> float:
+        """直接写入可复用数组，返回取帧秒数。固定 timeout_ms 可省去逐帧查询曝光。"""
         cid = self._require_open()
         if not self._video_active:
             raise AsiConfigError("视频采集未启动，请先调用 start_video()。")
         roi = self._roi if self._roi is not None else self.get_roi()
-        buf = self._allocate_buffer(roi)
+        shape, dtype = self._buffer_layout(roi)
+        if (buf.shape != shape or buf.dtype != dtype or not buf.flags.c_contiguous
+                or not buf.flags.writeable or buf.nbytes != roi.buffer_size):
+            raise AsiConfigError("视频缓冲区必须可写、C 连续，且尺寸与类型匹配当前 ROI")
         if timeout_ms is None:
-            exp_ms = self.get_exposure_us() / 1000.0
-            wait_ms = max(1000, int(round(exp_ms * 2.0 + 500.0)))
+            wait_ms = self._video_timeout_ms(self.get_exposure_us())
         else:
             wait_ms = int(timeout_ms)
         t0 = self._clock()
@@ -1434,7 +1140,12 @@ class AsiCamera:
             )
         )
         _check_rc(rc, "ASIGetVideoData(wait_ms=%d)" % wait_ms)
-        elapsed_s = self._clock() - t0
+        return self._clock() - t0
+
+    def get_video_frame(self, *, timeout_ms: Optional[int] = None) -> CaptureFrame:
+        roi = self._roi if self._roi is not None else self.get_roi()
+        buf = self._allocate_buffer(roi)
+        elapsed_s = self.read_video_into(buf, timeout_ms=timeout_ms)
         return self._build_frame(buf, roi, elapsed_s=elapsed_s, mode="video")
 
     def get_dropped_frames(self) -> int:
@@ -1552,8 +1263,6 @@ def _apply_common_capture_settings(cam: AsiCamera, args: argparse.Namespace) -> 
         start_x=args.start_x,
         start_y=args.start_y,
     )
-    if args.bandwidth is not None and cam.has_control(AsiControlType.BANDWIDTHOVERLOAD):
-        cam.set_bandwidth(args.bandwidth, auto=False)
     if args.gain is not None:
         cam.set_gain(args.gain, auto=False)
     if args.offset is not None and cam.has_control(AsiControlType.OFFSET):
@@ -1588,6 +1297,7 @@ def cmd_snap(args: argparse.Namespace) -> int:
 
         if args.auto_exp:
             exp_us, frame = cam.auto_expose(
+                timeout_s=args.timeout,
                 target_p50_ratio=args.auto_target,
                 start_exposure_us=_exposure_us_from_args(args),
                 max_exposure_us=int(round(args.auto_max_ms * 1000.0)),
@@ -1640,7 +1350,7 @@ def cmd_snap(args: argparse.Namespace) -> int:
 _VIDEO_TIMEOUT_HINT = (
     "视频流中途超时。参考本机 ASI1600MC 实测：满幅和高 ROI（高度上千行）在帧周期短于约\n"
     "       100~150 ms 时，视频流在第 1~2 帧后中断，调低 --bandwidth 无效；RAW8 满幅曝光 >= 110 ms、\n"
-    "       RAW16 满幅曝光 >= 150 ms 才稳定。高度 <= 512 行的 ROI（如 4656x512）不受此限。\n"
+    "       RAW16 满幅曝光 >= 150 ms 才稳定。小 ROI 也可能超时，请检查 USB 连接和主机负载。\n"
     "       短曝光取单帧请改用 snap。"
 )
 
@@ -1670,13 +1380,17 @@ def cmd_video(args: argparse.Namespace) -> int:
     dropped = 0
     with _open_camera(args) as cam:
         roi = _apply_common_capture_settings(cam, args)
-        cam.set_exposure_us(exp_us, auto=False)
-
+        exp_us = cam.set_exposure_us(exp_us, auto=False)
+        wait_ms = args.timeout_ms
+        if wait_ms is None:
+            wait_ms = cam._video_timeout_ms(exp_us)
+        # 交替写入，超时或部分写入时保留上一张完整图像。
+        buffers = [cam._allocate_buffer(roi) for _ in range(min(2, frames_count))]
         t_start = time.monotonic()
         try:
             cam.start_video()
             for _ in range(frames_count):
-                last_frame = cam.get_video_frame(timeout_ms=args.timeout_ms)
+                elapsed = cam.read_video_into(buffers[got % 2], timeout_ms=wait_ms)
                 got += 1
                 stamps.append(time.monotonic())
         except AsiTimeoutError as exc:
@@ -1688,6 +1402,9 @@ def cmd_video(args: argparse.Namespace) -> int:
                 dropped = 0
             cam.stop_video()
 
+        if got:
+            last_frame = cam._build_frame(buffers[(got - 1) % 2], roi, elapsed_s=elapsed, mode="video")
+        gain = last_frame.gain if last_frame else cam.get_gain()
         if last_frame is not None and args.output:
             saved = save_frame(
                 last_frame, args.output, demosaic=args.demosaic,
@@ -1697,7 +1414,7 @@ def cmd_video(args: argparse.Namespace) -> int:
     print("相机     : %s" % cam.info.name)
     print("视频流   : %dx%d Bin%d %s | 曝光 %.3f ms | Gain=%d | 带宽上限=%d%%" % (
         roi.width, roi.height, roi.bin, roi.img_type.name, exp_us / 1000.0,
-        last_frame.gain if last_frame else cam.get_gain(), args.bandwidth or 0))
+        gain, args.bandwidth or 0))
     if stamps:
         fps = steady_fps(stamps)
         print("测速结果 : 收到 %d/%d 帧 | 首帧延迟 %.0f ms | 稳定帧率 %s FPS | 丢帧=%d" % (
@@ -1716,6 +1433,73 @@ def cmd_video(args: argparse.Namespace) -> int:
         print("错误: 第 %d 帧之后 %s" % (got, stream_error), file=sys.stderr)
         print("提示: " + _VIDEO_TIMEOUT_HINT, file=sys.stderr)
         return 2
+    return 0
+
+
+def cmd_realtime(args: argparse.Namespace) -> int:
+    """本地实时预览。只处理显示图，不保存或修改原始数据。"""
+    if not os.environ.get("DISPLAY"):
+        raise AsiConfigError("未设置 DISPLAY，本机显示屏可用 DISPLAY=:0 启动。")
+    title = "ASI Live"
+    with _open_camera(args) as cam:
+        roi = _apply_common_capture_settings(cam, args)
+        exposure = cam.set_exposure_us(_exposure_us_from_args(args))
+        caps = cam.control_caps[AsiControlType.EXPOSURE]
+        buf = cam._allocate_buffer(roi)
+        scale = min(1280 / roi.width, 880 / roi.height, 1.0)
+        size = (max(1, round(roi.width * scale)), max(1, round(roi.height * scale)))
+        stretch = args.stretch
+        cv2.namedWindow(title, cv2.WINDOW_NORMAL | cv2.WINDOW_GUI_NORMAL)
+        try:
+            cv2.resizeWindow(title, *size)
+            cam.start_video()
+            stamps = []
+            failures = 0
+            while True:
+                try:
+                    cam.read_video_into(buf, timeout_ms=max(2000, cam._video_timeout_ms(exposure)))
+                except AsiTimeoutError:
+                    failures += 1
+                    if failures > 2:
+                        raise
+                    print("预览超时，重新启动视频流", file=sys.stderr)
+                    cam.stop_video()
+                    cam.start_video()
+                    stamps.clear()
+                    continue
+                failures = 0
+                img = buf
+                if roi.img_type in (AsiImgType.RAW8, AsiImgType.RAW16) and cam.info.is_color:
+                    img = demosaic_bayer(buf, cam.info.bayer_pattern)
+                img = cv2.resize(img, size, interpolation=cv2.INTER_LINEAR)
+                if img.ndim == 2:
+                    img = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
+                if args.gray_world:
+                    img = gray_world_white_balance(img)
+                if stretch:
+                    lo, hi = np.percentile(img[::7, ::7], [0.5, 99.8])
+                    if hi > lo:
+                        factor = 255.0 / (hi - lo)
+                        img = cv2.addWeighted(img, factor, img, 0, -lo * factor, dtype=cv2.CV_8U)
+                if img.dtype == np.uint16:
+                    img = cv2.convertScaleAbs(img, alpha=1 / 257)
+                stamps.append(time.monotonic())
+                stamps = stamps[-15:]
+                fps = (len(stamps) - 1) / max(1e-6, stamps[-1] - stamps[0])
+                label = f"{fps:.1f} FPS   {exposure/1000:g} ms   +/- Exp   A Stretch {'ON' if stretch else 'OFF'}   Q Exit"
+                cv2.rectangle(img, (0, 0), (540, 30), (18, 22, 26), -1)
+                cv2.putText(img, label, (9, 21), cv2.FONT_HERSHEY_SIMPLEX, 0.52, (235, 245, 245), 1, cv2.LINE_AA)
+                cv2.imshow(title, img)
+                key = cv2.waitKey(1) & 255
+                if key in (27, ord("q"), ord("Q")) or cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) < 1:
+                    break
+                if key in (ord("a"), ord("A")):
+                    stretch = not stretch
+                elif key in (ord("+"), ord("="), ord("-")):
+                    value = round(exposure * (0.8 if key == ord("-") else 1.25))
+                    exposure = cam.set_exposure_us(max(caps.min_value, min(caps.max_value, value)))
+        finally:
+            cv2.destroyWindow(title)
     return 0
 
 
@@ -1743,7 +1527,7 @@ def build_parser() -> argparse.ArgumentParser:
         parser.add_argument("--width", type=int, default=None, metavar="PX",
                             help="ROI 宽度（需为 8 的倍数，默认满幅）")
         parser.add_argument("--height", type=int, default=None, metavar="PX",
-                            help="ROI 高度（需为 2 的倍数，默认满幅）")
+                            help="ROI 高度（需为 2 的倍数，fast 默认 256，其余满幅）")
         parser.add_argument("--start-x", type=int, default=None, metavar="PX",
                             help="ROI 起始 X（默认居中）")
         parser.add_argument("--start-y", type=int, default=None, metavar="PX",
@@ -1771,8 +1555,6 @@ def build_parser() -> argparse.ArgumentParser:
 
     snap_opts = argparse.ArgumentParser(add_help=False)
     add_capture_options(snap_opts, exposure_ms=50.0, fmt="raw16")
-    video_opts = argparse.ArgumentParser(add_help=False)
-    add_capture_options(video_opts, exposure_ms=DEFAULT_VIDEO_EXPOSURE_MS, fmt="raw8")
 
     p = argparse.ArgumentParser(
         prog="python3 -m lidar_system.camera",
@@ -1799,17 +1581,24 @@ def build_parser() -> argparse.ArgumentParser:
     sp_snap.add_argument("--timeout", type=float, default=None, metavar="SEC",
                          help="单帧曝光超时时间，秒（默认自动按曝光计算）")
 
-    sp_vid = sub.add_parser(
-        "video", parents=[common, video_opts], help="连续视频流测速并可选保存末帧",
-        description="连续视频流测速。默认 raw8、%g ms：满幅 / 高 ROI 的视频流需要足够长的帧周期"
-                    "才稳定，高度 <= 512 行的 ROI 不受此限（见 docs/camera_zwo_asi.md）。" % DEFAULT_VIDEO_EXPOSURE_MS,
-    )
-    sp_vid.add_argument("--frames", type=int, default=10, metavar="N",
-                        help="连续采集帧数（默认 10）")
-    sp_vid.add_argument("--timeout-ms", type=int, default=None, metavar="MS",
-                        help="单帧超时时间，毫秒（默认 2*exp+500ms）")
-    sp_vid.add_argument("-o", "--output", default=None, metavar="PATH",
-                        help="可选：将最后一帧保存到文件")
+    live = sub.add_parser("realtime", parents=[common], help="实时预览，Q 退出，A 切换拉伸，+/- 调曝光")
+    add_capture_options(live, exposure_ms=150.0, fmt="raw16")
+    live.add_argument("--no-stretch", dest="stretch", action="store_false", help="关闭默认亮度拉伸")
+    live.set_defaults(stretch=True)
+
+    for name, desc, exposure, fmt, height in (
+        ("video", "连续视频测速，满幅短曝光可能中断", DEFAULT_VIDEO_EXPOSURE_MS, "raw8", None),
+        ("fast", "高速条带采集，默认中央 256 行 RAW16，曝光 5 ms", 5.0, "raw16", 256),
+    ):
+        sp_vid = sub.add_parser(name, parents=[common], help=desc, description=desc)
+        add_capture_options(sp_vid, exposure_ms=exposure, fmt=fmt)
+        sp_vid.set_defaults(height=height)
+        sp_vid.add_argument("--frames", type=int, default=10, metavar="N",
+                            help="连续采集帧数（默认 10）")
+        sp_vid.add_argument("--timeout-ms", type=int, default=2000 if name == "fast" else None, metavar="MS",
+                            help="单帧超时时间，毫秒（fast 默认 2000 ms，video 默认 max(1000, 2*exp+500) ms）")
+        sp_vid.add_argument("-o", "--output", default=None, metavar="PATH",
+                            help="可选：将最后一帧保存到文件")
     return p
 
 
@@ -1818,6 +1607,8 @@ _DISPATCH = {
     "info": cmd_info,
     "snap": cmd_snap,
     "video": cmd_video,
+    "fast": cmd_video,
+    "realtime": cmd_realtime,
 }
 
 

@@ -1,6 +1,10 @@
 from pathlib import Path
 import time, math, serial, fcntl, struct, sys
-from imu_reference import checked_imu, legacy, hardware
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from imu.imu_reference import checked_imu, legacy, hardware
 from jh_foc42v3_driver.jh_foc42v3 import JhFoc42V3,MODE_POS,MODE_IDLE
 
 PERIOD=.1
@@ -19,7 +23,7 @@ def ready():
 def run():
  ready()
  p0=sample()
- check((-55<p0<-8 or 16<p0<18.5) and abs(sample()-p0)<.15,'start')
+ check(-55<p0<-8 and abs(sample()-p0)<.15,'start')
  ready()
  print('initial',p0,flush=True)
  if sys.argv[1:]!=['--one-cycle']: return
@@ -49,8 +53,8 @@ def run():
     time.sleep(.065)
     try:
      q=sample(False)
-    except (Backlog,GravityMismatch) as reason:
-     print('holding',str(reason),flush=True)
+    except GravityMismatch:
+     print('holding for stationary gravity checks',flush=True)
      time.sleep(.2)
      q=sample()
      check(abs(sample()-q)<.12,'unstable gravity')
@@ -76,11 +80,10 @@ def run():
  print('end',m.status(),sample())
 def check(ok,msg):
  if not ok: raise RuntimeError(msg)
-class Backlog(RuntimeError): pass
 class GravityMismatch(RuntimeError): pass
 def sample(clear=True):
  if clear: s.reset_input_buffer()
- elif s.in_waiting>66: raise Backlog('queued IMU')
+ elif s.in_waiting>88: raise RuntimeError('stale IMU')
  start=time.monotonic()
  acc=None
  while time.monotonic()-start<0.2:

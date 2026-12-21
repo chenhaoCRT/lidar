@@ -1,6 +1,10 @@
 from pathlib import Path
 import time, math, serial, fcntl, struct, sys
-from imu_reference import checked_imu, legacy, hardware
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from imu.imu_reference import checked_imu, legacy, hardware
 from jh_foc42v3_driver.jh_foc42v3 import JhFoc42V3,MODE_POS,MODE_IDLE
 
 PERIOD=.1

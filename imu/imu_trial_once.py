@@ -1,5 +1,10 @@
 import time,serial,math,struct,sys,fcntl
-from imu_reference import checked_imu, legacy, hardware
+from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from imu.imu_reference import checked_imu, legacy, hardware
 from jh_foc42v3_driver.jh_foc42v3 import JhFoc42V3,MODE_POS,MODE_IDLE
 def check(ok,msg):
  if not ok: raise RuntimeError(msg)

@@ -64,7 +64,7 @@ python "26-12-20-可行性验证/离线复现.py"
 | 环节 | 从这里开始 |
 |---|---|
 | 相机采集与云台定位 | [相机接口](lidar_system/camera.py) · [电机控制](lidar_system/motor.py) · [底层驱动](jh_foc42v3_driver/README.md) |
-| IMU 参考与补偿 | [硬件参考检查和旧限位转换](imu_reference.py) · [静态俯仰补偿](imu_static_pitch.py) |
+| IMU 归零与补偿 | [归零与限位说明](imu/) · [硬件参考检查和旧限位转换](imu/imu_reference.py) · [静态俯仰补偿](imu/imu_static_pitch.py) |
 | 双帧采集与提线 | [实机采集脚本](laser_v1/) · [候选峰提取](26-12-20-可行性验证/scan05_v2/extract_v2.py) · [选峰](26-12-20-可行性验证/scan05_v2/select_peaks.py) |
 | 三维重建与投影 | [三角测距与坐标变换](26-12-20-可行性验证/cloud30_167/reconstruct.py) · [等比例投影](26-12-20-可行性验证/cloud30_167/metric.py) |
 | 测试与记录 | [模块测试](tests/) · [板端文档与日志](docs/) · [实验归档](26-12-20-可行性验证/) |
@@ -80,7 +80,7 @@ python "26-12-20-可行性验证/离线复现.py"
 
 - **设备**　Orange Pi AI Pro、ZWO ASI1600MC、18 mm 镜头、线激光器、IMU 和俯仰云台。建模时使用约 110 mm 的激光基线和 36 mm 的光心前偏量。
 - **相机**　参阅 [相机配置](docs/camera_zwo_asi.md)。SDK 压缩包通过 Git LFS 管理。需要 SDK 时安装 Git LFS，在仓库根目录执行 `git lfs pull --include="ASI_Camera_SDK.zip"`。
-- **零点与限位**　[历史联动记录](docs/imu_motor_limits.md) 使用硬件归零前的角度。当前 [参考检查](imu_reference.py) 要求双轴寄存器值为 `(-18, -496)`。更换模块、改变安装或重新归零后，应先复核坐标映射和行程。
+- **零点与限位**　[历史联动记录](docs/imu_motor_limits.md) 使用硬件归零前的角度。当前 [参考检查](imu/imu_reference.py) 要求双轴寄存器值为 `(-18, -496)`。更换模块、改变安装或重新归零后，应先复核坐标映射和行程。
 - **异常停机**　归档保留了 `laser_v1/STOP` 标记。若遇到参考不符、加速度尖峰或电机多走一步，先保持停机，检查安装、串口、编码器位置和 [分段记录](26-12-20-可行性验证/26-12-21-IMU标定/README.md)。仅删除标记无法解决故障。
 - **新增数据**　历史采集已入库，新增文件仍受 [.gitignore](.gitignore) 约束。归档前请核对实际纳入的批次和索引。
 

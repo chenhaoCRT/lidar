@@ -1,0 +1,24 @@
+preflight {'mode': 0, 'position': 0.0, 'speed': 0.0, 'angle': -114.939, 'torque': 0.0, 'temperature': 39.415, 'voltage': 11.757, 'encoder': 11153}
+preflight {'mode': 0, 'position': 0.0, 'speed': 0.0, 'angle': -114.939, 'torque': 0.0, 'temperature': 38.478, 'voltage': 11.737, 'encoder': 11153}
+initial -21.5277099609375
+0.903 10 -20.665283203125 -0.138
+1.904 20 -19.70947265625 -0.182
+2.904 30 -18.7811279296875 -0.253
+3.905 40 -17.8253173828125 -0.298
+4.906 50 -16.8914794921875 -0.364
+5.906 60 -15.8642578125 -0.337
+6.907 70 -14.8809814453125 -0.353
+7.908 80 -13.9141845703125 -0.386
+8.909 90 -12.908935546875 -0.381
+9.909 100 -11.9586181640625 -0.431
+10.91 110 -11.00830078125 -0.481
+Traceback (most recent call last):
+  File "/home/HwHiAiUser/lidar/imu_feedback_once.py", line 87, in <module>
+    run()
+  File "/home/HwHiAiUser/lidar/imu_feedback_once.py", line 43, in run
+    q=sample(False)
+  File "/home/HwHiAiUser/lidar/imu_feedback_once.py", line 80, in sample
+    check(abs(math.sqrt(ax*ax+ay*ay+az*az)-1)<0.09 and abs(ay)<0.09 and abs(g-p)<3 and abs(x*180)<6,('gravity',acc,p,g))
+  File "/home/HwHiAiUser/lidar/imu_feedback_once.py", line 64, in check
+    if not ok: raise RuntimeError(msg)
+RuntimeError: ('gravity', (0.07666015625, -0.015625, 1.0185546875), -10.755615234375, -4.304175282083853)

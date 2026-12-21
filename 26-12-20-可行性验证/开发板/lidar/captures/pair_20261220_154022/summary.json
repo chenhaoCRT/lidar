@@ -1,0 +1,14 @@
+{
+  "source": "hardware",
+  "rows": 164,
+  "valid_rows": 164,
+  "points": 190832,
+  "median_mm": 1705.7655381982959,
+  "color_range_mm": [
+    879.7069807280711,
+    12089.070794243178
+  ],
+  "focal_px_assumed": 1164,
+  "zero_pitch_deg": -4,
+  "step_deg": 0.1
+}

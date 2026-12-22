@@ -1,0 +1,10 @@
+[Unit]
+After=network-online.target scan-web.service
+Wants=network-online.target
+[Service]
+User=HwHiAiUser
+ExecStart=/usr/bin/ssh -NT -o ExitOnForwardFailure=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/opt/scan-console/known_hosts -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o IdentitiesOnly=yes -i /home/HwHiAiUser/.ssh/scan_link -R 127.0.0.1:18763:127.0.0.1:18762 scanlink@47.110.35.117
+Restart=always
+RestartSec=8
+[Install]
+WantedBy=multi-user.target

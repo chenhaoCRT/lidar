@@ -1,0 +1,9 @@
+[Unit]
+After=scan-web.service
+BindsTo=scan-web.service
+[Service]
+WorkingDirectory=/home/HwHiAiUser/lidar
+ExecStart=/usr/bin/python3 -I -Bu /opt/scan-console/watch.py
+ExecStopPost=/bin/sh -c 'echo 1 > /sys/class/gpio/gpio84/value'
+RuntimeMaxSec=4350
+TimeoutStopSec=4

@@ -1,1 +1,6 @@
+.gitattributes text eol=lf
 ASI_Camera_SDK.zip filter=lfs diff=lfs merge=lfs -text
+*.sh text eol=lf
+*.service text eol=lf
+frontend/* text eol=lf
+console/index.html text eol=lf

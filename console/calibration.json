@@ -1,0 +1,43 @@
+{
+  "distance_cm": 95,
+  "source": "ASI Live preview, stretched RAW8, 105 ms",
+  "preview_wh": [
+    1164,
+    880
+  ],
+  "center_xy": [
+    581.5,
+    439.5
+  ],
+  "laser_y_at_center_px": 761.6820648525861,
+  "slope_y_per_x": 0.012298960052286608,
+  "dy_down_px": 322.1820648525861,
+  "full_frame_equivalent_dy_px": 1288.7282594103444,
+  "full_frame_wh": [
+    4656,
+    3520
+  ],
+  "method": "95 cm aperture change, median of 5 preview fits. R>170 weighted centers, reject residual >2px",
+  "fits": [
+    [
+      0.012309912651690237,
+      761.6818551251004
+    ],
+    [
+      0.012298960052286608,
+      761.7003633229803
+    ],
+    [
+      0.012271661579034318,
+      761.6902331143301
+    ],
+    [
+      0.012318682467295733,
+      761.6820648525861
+    ],
+    [
+      0.01224228169778779,
+      761.6798390408189
+    ]
+  ]
+}

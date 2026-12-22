@@ -1,0 +1,10 @@
+[Unit]
+After=local-fs.target
+[Service]
+WorkingDirectory=/home/HwHiAiUser/lidar
+User=HwHiAiUser
+ExecStart=/usr/local/miniconda3/bin/python3 -Bu console/web.py
+Restart=always
+RestartSec=3
+[Install]
+WantedBy=multi-user.target

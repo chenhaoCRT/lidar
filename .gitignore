@@ -1,6 +1,21 @@
 # Python 字节码
 __pycache__/
 *.pyc
+**/PLYViewer/build/
+**/authorized_keys
+**/known_hosts
+*.log
+console/*.jpg
+console/*.tmp
+console/preview.json
+console/job.json
+console/lease
+console/current
+console/pause
+laser_v1/STOP.*
+laser_v1/.manual_scan.lock
+experiments/*/output/
+deploy/scan/private/
 
 # 实拍样张与扫描数据（体积大，不入库）
 captures/

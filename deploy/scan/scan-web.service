@@ -1,6 +1,11 @@
 [Unit]
 After=local-fs.target
 [Service]
+# After a boot the laser relay pin is not exported. Make it an output driven high (relay released,
+# laser off) before the console starts. "+" runs this as root whatever User= says; "-" lets the
+# console start even if the pin cannot be set, the page then reports GPIO84 未初始化.
+# "high" sets direction and level in one step, so the relay-off level is never driven in between.
+ExecStartPre=-+/bin/sh -c '[ -d /sys/class/gpio/gpio84 ] || echo 84 > /sys/class/gpio/export; echo high > /sys/class/gpio/gpio84/direction'
 WorkingDirectory=/home/HwHiAiUser/lidar
 User=HwHiAiUser
 ExecStart=/usr/local/miniconda3/bin/python3 -Bu console/web.py

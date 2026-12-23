@@ -4,5 +4,6 @@ def validate(o):
         v=o.get(k)
         if type(v) not in (int,float) or not lo<=v<=hi: raise ValueError(k)
         if k in ('exposure','gain','delay','threshold') and int(v)!=v: raise ValueError(k)
-    if o['upper']-o['lower']<1 or o.get('step') not in (.1,.2,.5): raise ValueError('范围/步长')
+    step=o.get('step')
+    if o['upper']-o['lower']<1 or type(step) not in (int,float) or not .05<=step<=1: raise ValueError('范围/步长')
     return o

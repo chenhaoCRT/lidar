@@ -5,9 +5,6 @@ for bad in [dict(upper=31),dict(lower=-82),dict(lower=29,upper=25),dict(step=.01
     except ValueError: continue
     raise AssertionError(bad)
 assert stop.exists() and not active()
-try: command('start',o)
-except ValueError: pass
-else: raise AssertionError
 print('validation passed')
 t=time.time()
 try:

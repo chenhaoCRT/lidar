@@ -1,21 +1,36 @@
 # Python 字节码
 __pycache__/
 *.pyc
+
+# PLY 查看器的构建产物
 **/PLYViewer/build/
+
+# 密钥与主机记录禁止提交
 **/authorized_keys
 **/known_hosts
+deploy/scan/private/
+
+# 运行日志
 *.log
+
+# 控制台运行时状态：相机画面、任务、遥测和进度文件，由服务运行时生成
 console/*.jpg
 console/*.tmp
 console/preview.json
 console/job.json
+console/instruments.json
+console/stage.json
+console/compute-progress.json
 console/lease
 console/current
 console/pause
+
+# 停止标记：任务运行时在 STOP 与 STOP.web.* 之间改名；STOP 本身入库
 laser_v1/STOP.*
 laser_v1/.manual_scan.lock
+
+# 实验输出
 experiments/*/output/
-deploy/scan/private/
 
 # 实拍样张与扫描数据（体积大，不入库）
 captures/

@@ -15,7 +15,7 @@ def advance(m, sample, p, step, d, stopped, sleep, trace):
         q = sample()
         pos = m.get_position()
         trace('position', pos, q)
-        require(-81.4 < q <= 30 and abs(q-p) < step+.23, ('pitch',p,q))
+        require(-81.4 < q <= 30 and abs(q-p) < 2*step+.18, ('pitch',p,q))
         return q, (pos-origin)*d
 
     origin = m.get_position()
@@ -24,10 +24,11 @@ def advance(m, sample, p, step, d, stopped, sleep, trace):
     if abs(travel-expected) > .75:
         sleep(.2)
         q, confirmed = read()
-        if step == .1 and abs(travel-10) <= .75 and abs(confirmed-10) <= .75:
-            require(.055 < (q-p)*d < .31, 'inconsistent IMU')
+        if step in (.1,.2,.5) and abs(travel-2*expected) <= .75 and abs(confirmed-2*expected) <= .75:
+            require(max(.055,2*step-.18) < (q-p)*d < 2*step+.12, 'inconsistent IMU')
             trace('correct',travel,confirmed,q)
             q, confirmed = move(-step*d,q)
+            if abs(confirmed-expected)<=.75: trace('corrected',confirmed,q)
         require(abs(confirmed-expected) <= .75, ('travel',confirmed))
     require(abs((q-p)*d-step)<.16, 'IMU mismatch')
     return q

@@ -1,14 +1,30 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>线激光 · 扫描控制台</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0c1015;color:#e6edf4;font:14px system-ui,"Microsoft Yahei",sans-serif}main,header{max-width:1320px;margin:auto;padding:22px 4%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #283039}b{font-size:18px}i{color:#54e3c0;font-style:normal}small,label,p,summary{color:#a1afbd;line-height:1.7}main{display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:18px}section{background:#151b23;border:1px solid #2a333e;border-radius:16px;padding:18px;margin-bottom:16px}h2{font-size:16px;margin:0}button,input,select,a{font:inherit;color:inherit;background:#212b36;border:1px solid #354253;padding:10px 12px;border-radius:8px;min-width:0}button,summary,a{cursor:pointer}button:hover,a:hover{border-color:#64dfc8}button:disabled{opacity:.4;cursor:default}a{text-decoration:none;display:inline-block;margin:4px}input:not([type=checkbox]),select{display:block;width:100%;margin-top:5px;color:white}input[type=checkbox]{accent-color:#54e3c0}#start{background:#54e3c0;color:#072e26;font-weight:bold;flex:1}#stop{background:#56232e;color:#ffb5bb;border-color:#994250;flex:1;font-weight:bold}#view{position:relative;aspect-ratio:1.32;background:#080b10;display:grid;place-items:center;margin:16px 0;border-radius:10px;overflow:hidden}#cam{position:absolute;width:100%;height:100%;object-fit:contain}#tag{position:absolute;left:12px;top:12px;background:#101820df;padding:6px 10px;border-radius:6px;font-size:12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}strong{font:500 22px monospace;display:block;margin-top:4px}#result{width:100%;margin-top:12px}#note{color:#f5c780;overflow-wrap:anywhere}summary{padding:8px 0;border-top:1px solid #303844}#history{margin:14px 0}#buttons{position:sticky;bottom:0;background:#151b23;padding:12px 0;z-index:2}#stop{min-height:46px}#hint{color:#64dfc8}#net{font-size:13px}#output{margin-top:12px}
+*{box-sizing:border-box}body{margin:0;background:#0c1015;color:#e6edf4;font:14px system-ui,"Microsoft Yahei",sans-serif}main,header{max-width:1320px;margin:auto;padding:22px 4%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #283039}b{font-size:18px}i{color:#54e3c0;font-style:normal}small,label,p,summary{color:#a1afbd;line-height:1.7}main{display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:18px}section{background:#151b23;border:1px solid #2a333e;border-radius:16px;padding:18px;margin-bottom:16px}h2{font-size:16px;margin:0}button,input,select,a{font:inherit;color:inherit;background:#212b36;border:1px solid #354253;padding:10px 12px;border-radius:8px;min-width:0}button,summary,a{cursor:pointer}button:hover,a:hover{border-color:#64dfc8}button:disabled{opacity:.4;cursor:default}a{text-decoration:none;display:inline-block;margin:4px}input:not([type=checkbox]),select{display:block;width:100%;margin-top:5px;color:white}input[type=checkbox]{accent-color:#54e3c0}#start{background:#54e3c0;color:#072e26;font-weight:bold;flex:1}#stop{background:#56232e;color:#ffb5bb;border-color:#994250;flex:1;font-weight:bold}#view{position:relative;aspect-ratio:1.32;background:#080b10;display:grid;place-items:center;margin:16px 0;border-radius:10px;overflow:hidden}#cam,#diff{position:absolute;width:100%;height:100%;object-fit:contain}#picture{width:auto;margin:0}#tag{position:absolute;left:12px;top:12px;background:#101820df;padding:6px 10px;border-radius:6px;font-size:12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}strong{font:500 22px monospace;display:block;margin-top:4px}#result{width:100%;margin-top:12px}#note{color:#f5c780;overflow-wrap:anywhere}summary{padding:8px 0;border-top:1px solid #303844}#history{margin:14px 0}#buttons{position:sticky;bottom:0;background:#151b23;padding:12px 0;z-index:2}#stop{min-height:46px}#hint{color:#64dfc8}#net{font-size:13px}#output{margin-top:12px}
 @media(max-width:850px){main{display:flex;flex-direction:column;gap:0}aside{display:contents}#historyPanel{order:3}article{display:contents}#buttons{position:fixed;left:0;right:0;padding:10px 5%}body{padding-bottom:72px}header{padding:15px}section{padding:14px}strong{font-size:18px}}
 #cloudCanvas{display:block;width:100%;height:clamp(290px,48vh,620px);background:#080d14;touch-action:none;cursor:grab;border-radius:10px;margin:10px 0}#cloudCanvas:active{cursor:grabbing}#cloudPanel select{width:auto;margin:0}#cloudPanel input[type=range]{width:82px;padding:0}#cloudButtons{margin:14px 0}#cloudButtons button{color:#54e3c0}#cloudPanel{padding:12px;background:#0e141c;border-radius:10px}article{min-width:0}#cloudPanel .row{justify-content:flex-start}
-@media(max-width:850px){#cloudCanvas{height:min(47vh,420px);scroll-margin-bottom:95px}#cloudPanel{scroll-margin-bottom:95px}#cloudPanel button{padding:9px}#cloudButtons button{padding:10px 8px}}
+@media(max-width:850px){#cloudCanvas{height:min(47vh,420px);scroll-margin-bottom:95px}#cloudPanel{scroll-margin-bottom:95px}#cloudPanel button{padding:9px}#cloudButtons button{padding:10px 8px}.jogs label{flex:1 1 100%}}
+#instruments{margin-top:14px;border-top:1px solid #354253;padding-top:16px}.tele{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}.tele div{background:#0c121b;border-radius:9px;padding:10px;overflow-wrap:anywhere}.tele strong{font-size:clamp(14px,1.6vw,20px);color:#66deca}.jogs label{display:flex;align-items:center;gap:6px;white-space:nowrap}.jogs input{width:5.2em;margin:0 0 0 auto;text-align:center}.jogs button{flex:1}#result{cursor:crosshair}#fastMap{width:100%;min-height:70px;max-height:460px}#scale{flex:1;height:8px;border-radius:6px;background:linear-gradient(90deg,#8c0c02,#ffc12f,#66fa7c,#24a9ef,#30123b)}#mapBox{margin-top:18px}#reading{font-family:monospace}#result:fullscreen{background:#091018;object-fit:contain}
 </style>
 <header><b><i>◫</i>　线激光扫描台</b><span id="net">连接中…</span><small>Orange Pi AI Pro　/　ASI1600MC</small></header>
-<main><article><section><div class="row"><h2>相机画面</h2><button id="preview">开启预览</button></div>
-<div id="view"><small>点击开启预览 · 激光保持关闭</small><img hidden id="cam" alt=""><span id="tag">等待画面</span></div>
-<div class="row"><div><small>任务状态</small><strong id="phase">—</strong></div><div><small>末帧俯仰</small><strong id="pitch">—</strong></div><div><small>已采集 / 对</small><strong id="count">—</strong></div><div><small>剩余空间</small><strong id="free">—</strong></div></div><p id="note"></p><small id="current"></small></section>
+<main><article><section><div class="row"><h2>相机画面</h2><select id="picture" aria-label="相机画面显示哪一幅"><option value="off">关激光</option><option value="on">开激光</option><option value="diff">两图之差</option></select><button id="preview">开启预览</button></div>
+<div id="view"><small>等待相机图像</small><img hidden id="cam" alt=""><canvas hidden id="diff" width="876" height="662" style="filter:brightness(3)" aria-label="开光画面减去关光画面"></canvas><span id="tag">等待画面</span></div>
+<div class="row"><b id="lightState" aria-live="polite">激光 · 未知</b><button id="lightOn" disabled>开启激光</button><button id="lightOff" style="color:#ffb5bb;border-color:#994250">关闭激光</button></div>
+<small>激光随时可开，开了保持常开，点「关闭激光」才关。断网或关闭页面不会自动关光，请恢复页面后点「关闭激光」或现场断电；扫描中关光会同时停扫。状态来自继电器回读。</small>
+<div id="lightNote" role="status" style="color:#ffcb80"></div>
+<div class="row"><div><small>任务状态</small><strong id="phase">—</strong></div><div><small>末帧俯仰</small><strong id="pitch">—</strong></div><div><small>已采集 / 对</small><strong id="count">—</strong></div><div><small>剩余空间</small><strong id="free">—</strong></div></div><p id="note"></p><small id="current"></small>
+<div style="margin-top:16px"><div class="row"><span id="stage">等待任务</span><i id="pct">0%</i></div>
+<progress style="width:100%;height:16px;accent-color:#54e3c0" id="bar" max="100" value="0"></progress><small id="eta"></small></div>
+<p id="motionDetail" style="color:#75e5cb"></p>
+<div id="instruments"><div class="row"><h2>云台与陀螺仪</h2><small id="sensorAge">连接传感器…</small></div>
+<div class="tele"><div>云台俯仰<strong id="tiltVal">—</strong></div><div>电机单圈<strong id="shaft">—</strong></div><div>电机多圈<strong id="turns">—</strong></div><div>横滚<strong id="roll">—</strong></div><div>偏航<strong id="yaw">—</strong></div><div>电机模式<strong id="mode">—</strong></div></div>
+<small>角速度 X / Y / Z（°/s）</small>　<i id="rates">—</i>
+<p>点动角度 0.1° 到 10°，可任意设置，一次连续到位。↑ 往角度减小的方向转。受上下限限制，不开激光。</p>
+<div class="row jogs"><label>点动角度<input id="increment" type="number" min="0.1" max="10" step="0.01" value="0.1" required>°</label>
+<button id="up" disabled>↑ 上移</button><button id="down" disabled>↓ 下移</button><button id="halt">停止</button></div>
+<div id="jogNote" role="status" style="color:#ffcb80"></div>
+<div class="row" style="margin-top:12px"><button id="toUpper" disabled>↑ 直达上限</button><button id="toLower" disabled>↓ 直达下限</button><small>仅定位 · 不开激光 · 不采集</small></div></div>
+<div hidden id="fastBox"><h3>扫描深度 · 未滤波</h3><img id="fastMap" alt="扫描中的深度图"><small>近 250 mm（红） → 远 1100 mm（蓝紫） · 黑色缺测</small></div></section>
 <section id="historyPanel"><div class="row"><h2>历史扫描与重建</h2><button id="compute">计算点云</button></div><select id="history"></select><small>按实测角度计算。再次计算会更新所选批次的网页结果，原始图像保留。</small><div hidden id="cloudButtons"><button id="showNear">预览近景 PLY</button> <button id="showAll">预览完整 PLY</button></div>
 <div hidden id="cloudPanel"><div class="row"><i id="cloudInfo"></i><button id="hideCloud">收起</button></div>
 <canvas id="cloudCanvas" aria-label="可交互三维点云"></canvas>
@@ -16,48 +32,184 @@
 <select id="cloudMode" aria-label="着色"><option value="depth">深度色</option><option value="rgb">原色</option></select>
 <label>点径<input id="dot" type="range" min="1" max="5" value="2"></label><label><input id="pan" type="checkbox"> 平移</label></div>
 <small>拖动旋转 · 滚轮或双指缩放 · 右键拖动平移 · 双击复位</small></div>
-<div id="output"></div><img hidden id="result" alt="深度图"></section></article>
+<div id="output"></div><div id="mapBox" hidden><div class="row"><h2>深度图预览</h2><button id="enlarge">放大</button></div>
+<img hidden id="result" alt="深度图"><div class="row"><small>250 mm</small><span id="scale"></span><small>1100 mm</small></div>
+<i id="reading">点击图像查看深度 · 黑色为缺测</i></div></section></article>
 <aside><section><div class="row"><h2>扫描设置</h2><button id="reset">恢复默认</button></div>
 <div class="fields" id="range"></div><p id="hint"></p>
 <details open><summary>相机与激光</summary><div class="fields" id="camera"></div></details>
 <details><summary>重建参数</summary><div class="fields" id="model"></div><small>沿用 95 cm 单点标定，机械偏移 36 mm。修改光学参数后需重新校准。</small></details>
-<p>上限 ≤ +30°，下限 ≥ −81°。先向上定位，再向下扫描。若当前角度高于上限，将拒绝启动。0.1° 模式自动核验双步并回退。</p>
-<label><input type="checkbox" id="safe"> 已确认光路封闭、全行程无遮挡，现场有人看护并能随时断电。</label>
-<div class="row" id="buttons"><button id="start" disabled>开始扫描</button><button id="stop">■ 停止</button></div>
-<small>扫描时保持本页前台在线。心跳丢失约 12 秒后请求停机。网页停止不能替代现场断电。</small>
+<p>上限是最高的停点（角度最小，不低于 −81°），下限是最低的停点（角度最大，不高于 +30°），两者间隔至少 1°。扫描先到下限，再逐帧向上扫到上限，每一步自动核验。</p>
+<div class="row" id="buttons">
+<div id="feedback" role="status" style="width:100%;color:#ffc77f;overflow-wrap:anywhere"></div>
+<button id="start" disabled>开始扫描</button><button id="stop">■ 停止</button></div>
+<small>断网或关闭页面不会中断任务，恢复连接后页面自动接上；要停请按「停止」。网页停止不能替代现场断电。</small>
 </section></aside></main>
 <script>
 const $=id=>document.getElementById(id), fields={};
 function build(id,spec){for(const [key,title,v,min,max,step=1] of spec){
-const l=document.createElement('label');l.textContent=title;let el=document.createElement('input');
-if(key==='step'){el=document.createElement('select');for(let s of [.1,.2,.5])el.add(new Option(s+'°',s))}
-else Object.assign(el,{type:'number',required:true,min,max,step});
+const l=document.createElement('label');l.textContent=title;const el=document.createElement('input');
+Object.assign(el,{type:'number',required:true,min,max,step});
 el.value=v;fields[key]={el,v};l.append(el);$(id).append(l)}}
-build('range',[['upper','上限 / °',30,-80,30,.1],['lower','下限 / °',-81,-81,29,.1],['step','角分辨率',.1],['threshold','差分阈值',14,5,100]]);
+// Up is where the angle gets smaller on this rig, so 上限 holds the smaller angle and 下限 the larger
+// one. The server keeps the numeric names: "upper" is the larger angle, "lower" the smaller.
+build('range',[['lower','上限 / °',-81,-81,29,.1],['upper','下限 / °',30,-80,30,.1],['step','角分辨率 / °',.1,.05,1,.01],['threshold','差分阈值',14,5,100]]);
 build('camera',[['exposure','曝光 / ms',50,5,150],['gain','增益',60,0,200],['delay','开关等待 / ms',25,25,250]]);
 build('model',[['focal','焦距 / mm',18,10,50,.1],['baseline','基线 / mm',110,50,200,.1],['offset','角度零点 / °',-4,-15,15,.1],['near','近景截断 / mm',2000,300,10000]]);
 function config(){return Object.fromEntries(Object.entries(fields).map(([k,x])=>[k,+x.el.value]))}
 function hint(){let o=config(),n=Math.ceil((o.upper-o.lower)/o.step)+1;$('hint').textContent=n>1?'预计 '+n+' 对 · 约 '+Math.ceil(n*(1.8+(o.exposure-50+o.delay-25)*.002)/60)+' 分钟（不含定位）':'请检查限位'}
 document.oninput=hint;hint();$('reset').onclick=()=>{for(let x of Object.values(fields))x.el.value=x.v;hint()}
-let state={},token='',lastResult='',pending=false;
+let state={},lastResult='',pending=false;
+let epoch=0,feedback='',connected=false;
+function syncStart(){
+ const busy=state.phase!=='空闲';
+ const reason=!connected?'正在连接设备…':busy?state.phase:state.blocked;
+ $('start').disabled=$('toUpper').disabled=$('toLower').disabled=!!reason||pending;
+ $('lightOn').disabled=$('start').disabled||state.laser!==false;
+ $('start').textContent=pending?'正在提交…':busy&&connected?state.phase:'开始扫描';
+ $('feedback').textContent=pending?'正在提交，请勿重复操作':reason||feedback||state.note||'';
+}
+// The actions are named as the buttons are: 上限 is where the angle is smallest on this rig.
+$('toUpper').onclick=()=>launch('top');
+$('toLower').onclick=()=>launch('bottom');
+$('lightOn').onclick=async()=>{
+ // The laser does not need the camera, but its picture does: when the preview is off, start it first
+ // so that a laser-off frame is at hand for the difference view.
+ if(!state.live){
+  feedback='';syncStart();
+  try{await post('preview',{...config()})}
+  catch(e){feedback=e.message;connected=false;syncStart();return}
+  const end=Date.now()+8000;
+  while(Date.now()<end&&!(state.live&&state.age!=null&&state.age<2.5))await new Promise(done=>setTimeout(done,200));
+ }
+ launch('laser');
+};
+$('lightOff').onclick=async()=>{
+ syncStart();
+ $('lightNote').textContent='正在请求关光…';
+ try{await post('laser-off',{});$('lightNote').textContent='已请求关闭，请核对继电器回读'}
+ catch(e){$('lightNote').textContent='无法确认关闭，请现场断电检查 · '+e.message}
+};
+$('start').onclick=()=>launch('start');
+async function launch(action){
+ if($('start').disabled)return;
+ feedback='';
+ for(const [key,x] of Object.entries(fields))if(!x.el.checkValidity()){
+  const section=x.el.closest('details');if(section)section.open=true;
+  feedback=x.el.parentNode.firstChild.textContent+' 设置无效';syncStart();x.el.reportValidity();return;
+ }
+ const o=config();
+ if(o.upper-o.lower<1){feedback='上下限间隔至少 1°';syncStart();return}
+ pending=true;epoch++;syncStart();
+ try{
+  await post(action,o);
+  state.phase='准备中';feedback='';
+  if(action==='laser'){$('lightNote').textContent='';$('view').scrollIntoView({block:'center'})}
+ }catch(e){feedback='未能启动：'+e.message+'。请核对设备状态';connected=false;$('feedback').scrollIntoView({block:'nearest'})}
+ finally{epoch++;pending=false;syncStart()}
+}
 async function post(a,data){let r=await fetch('/scan/'+a,{method:'POST',headers:{'X-Scan':'1','Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(6000)});let j=await r.json();if(!r.ok)throw Error(j.error||'操作失败');return j}
 /* POINT_CLOUD */
-function results(){let run=$('history').value,ok=state.done?.includes(run)&&state.phase!=='计算中',id=run+ok;if(id===lastResult)return;lastResult=id;changeCloud(ok?'/scan/'+run+'/':null);$('output').replaceChildren();$('result').hidden=!ok;if(!ok)return;
-let base='/scan/'+run+'/';$('result').src=base+'preview.png?t='+Date.now();for(let [f,t] of Object.entries({'cloud.ply':'完整点云','near.ply':'近景点云','depth_mm.png':'深度图','angles.csv':'角度表','report.json':'参数'})){let a=document.createElement('a');a.href=base+f;a.download=run+'_'+f;a.textContent=t;$('output').append(a)}}
+function results(){let run=$('history').value,ok=state.done?.includes(run)&&state.phase!=='计算中',id=run+ok;if(id===lastResult)return;lastResult=id;showDepth(ok?run:null);changeCloud(ok?'/scan/'+run+'/':null);$('output').replaceChildren();$('result').hidden=!ok;if(!ok)return;
+let base='/scan/'+run+'/';$('result').src=base+'depth.png?t='+Date.now();for(let [f,t] of Object.entries({'cloud.ply':'完整点云','near.ply':'近景点云','depth_mm.png':'深度图','angles.csv':'角度表','report.json':'参数'})){let a=document.createElement('a');a.href=base+f;a.download=run+'_'+f;a.textContent=t;$('output').append(a)}}
 $('history').onchange=results;
-async function poll(){try{let r=await fetch('/scan/state',{signal:AbortSignal.timeout(4500)});if(!r.ok)throw Error();state=await r.json();let s=state,busy=s.phase!=='空闲';
+// What the camera panel shows: the laser off, the laser on, or the difference of the two pictures.
+const NAMES={off:'关激光',on:'开激光',diff:'两图之差'};
+let shot=0;
+function picture(name){return Promise.race([new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error('no picture'));i.src='/scan/'+name+'.jpg?t='+Date.now()}),new Promise((_,no)=>setTimeout(()=>no(Error('timeout')),4000))])}
+async function camera(s){
+ const live=s.age!=null&&(s.live||s.phase==='扫描中'),hot=s.laser===true&&s.manualLight===true,view=$('picture').value;
+ // On offer: what the camera sees right now, a laser-on frame, and the laser-off frame it is compared with.
+ const stream=live?'live':null;
+ let on=null,off=null;
+ if(hot&&live){on='live';off=s.offAge==null?null:'live_off'}
+ else if(s.phase==='扫描中'&&s.count>0&&s.onAge!=null&&live){on='live_on';off='live'}
+ else if(s.onAge!=null&&s.offAge!=null){on='live_on';off='live_off'}
+ // Without a pair of frames the chosen picture falls back to what there is, and the tag says why.
+ const fallback=stream||off,pair=on&&off;
+ const show=view==='diff'&&pair?null:view==='off'?(hot?off:fallback):view==='on'?(on||fallback):fallback;
+ const hint=!(on&&off)&&(view==='diff'||view==='on')?(hot?'（开启预览可看画面）':view==='diff'?'（开一次激光后可得）':'（激光未开启）'):'';
+ const id=++shot,img=$('cam'),canvas=$('diff');
+ try{
+  if(view==='diff'&&pair){
+   const [a,b]=await Promise.all([picture(on),picture(off)]);
+   if(id!==shot)return;
+   canvas.width=a.naturalWidth;canvas.height=a.naturalHeight;
+   const ctx=canvas.getContext('2d');
+   ctx.globalCompositeOperation='source-over';ctx.drawImage(a,0,0);
+   ctx.globalCompositeOperation='difference';ctx.drawImage(b,0,0);
+   canvas.hidden=false;img.hidden=true;
+  }else if(show){
+   const a=await picture(show);
+   if(id!==shot)return;
+   a.id='cam';img.replaceWith(a);canvas.hidden=true;
+  }else{img.hidden=true;canvas.hidden=true}
+ }catch{if(id===shot){img.hidden=true;canvas.hidden=true}}    // not there yet: tried again on the next poll
+ const where=s.phase==='扫描中'?(s.count?'测量':'定位'):hot?'激光开启':'预览';
+ const head=show||pair?(live&&s.age>5?'上次画面 · 更新延迟':where):(s.phase==='空闲'?'等待相机图像':'等待采集帧');
+ $('tag').textContent=head+' · '+NAMES[view]+hint+(live&&show!=='live_on'&&show!=='live_off'?' · '+s.age+' 秒前':'');
+}
+async function poll(){const version=epoch;try{let r=await fetch('/scan/state',{signal:AbortSignal.timeout(4500)});if(!r.ok)throw Error();let next=await r.json();if(version!==epoch||pending)return;state=next;connected=true;updateSensors(state);let s=state,busy=s.phase!=='空闲';
 $('net').textContent='🟢 设备在线';$('phase').textContent=s.phase;$('note').textContent=s.note;$('free').textContent=s.free+' GB';$('count').textContent=s.count;$('pitch').textContent=s.pitch==null?'—':s.pitch+'°';$('current').textContent=s.name;
-$('start').disabled=busy||pending;$('preview').disabled=busy;$('compute').disabled=busy||!s.runs.length;$('preview').textContent=s.live?'关闭预览':'开启预览';
-if(!busy)token='';
+syncStart();$('preview').disabled=busy&&s.phase!=='手动激光';$('compute').disabled=busy||!s.runs.length;$('preview').textContent=s.live?'关闭预览':'开启预览';
 let h=$('history');if([...h.options].map(x=>x.value).join()!=s.runs.join()){let old=h.value;h.replaceChildren(...s.runs.map(x=>new Option(x,x)));if(s.runs.includes(old))h.value=old}results();
-let fresh=s.age!=null&&s.age<5&&(s.live||s.phase==='扫描中');$('cam').hidden=!fresh;if(fresh&&$('cam').complete)$('cam').src='/scan/live.jpg?t='+Date.now();$('tag').textContent=fresh?((s.live?'预览':'扫描关光帧')+' · '+s.age+' s 前'):(busy?'等待采集帧':'预览关闭');
-}catch{$('net').textContent='连接中断 · 请检查现场';$('cam').hidden=true;$('start').disabled=true}finally{setTimeout(poll,850)}}
-for(let a of ['preview','start','compute','stop'])$(a).onclick=async()=>{try{
-if(a==='stop'||(a==='preview'&&state.live)){await post('stop',{});return}
+await camera(s);
+}catch{connected=false;syncStart();updateSensors({});$('net').textContent='连接中断 · 请检查现场';$('cam').hidden=true;$('diff').hidden=true}finally{setTimeout(poll,850)}}
+for(let a of ['preview','compute','stop'])$(a).onclick=async()=>{try{
+if(a==='stop'||(a==='preview'&&state.live)){await post(a==='preview'&&state.phase==='手动激光'?'pause':'stop',{});return}
 for(let x of Object.values(fields))if(!x.el.reportValidity())return;
-let o={...config(),safe:$('safe').checked,run:$('history').value};
-if(a==='start'){if(!o.safe)return alert('请先确认现场安全');if(!confirm('即将启动电机和激光：'+o.upper+'° → '+o.lower+'°，步长 '+o.step+'°。确认启动？'))return;pending=true;$('start').disabled=true;$('safe').checked=false}
-let j=await post(a,o);if(j.token)token=j.token;if(a==='compute')lastResult=''
-}catch(e){alert(e.message)}finally{pending=false}};
-setInterval(()=>{if(token)post('beat',{token}).catch(()=>{})},2500);poll()
+let o={...config(),run:$('history').value};
+await post(a,o);if(a==='compute')lastResult=''
+}catch(e){feedback=e.message;connected=false;syncStart()}};
+let jogging=false,depthData=null,depthId=0;
+async function showDepth(run){
+ const id=++depthId;depthData=null;$('mapBox').hidden=!run;
+ if(!run)return;
+ $('reading').textContent='加载深度值…';
+ try{
+  const r=await fetch('/scan/'+run+'/depth.bin');if(!r.ok)throw Error();
+  const data=new Uint16Array(await r.arrayBuffer());if(id!==depthId)return;
+  if(!data.length||data.length%1164)throw Error();
+  depthData=data;$('reading').textContent='点击图像查看深度 · 黑色为缺测';
+ }catch{if(id===depthId)$('reading').textContent='深度数值暂不可用'}
+}
+$('result').onclick=e=>{
+ if(!depthData)return;
+ const rect=e.target.getBoundingClientRect(),h=depthData.length/1164;
+ const k=Math.min(rect.width/1164,rect.height/h);
+ const x=Math.floor((e.clientX-rect.left-rect.width/2)/k+582),y=Math.floor((e.clientY-rect.top-rect.height/2)/k+h/2);
+ if(x<0||x>=1164||y<0||y>=h)return;
+ const d=depthData[y*1164+x];
+ $('reading').textContent='列 '+x+' · 采集行 '+(h-1-y)+' · '+(d?d+' mm':'缺测');
+};
+$('enlarge').onclick=()=>{const el=$('result');if(el.requestFullscreen)el.requestFullscreen();else window.open(el.src,'_blank','noopener')};
+function updateSensors(s){
+ $('lightState').textContent='激光 · '+(s.laser==null?'未知':s.laser?'开启':'关闭')+(s.manualLight?'（手动）':s.phase==='扫描中'?'（自动）':'');
+ $('lightState').style.color=s.laser===false?'#65e5c1':'#ffb166';
+ const p=s.progress;
+ const stage=s.stage;
+ $('stage').textContent=(s.phase==='扫描中'||s.phase.endsWith('定位中'))?(stage?.label||'设备自检 / 定位准备'):(p?.label||s.phase||'连接中断');
+ $('motionDetail').textContent=stage?['目标 '+stage.goal+'°','剩余 '+stage.remaining+'°','已用 '+s.elapsed+' 秒','已回退 '+stage.corrections+' 次',stage.valid!=null?'有效列 '+stage.valid+'/1164':''].filter(Boolean).join(' · '):'';
+ $('pct').textContent=(p?.percent||0)+'%';
+ $('bar').value=p?.percent||0;
+ $('eta').textContent=p?.count?('已采集 '+p.count+' 对'+(p.eta!=null?' · 预计剩余 '+Math.floor(p.eta/60)+' 分 '+p.eta%60+' 秒':'')):'';
+ const a=s.sensor,angles=a?.rpy;
+ for(const [id,v] of Object.entries({shaft:a?.angle,turns:a?.position,roll:angles?.[0],tiltVal:angles?.[1],yaw:angles?.[2]}))
+  $(id).textContent=Number.isFinite(v)?v.toFixed(2)+'°':'—';
+ $('rates').textContent=a?.gyro?.map(v=>v.toFixed(2)).join(' / ')||'—';
+ $('mode').textContent=a?.mode==null?'离线':(a.mode===0?'空闲':'模式 '+a.mode);
+ $('sensorAge').textContent=a?a.age+' 秒前更新':'暂未读到设备';
+ $('up').disabled=$('down').disabled=jogging||!a||a.age>3||a.mode!==0||s.phase!=='空闲';
+ $('fastBox').hidden=!s.depth;
+ if(s.depth&&$('fastMap').complete)$('fastMap').src='/scan/depth.jpg?t='+Date.now()
+}
+$('halt').onclick=()=>$('stop').click();
+for(const dir of [1,-1])$(dir>0?'up':'down').onclick=async()=>{
+ if(jogging||!$('increment').reportValidity())return;
+ jogging=true;$('jogNote').textContent='';updateSensors(state);
+ // On this rig "up" is the direction in which the pitch angle gets smaller.
+ try{await post('jog',{...config(),delta:-dir*Number($('increment').value)})}
+ catch(e){$('jogNote').textContent=e.message}finally{jogging=false}
+};
+poll()
 </script></html>

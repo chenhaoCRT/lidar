@@ -6,7 +6,9 @@ root=Path(__file__).resolve().parents[1]
 def serve(route):
     path=route.request.url.split('?')[0].split('/')[-1]
     if path=='scan':return route.fulfill(path=root/'console/index.html',content_type='text/html; charset=utf-8')
-    if path=='state':return route.fulfill(json=dict(phase='空闲',runs=['sample'],done=['sample'],live=False,age=None,free=10,count=0))
+    if path=='state':return route.fulfill(json=dict(phase='空闲',runs=['sample'],done=['sample'],live=False,age=None,free=10,count=0,progress=dict(percent=45.5,label='已结束',count=100),sensor=dict(age=.5,angle=42,position=120,mode=0,rpy=[1,-59,2],gyro=[0,1,2])))
+    if path=='depth.bin':return route.fulfill(body=(675).to_bytes(2,'little')*1164*918)
+    if path=='depth.png':return route.fulfill(path=Path(sys.argv[1]).with_name('depth.png'),content_type='image/png')
     if path in ('near.ply','cloud.ply'):return route.fulfill(path=sys.argv[1+(path=='near.ply')])
     route.fulfill(status=404)
 with sync_playwright() as p:
@@ -16,6 +18,11 @@ with sync_playwright() as p:
     page.on('pageerror',lambda err:errors.append(str(err)))
     page.route('**/*',serve)
     page.goto('http://localhost/scan')
+    page.wait_for_function("()=>shaft.textContent==='42.00°' && !up.disabled && depthData!==null")
+    page.click('#result')
+    assert page.inner_text('#pct')=='45.5%'
+    assert '675 mm' in page.inner_text('#reading')
+    page.on('dialog',lambda dialog:(errors.append(dialog.message),dialog.dismiss()))
     for name,idx in [('showNear',2),('showAll',1)]:
         page.click('#'+name)
         count=Path(sys.argv[idx]).read_bytes()[:256].split(b'element vertex ')[1].splitlines()[0].decode()

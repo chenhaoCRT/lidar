@@ -13,7 +13,7 @@
 ## 现场操作
 
 1. 开机后确认行程无遮挡、光路封闭、供电和现场断电手段可用，并保持现场看护。设备没有机械限位。网页不弹任何确认，点按钮即执行，这些检查要在操作前自己完成。
-2. 确认串口空闲、IMU 参考一致、`laser_v1/STOP` 存在且为空。激光继电器的 GPIO84 由 `scan-web` 服务在启动前自动初始化为输出高电平（即关光），页面提示「GPIO84 未初始化」说明这一步没有成功。先核对接线和实际关光状态，不要删除 STOP 绕过自检。
+2. 确认串口空闲、IMU 参考一致、`laser_v1/STOP` 存在且为空。激光继电器的 GPIO84 由 `scan-web` 服务在启动前自动初始化为输出高电平（即关光），页面提示「GPIO84 未初始化」说明这一步没有成功。引脚所在的 GPIO 控制器比服务晚几秒注册，初始化脚本 `deploy/scan/relay-gpio.sh` 会重试最多 60 秒。先核对接线和实际关光状态，不要删除 STOP 绕过自检。
 3. 需要看画面时点「开启预览」，默认曝光 50 ms、增益 60、继电器等待 25 ms、差分阈值 14；改了曝光或增益要重新开启预览。
 4. 用点动和「直达上限 / 直达下限」把云台摆到起始位置附近。点动不开激光。
 5. 点「开始扫描」。扫描先到下限，再逐帧向上扫到上限，全程自动开关激光。
@@ -72,7 +72,7 @@ curl -fsS http://127.0.0.1:18762/scan/state
 journalctl -u scan-web -u scan-link -u scan-motion -n 60 --no-pager
 ```
 
-**首次部署。** 板端目录是 `~/lidar`，需要 Python 3.9、NumPy、OpenCV、Pillow、pyserial 和 ASI SDK，服务定义和解释器见 `deploy/scan/`。首次部署由管理员审查脚本并准备：SSH 密钥、限制反向监听地址的 authorized_keys、核对过的 known_hosts、站点认证。`server.sh` 在服务器上创建受限账户并重载 Nginx；`install.sh` 在板端安装服务、看门狗和启动运动服务的 sudo 规则，不要在日常更新中重复执行；`order-rule.py` 只在板子的 sudoers 把 `@includedir` 排在末尾时用一次。密钥与主机记录禁止提交。只更新服务定义时，安装单个文件并执行 `sudo systemctl daemon-reload`。
+**首次部署。** 板端目录是 `~/lidar`，需要 Python 3.9、NumPy、OpenCV、Pillow、pyserial 和 ASI SDK，服务定义和解释器见 `deploy/scan/`。首次部署由管理员审查脚本并准备：SSH 密钥、限制反向监听地址的 authorized_keys、核对过的 known_hosts、站点认证。`server.sh` 在服务器上创建受限账户并重载 Nginx；`install.sh` 在板端安装服务、看门狗、继电器引脚初始化脚本和启动运动服务的 sudo 规则，不要在日常更新中重复执行；`order-rule.py` 只在板子的 sudoers 把 `@includedir` 排在末尾时用一次。密钥与主机记录禁止提交。只更新服务定义时，安装单个文件并执行 `sudo systemctl daemon-reload`。
 
 ## 测试
 
